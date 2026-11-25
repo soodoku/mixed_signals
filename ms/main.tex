@@ -41,38 +41,34 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Across \mscommon{} films with scores on four measures, the correlation between Rotten Tomatoes and Metacritic critic scores is \mscriticsr{}. The correlation between IMDb users and the Rotten Tomatoes audience is \msaudr{}. Comparing an audience score with a critic score yields correlations from \mslowcross{} to \mshighcross{}. These comparisons hold the films fixed. The inputs distinguish who rated each film, the scale on which they rated it, and when the score was recorded.
+Across \mscommon{} films, Rotten Tomatoes and Metacritic critic scores correlate at \mscriticsr{}, and Rotten Tomatoes and IMDb audience scores correlate at \msaudr{}. All four correlations between critic and audience scores are lower, ranging from \mslowcross{} to \mshighcross{}. Every comparison uses the same films.
 \end{abstract}
 
 \section*{What a rating measures}
-A positive review and an enthusiastic review count equally toward the Tomatometer. Metacritic instead aggregates the strength of critics’ reviews. IMDb combines scores on a ten-point scale from registered users. The Rotten Tomatoes audience score is the share of audience ratings that clear its approval threshold. Each measure combines a population of raters with an aggregation rule. A correlation asks whether films that score highly on one measure also tend to score highly on another. It can be high even if one source is systematically more generous.\footnote{See the score definitions from \href{https://www.rottentomatoes.com/about}{Rotten Tomatoes}, \href{https://help.imdb.com/article/imdb/track-movies-tv/ratings-faq/G67Y87TFYYP6TWAV}{IMDb}, and \href{https://metacritichelp.zendesk.com/hc/en-us/articles/14478499933079-How-do-you-compute-METASCORES}{Metacritic}.}
+In October 2020, Rotten Tomatoes reported two scores for \emph{The Catered Affair}. One of six critics gave the film a positive review, for a critic score of 17\%. Among 441 audience ratings, 71\% were positive. Both percentages describe the same film on the same site. They answer different questions because different people rated it.
+
+Platforms also differ in how they count a favorable judgment. A mildly positive review and a rave contribute equally to the Rotten Tomatoes critic score. Metacritic incorporates how favorable each review was and gives some critics more weight than others. Among audiences, Rotten Tomatoes counts the share of ratings that meet its approval threshold. IMDb takes a weighted average of registered users’ ratings on a ten-point scale. A correlation measures how closely two scores rise and fall together across films. Two sources can agree closely in this sense even if one consistently gives higher ratings.\footnote{Score definitions from \href{https://www.rottentomatoes.com/about}{Rotten Tomatoes}, \href{https://help.imdb.com/article/imdb/track-movies-tv/ratings-faq/G67Y87TFYYP6TWAV}{IMDb}, and \href{https://metacritichelp.zendesk.com/hc/en-us/articles/14478499933079-How-do-you-compute-METASCORES}{Metacritic}.}
 
 \section*{Films and sources}
-A Google Knowledge Panel archive deposited in 2021 contains \msrows{} search results from queries based on Wikipedia’s annual lists of American films from 1950 through 2020. Some searches returned people, remakes, or a film already retrieved. We compare the search title, returned title and year with an IMDb film identifier. Combining repeated IDs yields \msfilms{} distinct matched films. A separate October 2020 collection identifies the Rotten Tomatoes critic and audience scores by name. The source and film identity checks link \mslinked{} films with a listing in that collection. The main comparison includes the \mscommon{} films with all four scores.\footnote{\href{https://doi.org/10.7910/DVN/9HDZFU}{Google archive}, \href{https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset}{labeled Rotten Tomatoes snapshot}, and \href{https://data.imdb.com/non-commercial-datasets/}{IMDb metadata}.}
+A Google archive deposited in 2021 contains \msrows{} search results for titles drawn from Wikipedia’s annual lists of American films from 1950 through 2020. We checked each search title, the title Google returned, and the release year against IMDb records and counted each film identifier once. This yielded \msfilms{} distinct films. The film archive supplies the IMDb and Metacritic scores. For \mslinked{} films, we could also identify a listing in an October 2020 Rotten Tomatoes collection that distinguishes critics from audiences. We use its labeled scores for both groups. The \mscommon{} films with all four scores form the common sample.\footnote{\href{https://doi.org/10.7910/DVN/9HDZFU}{Google film archive}, \href{https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset}{Rotten Tomatoes collection}, and \href{https://data.imdb.com/non-commercial-datasets/}{IMDb title records}.}
+
+The supporting tables also compare sources with less coverage. Of \msallpairs{} possible source pairs, \msgoodpairs{} rate at least 100 of the same films and give scores that vary across those films. Each of those estimates describes the films the two sources have in common.
+
 \newpage
 \section*{Agreement across sources}
-The two critic scores rise and fall together more closely than any critic–audience pair in this collection. The two audience scores also move together closely. Because every point in Figure~\ref{fig:scores} uses the same films, differences between the points cannot arise from one comparison including a different set of films.
+Both critic scores agree more closely with each other than with either audience score (Figure~\ref{fig:scores}). The same pattern holds among the \msstrict{} films with at least ten Rotten Tomatoes critic reviews and a hundred audience ratings. Holding the films fixed still leaves differences in raters, scoring rules and collection dates.
+
 \begin{figure}[h!]
-\centering\includegraphics[width=\linewidth]{../figs/score_correlations.pdf}
-\caption{Each point is the Pearson correlation between two published scores across films. Each film receives equal weight. The values describe the observed common sample.}\label{fig:scores}
+\centering\includegraphics[width=.89\linewidth]{../figs/score_correlations.pdf}
+\caption{Pearson correlations between published scores across \mscommon{} films. Each film receives equal weight.}\label{fig:scores}
 \end{figure}
 
-\subsection*{Does changing sources reverse a ranking?}
-For each pair of distinct films, count a reversal when the first source places one film higher and the second source places the other higher. Exclude pairs tied on either source from the reversal rate. Of \mspossible{} possible film pairs, \msaudties{}\% are tied on at least one of the two audience scores. Among the rest, the two audiences reverse \msaudrev{}\%. Changing from IMDb users to Rotten Tomatoes critics reverses \mscrossrev{}\%. The rank correlation in Table~\ref{tab:common} uses average ranks for ties.
+\subsection*{How often does switching sources reverse a ranking?}
+Consider two films that receive different scores from each of two sources. A reversal occurs when the sources rank those films in opposite order. IMDb users and the Rotten Tomatoes audience reverse \msaudrev{}\% of untied film pairs. Comparing IMDb users with Rotten Tomatoes critics raises the reversal rate to \mscrossrev{}\%. For the two audience scores, ties on either score exclude \msaudties{}\% of the \mspossible{} possible pairs.
 
 \begin{table}[h!]
 \centering\small\input{../tabs/common_films.tex}
-\caption{Correlations and reversals for the same films. The last column gives the percentage of untied pairs that the sources order differently.}\label{tab:common}
+\caption{Agreement for the same \mscommon{} films. Spearman correlations give tied films their average rank. Reversals are percentages of pairs untied on both scores.}\label{tab:common}
 \end{table}
 
-\newpage
-\section*{What the historical archive can establish}
-The original Google panels showed one percentage beside the name Rotten Tomatoes. For \emph{The Catered Affair}, the panel recorded 17\%. The October 2020 source identifies 17\% as the critic score and 71\% as audience approval. For \emph{After Last Season}, the panel recorded 92\%. The film is absent from our 2020 reference collection. In a separate November 2026 retrieval, Rotten Tomatoes labeled 92\% as audience approval and supplied no critic percentage. The contemporary example indicates how a source name can hide different measures. It does not establish the historical rater population for every unlabeled score. The film file retains that percentage as a separate source field.
-
-Named fields in the panel archive also preserve scores that the historical analysis missed. Across IMDb, Rotten Tomatoes and Metacritic, \msrecovered{} additional numeric observations are recoverable before the identity checks. For \emph{Strangers on a Train}, all three named fields contain values even though all three were blank in the original analysis file.
-
-\subsection*{Coverage and interpretation}
-For the broader pairwise comparisons, we require at least 100 distinct films observed by both sources and variation on both scores. Of \msallpairs{} possible source pairs, \msgoodpairs{} meet that rule. After repair, Metacritic and ReelViews share only \msthin{} films. The supporting table gives every overlap, including those too small for a reported estimate. The original report gave the median correlation as 0.37 across estimable platform pairs, counting even comparisons based on two films. That median gives each estimable source pair equal weight across different film samples. Our four-source comparison asks a narrower question on one common set of films. Different pairs in the supporting table can cover different films, whereas Figure~\ref{fig:scores} holds film selection fixed.
-
-Requiring at least ten Rotten Tomatoes critic reviews and a hundred audience ratings retains \msstrict{} of the common films. The full replication tables include this sensitivity check, every tie count, and both correlation measures. The results describe films with enough coverage to enter each comparison. They cannot establish how a representative audience would rate all American films. The two collections also differ in date. Changes in who reviews a film, which reviews the platform includes, or how it aggregates votes can change its score. We do not interpret an association with film release year as a change in the quality of movies.
 \end{document}
