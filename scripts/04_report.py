@@ -3,6 +3,7 @@
 import json
 
 import pandas as pd
+from gap_concentration import AUDIENCES, CRITICS
 from score_patterns import NAMES
 from settings import OUT, RAW, ROOT
 
@@ -124,6 +125,37 @@ def report():
             "splitequal": f"{split_errors['four_score_average_prediction']:.3f}",
         }
     )
+    concentration = pd.read_csv(tabs / "gap_concentration.csv")
+    deciles = concentration[concentration.top_pct.eq(10)].set_index(
+        ["comparison", "weighting"]
+    )
+    for key, comparison in [("critic", CRITICS), ("audience", AUDIENCES)]:
+        row = deciles.loc[(comparison, "Absolute")]
+        nums[key + "HalfCount"] = int(row.films_for_half)
+        nums[key + "TopShare"] = percent(row.share_pct)
+        nums[key + "SquaredShare"] = percent(
+            deciles.loc[(comparison, "Squared")].share_pct
+        )
+    nums["criticComponentTop"] = percent(
+        deciles.loc[("Component 2", "Squared")].share_pct
+    )
+    nums["audComponentTop"] = percent(deciles.loc[("Component 3", "Squared")].share_pct)
+    checks = pd.read_csv(tabs / "disagreement_across_sources.csv")
+    check = checks[
+        checks.top_pct.eq(10) & checks.selected_by.str.startswith("IMDb")
+    ].iloc[0]
+    nums["selectedCount"] = int(check.selected_films)
+    nums["sameDirection"] = int(check.same_direction_films)
+    nums["alsoExtreme"] = int(check.also_in_other_top_group)
+    trim = (
+        pd.read_csv(tabs / "trimmed_disagreement.csv")
+        .query("removed_pct == 10")
+        .set_index("genre")
+    )
+    for genre in ["Musical", "Mystery"]:
+        nums[genre.lower() + "Trim"] = percent(
+            abs(trim.loc[genre, "mean_signed_gap_points"])
+        )
     nums = {k: f"{v:,}" if isinstance(v, int) else v for k, v in nums.items()}
     (tabs / "numbers.tex").write_text(
         "".join("\\newcommand{\\ms" + k + "}{" + v + "}\n" for k, v in nums.items())

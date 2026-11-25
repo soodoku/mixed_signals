@@ -1,0 +1,19 @@
+comparison,weighting,top_pct,top_films,total_films,share_pct,films_for_half
+Audiences versus critics,Absolute,1,32,3148,4.00266,687
+Audiences versus critics,Absolute,5,158,3148,16.348143,687
+Audiences versus critics,Absolute,10,315,3148,28.380659,687
+Audiences versus critics,Squared,1,32,3148,9.343348,327
+Audiences versus critics,Squared,5,158,3148,31.855069,327
+Audiences versus critics,Squared,10,315,3148,49.006429,327
+Component 2,Squared,1,32,3148,9.451222,344
+Component 2,Squared,5,158,3148,31.034679,344
+Component 2,Squared,10,315,3148,47.611304,344
+IMDb versus Rotten Tomatoes audience,Absolute,1,32,3148,6.12989,579
+IMDb versus Rotten Tomatoes audience,Absolute,5,158,3148,21.136065,579
+IMDb versus Rotten Tomatoes audience,Absolute,10,315,3148,33.856798,579
+IMDb versus Rotten Tomatoes audience,Squared,1,32,3148,18.220478,189
+IMDb versus Rotten Tomatoes audience,Squared,5,158,3148,46.105246,189
+IMDb versus Rotten Tomatoes audience,Squared,10,315,3148,61.910797,189
+Component 3,Squared,1,32,3148,21.768661,221
+Component 3,Squared,5,158,3148,43.321218,221
+Component 3,Squared,10,315,3148,57.934823,221

@@ -1,0 +1,7 @@
+selected_by,evaluated_by,top_pct,selected_films,also_in_other_top_group,same_direction_films,share_of_other_absolute_gap_pct
+IMDb users versus Metacritic critics,Rotten Tomatoes audience versus critics,1,32,5,32,2.596293
+IMDb users versus Metacritic critics,Rotten Tomatoes audience versus critics,5,158,58,155,11.345973
+IMDb users versus Metacritic critics,Rotten Tomatoes audience versus critics,10,315,141,302,19.676752
+Rotten Tomatoes audience versus critics,IMDb users versus Metacritic critics,1,32,5,31,2.181982
+Rotten Tomatoes audience versus critics,IMDb users versus Metacritic critics,5,158,58,149,10.730557
+Rotten Tomatoes audience versus critics,IMDb users versus Metacritic critics,10,315,141,292,20.253043

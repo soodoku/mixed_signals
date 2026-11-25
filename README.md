@@ -14,6 +14,19 @@ To see how large the split can get, rank the films within each source. Average t
 
 Even the word *audience* hides differences. IMDb users gave *Uncut Gems* 7.4/10, high enough for the 82nd percentile. Only 52% of Rotten Tomatoes audience ratings were positive, putting it at the 32nd percentile there. On MovieLens, 1,206 of the 1,573 later raters (77%) gave it at least 3.5 stars. For the 2020 remake of *Valley Girl*, IMDb users gave 5.4/10 while 87% of the Rotten Tomatoes audience approved. The sites draw their own voters and count votes differently. These data cannot tell us how the same people would vote on each site. [Scores, ranks and rating counts](tabs/film_disagreements.csv)
 
+## How many films account for half the disagreement?
+
+Give each film one vote. Within each source, rank it against the other films. Take the distance between the ranks, so a 20-point gap counts the same whichever group likes the film more. Sort films from the largest gap to the smallest and add up those distances.
+
+| Comparison | Share of total distance in the most divided 10% | Films needed to reach half the total |
+|---|---:|---:|
+| Audiences and critics (two scores each) | 28.4% | 687 of 3,148 |
+| IMDb users and the Rotten Tomatoes audience | 33.9% | 579 of 3,148 |
+
+The extremes matter more if a 20-point gap counts four times as much as a 10-point gap. Under that squared measure, the largest 10% account for 49.0% of critic–audience disagreement and 61.9% of disagreement between audiences. The principal components tell a similar story. Selecting the films with the largest scores in either direction on each component, the top tenth contributes 47.6% of the critic–audience component’s variance and 57.9% of the third component’s variance. [Shares for the top 1%, 5% and 10%, including principal component variance](tabs/gap_concentration.csv)
+
+Do other scores flag the same films? Take the 315 largest gaps between IMDb users and Metacritic critics. On Rotten Tomatoes, audiences and critics split in the same direction for 302 of them. Only 141 also land in Rotten Tomatoes’ most divided tenth. [Cross-source comparison](tabs/disagreement_across_sources.csv)
+
 ## Who likes a musical?
 
 The third principal component captures another 3.5% of the variation. Its largest weights pull IMDb and the Rotten Tomatoes audience in opposite directions. The film at one extreme is *Justin Bieber: Never Say Never* (2011). The archived IMDb score was 1.6/10. On Rotten Tomatoes, 65% of audiences and 65% of critics approved.
@@ -24,6 +37,8 @@ That split between audiences runs through whole genres. The table gives the aver
 |---|---:|---|---|
 | Musical | 108 | Rotten Tomatoes by 8.0 points | *Stomp the Yard* (2007), 82% approval on Rotten Tomatoes and 5.5/10 on IMDb |
 | Mystery | 157 | IMDb by 6.5 points | *Shutter Island* (2010), 8.2/10 on IMDb and 76% approval on Rotten Tomatoes |
+
+The largest audience splits contribute much more to the musical result. Remove the tenth of all films with the widest IMDb–Rotten Tomatoes audience gaps, keeping each film’s original percentile rank. The musical difference falls from 8.0 to 1.4 points. The mystery difference falls from 6.5 to 5.2. [Genre means after removing the most divided films](tabs/trimmed_disagreement.csv)
 
 Horror and sports films divide a different pair of judges. Critics ranked the 314 horror films 7.0 points higher than audiences did, on average. Audiences ranked the 79 sports films 8.0 points higher than critics did. All four genre patterns point the same way in two disjoint halves of the films and among pre-2019 releases with at least 10 Rotten Tomatoes critic reviews and 100 audience ratings. Films can carry more than one genre tag. [All genre, runtime, age-rating and decade comparisons](tabs/metadata_groups.csv) · [Film-level scores and metadata](tabs/film_components.csv)
 

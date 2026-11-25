@@ -1,0 +1,17 @@
+comparison,removed_pct,films_left,genre,genre_films_left,mean_signed_gap_points,mean_absolute_gap_all_films_left,refitted_component,refitted_variance_pct,IMDb users,Rotten Tomatoes audience,Rotten Tomatoes critics,Metacritic critics
+Audiences versus critics,0,3148,Horror,314,-7.027109,14.743745,2,11.169564,0.375296,0.613631,-0.413438,-0.558282
+Audiences versus critics,0,3148,Sport,79,8.017749,14.743745,2,11.169564,0.375296,0.613631,-0.413438,-0.558282
+Audiences versus critics,1,3116,Horror,312,-6.719442,14.298955,2,10.356355,0.371972,0.615928,-0.412667,-0.558548
+Audiences versus critics,1,3116,Sport,76,7.607901,14.298955,2,10.356355,0.371972,0.615928,-0.412667,-0.558548
+Audiences versus critics,5,2990,Horror,297,-4.790947,12.985149,2,8.34272,0.3695,0.616129,-0.408088,-0.563311
+Audiences versus critics,5,2990,Sport,69,4.971756,12.985149,2,8.34272,0.3695,0.616129,-0.408088,-0.563311
+Audiences versus critics,10,2833,Horror,281,-3.560188,11.733465,2,6.745049,0.380426,0.604705,-0.39883,-0.574928
+Audiences versus critics,10,2833,Sport,65,5.3355,11.733465,2,6.745049,0.380426,0.604705,-0.39883,-0.574928
+IMDb versus Rotten Tomatoes audience,0,3148,Musical,108,-7.979493,9.346528,3,3.472417,0.745264,-0.562106,-0.334037,0.130529
+IMDb versus Rotten Tomatoes audience,0,3148,Mystery,157,6.514196,9.346528,3,3.472417,0.745264,-0.562106,-0.334037,0.130529
+IMDb versus Rotten Tomatoes audience,1,3116,Musical,106,-7.031868,8.863698,3,3.041412,0.688746,-0.528271,-0.426736,0.253878
+IMDb versus Rotten Tomatoes audience,1,3116,Mystery,157,6.514196,8.863698,3,3.041412,0.688746,-0.528271,-0.426736,0.253878
+IMDb versus Rotten Tomatoes audience,5,2990,Musical,93,-3.354067,7.760547,3,2.737634,0.471447,-0.33996,-0.634998,0.508864
+IMDb versus Rotten Tomatoes audience,5,2990,Mystery,156,6.370243,7.760547,3,2.737634,0.471447,-0.33996,-0.634998,0.508864
+IMDb versus Rotten Tomatoes audience,10,2833,Musical,85,-1.367442,6.869477,3,2.591461,0.316751,-0.193837,-0.709732,0.598646
+IMDb versus Rotten Tomatoes audience,10,2833,Mystery,146,5.183657,6.869477,3,2.591461,0.316751,-0.193837,-0.709732,0.598646

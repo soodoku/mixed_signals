@@ -4,6 +4,7 @@ from itertools import combinations
 
 import numpy as np
 import pandas as pd
+from gap_concentration import analyze_concentration
 from metadata_patterns import analyze_metadata
 from score_patterns import analyze
 from settings import CORE, LABELS, MIN_FILMS, OUT, ROOT, SCORE_NAMES
@@ -79,3 +80,4 @@ if __name__ == "__main__":
     )
     analyze()
     analyze_metadata()
+    analyze_concentration()

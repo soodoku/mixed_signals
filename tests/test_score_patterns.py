@@ -25,6 +25,28 @@ class ScorePatternTests(unittest.TestCase):
                 initial[method][folds == 0], changed[method][folds == 0]
             )
 
+    def test_concentration_matches_film_level_distances(self):
+        films = pd.read_csv(ROOT / "tabs/film_components.csv")
+        results = pd.read_csv(ROOT / "tabs/gap_concentration.csv")
+        for label, field in [
+            ("Audiences versus critics", "audience_minus_critic_percentile"),
+            (
+                "IMDb versus Rotten Tomatoes audience",
+                "imdb_minus_rt_audience_percentile",
+            ),
+            ("Component 2", "pc2"),
+            ("Component 3", "pc3"),
+        ]:
+            values = films[field].abs().to_numpy()
+            for row in results[results.comparison.eq(label)].itertuples():
+                mass = values ** (2 if row.weighting == "Squared" else 1)
+                ordered = np.sort(mass)[::-1]
+                share = ordered[: row.top_films].sum() / mass.sum()
+                self.assertAlmostEqual(100 * share, row.share_pct, delta=0.002)
+                k = row.films_for_half
+                self.assertLess(ordered[: k - 1].sum(), mass.sum() / 2)
+                self.assertGreaterEqual(ordered[:k].sum(), mass.sum() / 2)
+
     def test_variance_shares_from_correlation_matrix(self):
         films = pd.read_csv(ROOT / "data/derived/films.csv")[patterns.FIELDS].dropna()
         eigenvalues = np.linalg.eigvalsh(films.corr())[::-1]
