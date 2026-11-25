@@ -89,6 +89,63 @@ def draw(metric):
     plt.close(fig)
 
 
+def draw_divided_films():
+    films = pd.read_csv(ROOT / "tabs/film_disagreements.csv")
+    fig, axes = plt.subplots(2, 1, figsize=(8.0, 4.7), sharex=True)
+    fig.subplots_adjust(left=0.28, right=0.90, top=0.90, bottom=0.14, hspace=0.78)
+    comparisons = [
+        (
+            "Where audiences and critics part ways",
+            "audience_minus_critic_percentile",
+            ["imdb_percentile", "rt_audience_percentile"],
+            ["rt_critics_percentile", "metacritic_percentile"],
+            "Audiences",
+            "Critics",
+        ),
+        (
+            "Where two audiences part ways",
+            "imdb_minus_rt_audience_percentile",
+            ["imdb_percentile"],
+            ["rt_audience_percentile"],
+            "IMDb",
+            "RT audience",
+        ),
+    ]
+    for ax, (heading, gap, left, right, first, second) in zip(axes, comparisons):
+        cases = films.loc[[films[gap].idxmax(), films[gap].idxmin()]]
+        ax.set_title(heading, loc="left", weight="bold", pad=8, fontsize=12)
+        ax.set(xlim=(0, 100), ylim=(-0.35, 1.55), xticks=[0, 25, 50, 75, 100])
+        ax.set_yticks(
+            [1, 0], [f"{r.film} ({r.release_year})" for r in cases.itertuples()]
+        )
+        ax.tick_params(length=0, labelcolor="#37434a", pad=7)
+        ax.spines[:].set_visible(False)
+        ax.grid(axis="x", color="#e2e5e7", linewidth=0.7)
+        ax.set_axisbelow(True)
+        for y, (_, row) in zip([1, 0], cases.iterrows()):
+            a, b = row[left].mean(), row[right].mean()
+            ax.plot([a, b], [y, y], color="#adb6bb", lw=2)
+            for x, name, marker, color in [
+                (a, first, "o", "#12635e"),
+                (b, second, "D", "#924c29"),
+            ]:
+                ax.scatter(x, y, s=38, marker=marker, color=color, zorder=3)
+                ax.annotate(
+                    f"{name} {x:.0f}",
+                    (x, y),
+                    xytext=(0, 6),
+                    textcoords="offset points",
+                    ha="center",
+                    color=color,
+                    fontsize=9,
+                )
+    axes[-1].set_xlabel("Percentile among films with all four scores", labelpad=8)
+    for fmt in ["png", "pdf"]:
+        fig.savefig(ROOT / "figs" / f"divided_films.{fmt}", dpi=180)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     draw("pearson")
     draw("reversal_pct")
+    draw_divided_films()

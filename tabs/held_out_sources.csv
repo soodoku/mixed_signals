@@ -1,0 +1,21 @@
+target,predictor,films,rmse,mae,spearman
+IMDb users,Rotten Tomatoes audience,3148,0.496937,0.339065,0.891157
+IMDb users,Rotten Tomatoes critics,3148,0.614449,0.468151,0.788182
+IMDb users,Metacritic critics,3148,0.644207,0.489746,0.746420
+IMDb users,"Other three, equal weights",3148,0.485774,0.361561,0.881939
+IMDb users,"Other three, fitted weights",3148,0.436563,0.309245,0.918557
+Rotten Tomatoes audience,IMDb users,3148,10.218030,7.532178,0.890271
+Rotten Tomatoes audience,Rotten Tomatoes critics,3148,13.795128,10.999972,0.724166
+Rotten Tomatoes audience,Metacritic critics,3148,15.000531,11.921388,0.657991
+Rotten Tomatoes audience,"Other three, equal weights",3148,11.978309,9.233150,0.800901
+Rotten Tomatoes audience,"Other three, fitted weights",3148,9.974617,7.319279,0.891533
+Rotten Tomatoes critics,IMDb users,3148,17.679909,14.225306,0.787157
+Rotten Tomatoes critics,Rotten Tomatoes audience,3148,19.304931,15.413853,0.723874
+Rotten Tomatoes critics,Metacritic critics,3148,12.275762,9.648501,0.915108
+Rotten Tomatoes critics,"Other three, equal weights",3148,13.653617,10.775220,0.880875
+Rotten Tomatoes critics,"Other three, fitted weights",3148,11.239126,8.903703,0.930243
+Metacritic critics,IMDb users,3148,12.268550,9.774426,0.745456
+Metacritic critics,Rotten Tomatoes audience,3148,13.892368,10.972966,0.657929
+Metacritic critics,Rotten Tomatoes critics,3148,8.125458,6.266381,0.915152
+Metacritic critics,"Other three, equal weights",3148,10.316056,8.104027,0.832771
+Metacritic critics,"Other three, fitted weights",3148,7.913586,6.112955,0.918510

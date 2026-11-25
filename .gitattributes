@@ -1,3 +1,5 @@
 data/raw/* -text
 data/raw/*.csv whitespace=cr-at-eol
 archive/original/data/*.csv -text
+# The verbatim GroupLens README uses seven equals signs as a heading underline.
+data/raw/movielens_terms.txt conflict-marker-size=32

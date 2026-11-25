@@ -35,40 +35,45 @@
 
 \usepackage[font=small,labelfont=bf]{caption}
 \input{../tabs/numbers.tex}
-\title{Mixed Signals\\[2pt]\large How closely do different sources rate the same films?}
-\author{Gaurav Sood}
-\date{}
 \begin{document}
-\maketitle
-\begin{abstract}
-Across \mscommon{} films, Rotten Tomatoes and Metacritic critic scores correlate at \mscriticsr{}, and Rotten Tomatoes and IMDb audience scores correlate at \msaudr{}. All four correlations between critic and audience scores are lower, ranging from \mslowcross{} to \mshighcross{}. Every comparison uses the same films.
-\end{abstract}
+\begin{center}
+{\LARGE Mixed Signals}\par\smallskip
+{\large What do you lose when you average movie ratings?}\par\smallskip
+Gaurav Sood
+\end{center}
+\noindent Audiences put \emph{I Am Sam} near the 90th percentile among \mscommon{} films. Critics put it near the 15th. A reader who averaged those ranks might take it for a film that both groups found ordinary. How much disagreement does that average conceal? And when does averaging help predict how another audience will rate a film?
 
-\section*{What a rating measures}
-In October 2020, Rotten Tomatoes reported two scores for \emph{The Catered Affair}. One of six critics gave the film a positive review, for a critic score of 17\%. Among 441 audience ratings, 71\% were positive. Both percentages describe the same film on the same site. They answer different questions because different people rated it.
+\section*{What the scores share}
+We compare two audience scores (IMDb and Rotten Tomatoes) and two critic scores (Metacritic and Rotten Tomatoes) for the same films. Because the sites use different scales, we subtract each score’s mean and divide by its standard deviation across films. Principal component analysis then finds the weighted average that captures the most variation across the four scores. The first component gives nearly equal weight to all four and accounts for \msshared{}\% of their total variation. The second accounts for \msdivide{}\%. It gives positive weight to both audience scores and negative weight to both critic scores. Using ranks in place of the original scores yields the same two patterns.
 
-Platforms also differ in how they count a favorable judgment. A mildly positive review and a rave contribute equally to the Rotten Tomatoes critic score. Metacritic incorporates how favorable each review was and gives some critics more weight than others. Among audiences, Rotten Tomatoes counts the share of ratings that meet its approval threshold. IMDb takes a weighted average of registered users’ ratings on a ten-point scale. A correlation measures how closely two scores rise and fall together across films. Two sources can agree closely in this sense even if one consistently gives higher ratings.\footnote{Score definitions from \href{https://www.rottentomatoes.com/about}{Rotten Tomatoes}, \href{https://help.imdb.com/article/imdb/track-movies-tv/ratings-faq/G67Y87TFYYP6TWAV}{IMDb}, and \href{https://metacritichelp.zendesk.com/hc/en-us/articles/14478499933079-How-do-you-compute-METASCORES}{Metacritic}.}
+To put the differences in familiar units, we rank films within each source, give ties their average rank, and express ranks as percentiles. We then average the two audience ranks and the two critic ranks separately. For \msgapcount{} films (\msgappct{}\%), these two averages lie at least 20 percentile points apart. Figure~\ref{fig:films} shows the largest differences in either direction. Even two audiences can disagree. On IMDb, \emph{Uncut Gems} earned 7.4/10. On Rotten Tomatoes, just 52\% of audience ratings were positive.
 
-\section*{Films and sources}
-A Google archive deposited in 2021 contains \msrows{} search results for titles drawn from Wikipedia’s annual lists of American films from 1950 through 2020. We checked each search title, the title Google returned, and the release year against IMDb records and counted each film identifier once. This yielded \msfilms{} distinct films. The film archive supplies the IMDb and Metacritic scores. For \mslinked{} films, we could also identify a listing in an October 2020 Rotten Tomatoes collection that distinguishes critics from audiences. We use its labeled scores for both groups. The \mscommon{} films with all four scores form the common sample.\footnote{\href{https://doi.org/10.7910/DVN/9HDZFU}{Google film archive}, \href{https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset}{Rotten Tomatoes collection}, and \href{https://data.imdb.com/non-commercial-datasets/}{IMDb title records}.}
+\begin{center}
+\centering\includegraphics[width=.86\linewidth]{../figs/divided_films.pdf}
+\captionof{figure}{The largest gaps in each direction. The upper panel averages within-source percentile ranks for each group. The lower panel compares the two audience ranks directly. RT denotes Rotten Tomatoes.}\label{fig:films}
+\end{center}
 
-The supporting tables also compare sources with less coverage. Of \msallpairs{} possible source pairs, \msgoodpairs{} rate at least 100 of the same films and give scores that vary across those films. Each of those estimates describes the films the two sources have in common.
+\clearpage
+\section*{Does averaging predict what another audience will think?}
+A fifth source gives us a test. MovieLens users cast \msvotes{} ratings between April 2021 and October 2023 for the \msmlfilms{} films with all four published scores and at least 100 later MovieLens ratings. For each film, the target is the average of those later ratings, in stars on a five-star scale. The unit is a film. Predicting an individual viewer’s taste would require a different test.
 
-\newpage
-\section*{Agreement across sources}
-Both critic scores agree more closely with each other than with either audience score (Figure~\ref{fig:scores}). The same pattern holds among the \msstrict{} films with at least ten Rotten Tomatoes critic reviews and a hundred audience ratings. Holding the films fixed still leaves differences in raters, scoring rules and collection dates.
+We assign films to ten groups by hashing their IMDb identifiers. For each group, we learn the scales and weights from the other nine groups, including those films’ later MovieLens outcomes. For an equal blend, we standardize each source on the training films, average those standardized scores and fit a straight line from that average to MovieLens stars. IMDb alone gets the same calibration. The fitted four-source model estimates a separate coefficient for each source. We predict each held-out film once and average the absolute errors, giving each film equal weight.
 
-\begin{figure}[h!]
-\centering\includegraphics[width=.89\linewidth]{../figs/score_correlations.pdf}
-\caption{Pearson correlations between published scores across \mscommon{} films. Each film receives equal weight.}\label{fig:scores}
-\end{figure}
+\begin{center}
+\begin{tabular}{lr}\toprule
+Published scores used & Average miss in stars \\ \midrule
+One score chosen at random & \msrandomsite{} \\
+All four, weighted equally & \msequal{} \\
+Two audience scores, weighted equally & \msaudblend{} \\
+IMDb alone & \msimdb{} \\
+All four, weights learned on other films & \msfitted{} \\ \bottomrule
+\end{tabular}
+\end{center}
 
-\subsection*{How often does switching sources reverse a ranking?}
-Consider two films that receive different scores from each of two sources. A reversal occurs when the sources rank those films in opposite order. IMDb users and the Rotten Tomatoes audience reverse \msaudrev{}\% of untied film pairs. Comparing IMDb users with Rotten Tomatoes critics raises the reversal rate to \mscrossrev{}\%. For the two audience scores, ties on either score exclude \msaudties{}\% of the \mspossible{} possible pairs.
+The four-score average improves on a score picked at random, where each published score has an equal chance of selection. IMDb alone comes closer still. Among the \mssplitfilms{} films for which critics’ and audiences’ ranks differ by at least 20 percentile points, the average misses by \mssplitequal{} stars and IMDb by \mssplitimdb{}. The advantage for IMDb persists if we require only 20 or as many as 250 later ratings per film. It also persists for a different outcome, the share of later ratings of at least 3.5 stars. IMDb misses that share by \msapprovimdb{} percentage points and the equal blend by \msapprovequal{}.
 
-\begin{table}[h!]
-\centering\small\input{../tabs/common_films.tex}
-\caption{Agreement for the same \mscommon{} films. Spearman correlations give tied films their average rank. Reversals are percentages of pairs untied on both scores.}\label{tab:common}
-\end{table}
+Do the critic scores help when the target is another critic score? We covered up each of the four published scores in turn and predicted it from the other three for held-out films. In every case the other score from the same rater group had lower mean absolute error than the equal blend. A fitted blend improved on both in all four cases. For the separate MovieLens audience, fitting the weights bought little over IMDb alone.
 
+\section*{Where the ratings come from}
+Wikipedia’s annual lists of American films, 1950--2020, yielded \msfilms{} verified IMDb film IDs. A \href{https://doi.org/10.7910/DVN/9HDZFU}{Google archive} deposited in March 2021 supplies the IMDb weighted user score and Metacritic weighted critic score. An \href{https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset}{October 2020 Rotten Tomatoes collection} supplies separate critic and audience approval percentages. Both groups can vary across sites in who rates a film and how ratings are combined. Only films with all four scores enter the comparison. Later votes come from \href{https://grouplens.org/datasets/movielens/32m/}{MovieLens 32M} (\href{https://doi.org/10.1145/2827872}{Harper and Konstan, 2015}). The predictive comparison describes films popular enough to attract the required number of MovieLens ratings.
 \end{document}

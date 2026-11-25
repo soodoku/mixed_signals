@@ -4,6 +4,7 @@ from itertools import combinations
 
 import numpy as np
 import pandas as pd
+from score_patterns import analyze
 from settings import CORE, LABELS, MIN_FILMS, OUT, ROOT, SCORE_NAMES
 
 
@@ -75,3 +76,4 @@ if __name__ == "__main__":
     comparisons(large_counts, CORE).to_csv(
         ROOT / "tabs/review_count_sensitivity.csv", index=False, float_format="%.8f"
     )
+    analyze()

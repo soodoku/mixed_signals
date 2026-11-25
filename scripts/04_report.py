@@ -3,6 +3,7 @@
 import json
 
 import pandas as pd
+from score_patterns import NAMES
 from settings import OUT, RAW, ROOT
 
 
@@ -67,6 +68,47 @@ def report():
         "lowcross": f"{cross_group.min():.2f}",
         "highcross": f"{cross_group.max():.2f}",
     }
+    pcs = pd.read_csv(tabs / "components.csv")
+    shares = (
+        pcs[pcs.scale.eq("Standardized scores")].set_index("component").variance_pct
+    )
+    gaps = pd.read_csv(tabs / "film_disagreements.csv")
+    large_gap = gaps.audience_minus_critic_percentile.abs().ge(20)
+    prediction = pd.read_csv(tabs / "movielens_predictions.csv").query(
+        "min_ratings == 100"
+    )
+    mean = prediction[prediction.target.eq("Mean stars")].set_index("predictor")
+    approval = prediction[prediction.target.eq("Approval percentage")].set_index(
+        "predictor"
+    )
+    details = pd.read_csv(tabs / "movielens_film_predictions.csv")
+    split = details[details.audience_minus_critic_percentile.abs().ge(20)]
+    split_errors = (
+        split[["imdb_prediction", "four_score_average_prediction"]]
+        .sub(split["movielens_mean_stars"], axis=0)
+        .abs()
+        .mean()
+    )
+    nums.update(
+        {
+            "shared": f"{shares[1]:.0f}",
+            "divide": f"{shares[2]:.0f}",
+            "gapcount": int(large_gap.sum()),
+            "gappct": f"{100*large_gap.mean():.0f}",
+            "mlfilms": int(mean.films.iloc[0]),
+            "votes": int(mean.ratings.iloc[0]),
+            "randomsite": f"{mean.loc[NAMES, 'mae'].mean():.3f}",
+            "imdb": f"{mean.loc['IMDb users', 'mae']:.3f}",
+            "audblend": f"{mean.loc['Audience average', 'mae']:.3f}",
+            "equal": f"{mean.loc['Four-source average', 'mae']:.3f}",
+            "fitted": f"{mean.loc['Four sources, fitted weights', 'mae']:.3f}",
+            "approvimdb": f"{approval.loc['IMDb users', 'mae']:.1f}",
+            "approvequal": f"{approval.loc['Four-source average', 'mae']:.1f}",
+            "splitfilms": len(split),
+            "splitimdb": f"{split_errors['imdb_prediction']:.3f}",
+            "splitequal": f"{split_errors['four_score_average_prediction']:.3f}",
+        }
+    )
     nums = {k: f"{v:,}" if isinstance(v, int) else v for k, v in nums.items()}
     (tabs / "numbers.tex").write_text(
         "".join("\\newcommand{\\ms" + k + "}{" + v + "}\n" for k, v in nums.items())

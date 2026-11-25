@@ -1,0 +1,55 @@
+target,predictor,films,rmse,mae,spearman,min_ratings,ratings
+Mean stars,IMDb users,2299,0.177098,0.135799,0.911646,20,976431
+Mean stars,Rotten Tomatoes audience,2299,0.259956,0.193669,0.830808,20,976431
+Mean stars,Rotten Tomatoes critics,2299,0.301967,0.236582,0.747124,20,976431
+Mean stars,Metacritic critics,2299,0.317653,0.248275,0.713032,20,976431
+Mean stars,Audience average,2299,0.201237,0.152669,0.892060,20,976431
+Mean stars,Critic average,2299,0.301114,0.235114,0.746397,20,976431
+Mean stars,Four-source average,2299,0.221099,0.173122,0.870243,20,976431
+Mean stars,"Audience, fitted weights",2299,0.177107,0.135845,0.912486,20,976431
+Mean stars,"Four sources, fitted weights",2299,0.175659,0.135015,0.914519,20,976431
+Approval percentage,IMDb users,2299,8.311265,6.449785,0.911622,20,976431
+Approval percentage,Rotten Tomatoes audience,2299,10.485274,8.110460,0.832718,20,976431
+Approval percentage,Rotten Tomatoes critics,2299,12.477238,10.052080,0.751594,20,976431
+Approval percentage,Metacritic critics,2299,13.217772,10.624122,0.716261,20,976431
+Approval percentage,Audience average,2299,8.561397,6.618981,0.892468,20,976431
+Approval percentage,Critic average,2299,12.473608,10.000024,0.750273,20,976431
+Approval percentage,Four-source average,2299,9.202401,7.278561,0.872274,20,976431
+Approval percentage,"Audience, fitted weights",2299,8.166937,6.348779,0.910020,20,976431
+Approval percentage,"Four sources, fitted weights",2299,8.026315,6.280210,0.911636,20,976431
+Mean stars,IMDb users,1276,0.152929,0.117052,0.918796,100,924814
+Mean stars,Rotten Tomatoes audience,1276,0.239148,0.175357,0.817741,100,924814
+Mean stars,Rotten Tomatoes critics,1276,0.277201,0.216273,0.732174,100,924814
+Mean stars,Metacritic critics,1276,0.296304,0.231522,0.690942,100,924814
+Mean stars,Audience average,1276,0.181329,0.136265,0.892468,100,924814
+Mean stars,Critic average,1276,0.279396,0.218335,0.724466,100,924814
+Mean stars,Four-source average,1276,0.202804,0.158507,0.865298,100,924814
+Mean stars,"Audience, fitted weights",1276,0.153068,0.117215,0.920388,100,924814
+Mean stars,"Four sources, fitted weights",1276,0.151879,0.116595,0.921705,100,924814
+Approval percentage,IMDb users,1276,6.876358,5.383476,0.918581,100,924814
+Approval percentage,Rotten Tomatoes audience,1276,9.685994,7.291617,0.820031,100,924814
+Approval percentage,Rotten Tomatoes critics,1276,11.297751,9.018543,0.742260,100,924814
+Approval percentage,Metacritic critics,1276,12.215464,9.788065,0.699824,100,924814
+Approval percentage,Audience average,1276,7.554181,5.811005,0.893258,100,924814
+Approval percentage,Critic average,1276,11.430900,9.158840,0.733846,100,924814
+Approval percentage,Four-source average,1276,8.234222,6.509589,0.870733,100,924814
+Approval percentage,"Audience, fitted weights",1276,6.862089,5.365261,0.918434,100,924814
+Approval percentage,"Four sources, fitted weights",1276,6.735704,5.277078,0.920221,100,924814
+Mean stars,IMDb users,758,0.156808,0.119768,0.896433,250,838999
+Mean stars,Rotten Tomatoes audience,758,0.234709,0.175421,0.791451,250,838999
+Mean stars,Rotten Tomatoes critics,758,0.263509,0.206527,0.696649,250,838999
+Mean stars,Metacritic critics,758,0.284769,0.221601,0.656413,250,838999
+Mean stars,Audience average,758,0.183455,0.136750,0.867539,250,838999
+Mean stars,Critic average,758,0.267048,0.209300,0.689584,250,838999
+Mean stars,Four-source average,758,0.198566,0.154930,0.842156,250,838999
+Mean stars,"Audience, fitted weights",758,0.156718,0.120028,0.898947,250,838999
+Mean stars,"Four sources, fitted weights",758,0.153958,0.118939,0.901702,250,838999
+Approval percentage,IMDb users,758,6.859843,5.420582,0.891829,250,838999
+Approval percentage,Rotten Tomatoes audience,758,9.460796,7.193015,0.793200,250,838999
+Approval percentage,Rotten Tomatoes critics,758,10.606095,8.341855,0.708097,250,838999
+Approval percentage,Metacritic critics,758,11.576372,9.130637,0.668835,250,838999
+Approval percentage,Audience average,758,7.576225,5.796448,0.865734,250,838999
+Approval percentage,Critic average,758,10.780771,8.492859,0.702270,250,838999
+Approval percentage,Four-source average,758,7.986177,6.252410,0.847971,250,838999
+Approval percentage,"Audience, fitted weights",758,6.867978,5.420478,0.892096,250,838999
+Approval percentage,"Four sources, fitted weights",758,6.673137,5.286508,0.897530,250,838999

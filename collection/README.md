@@ -24,3 +24,10 @@ python collection/reference_extracts.py title.basics.tsv.gz rt.zip "$(date -u +%
 ```
 
 Review changes against the frozen hashes and source rows before designating a new snapshot.
+
+After building the film identifiers with `python scripts/01_prepare_data.py`, the following commands regenerate the later audience counts and star totals. The extractor verifies the MovieLens 32M archive checksum, reads ratings in chunks, and retains the distributor’s terms alongside the compact extract.
+
+```sh
+curl -fL https://files.grouplens.org/datasets/movielens/ml-32m.zip -o ml-32m.zip
+python collection/movielens.py ml-32m.zip
+```
