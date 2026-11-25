@@ -1,0 +1,7 @@
+source_a,source_b,films,possible_orders,reversals,ties,untied_orders,reversal_pct,pearson,spearman,status
+IMDb users,Rotten Tomatoes audience,3148,4953378,571595,216918,4736460,12.06797904,0.85669313,0.89158720,reported
+IMDb users,Rotten Tomatoes critics,3148,4953378,912897,206400,4746978,19.23111925,0.77001988,0.78873220,reported
+IMDb users,Metacritic critics,3148,4953378,997771,223647,4729731,21.09572405,0.74327675,0.74710568,reported
+Rotten Tomatoes audience,Rotten Tomatoes critics,3148,4953378,1106669,125238,4828140,22.92122846,0.71736939,0.72486538,reported
+Rotten Tomatoes audience,Metacritic critics,3148,4953378,1233851,143146,4810232,25.65055074,0.65271081,0.65885753,reported
+Rotten Tomatoes critics,Metacritic critics,3148,4953378,566796,128230,4825148,11.74670704,0.89643591,0.91538793,reported

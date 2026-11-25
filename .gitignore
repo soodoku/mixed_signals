@@ -40,3 +40,18 @@ $RECYCLE.BIN/
 Network Trash Folder
 Temporary Items
 .apdisk
+# Generated caches and manuscript build intermediates
+__pycache__/
+.venv/
+.cache/
+ms/*.aux
+ms/*.log
+ms/*.fls
+ms/*.fdb_latexmk
+ms/*.out
+ms/*.xdv
+/raw.csv
+/title.basics.tsv.gz
+/rt.zip
+/after.html
+/catered.html

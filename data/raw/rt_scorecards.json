@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://www.rottentomatoes.com/m/after_last_season",
+    "retrieved": "2026-11-24",
+    "critics": {
+      "likedCount": 0,
+      "notLikedCount": 1,
+      "ratingCount": 1,
+      "reviewCount": 1,
+      "reviewsPageUrl": "/m/after_last_season/reviews",
+      "title": "Tomatometer"
+    },
+    "audience": {
+      "averageRating": "4.6",
+      "bandedRatingCount": "1,000+ Ratings",
+      "certified": false,
+      "reviewsPageUrl": "/m/after_last_season/reviews/all-audience",
+      "scorePercent": "92%",
+      "sentiment": "POSITIVE",
+      "title": "Popcornmeter"
+    }
+  },
+  {
+    "url": "https://www.rottentomatoes.com/m/the_catered_affair_1956",
+    "retrieved": "2026-11-24",
+    "critics": {
+      "averageRating": "4.60",
+      "certified": false,
+      "likedCount": 0,
+      "notLikedCount": 5,
+      "ratingCount": 5,
+      "reviewCount": 5,
+      "reviewsPageUrl": "/m/the_catered_affair_1956/reviews",
+      "scorePercent": "0%",
+      "sentiment": "NEGATIVE",
+      "title": "Tomatometer"
+    },
+    "audience": {
+      "averageRating": "3.7",
+      "bandedRatingCount": "250+ Ratings",
+      "certified": false,
+      "reviewsPageUrl": "/m/the_catered_affair_1956/reviews/all-audience",
+      "scorePercent": "70%",
+      "sentiment": "POSITIVE",
+      "title": "Popcornmeter"
+    }
+  }
+]

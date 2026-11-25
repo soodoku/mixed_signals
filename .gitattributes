@@ -1,0 +1,3 @@
+data/raw/* -text
+data/raw/*.csv whitespace=cr-at-eol
+archive/original/data/*.csv -text

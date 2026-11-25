@@ -1,0 +1,9 @@
+unit,decision,count
+panel,eligible,14013
+panel,missing IMDb ID,765
+panel,other title type,759
+panel,title requires review,599
+panel,query year requires review,102
+panel,person,70
+panel,outside release years,7
+panel,unresolved IMDb ID,4

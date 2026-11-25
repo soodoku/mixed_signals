@@ -1,0 +1,26 @@
+# Collection and provenance
+
+The original collection by Noah Finberg is pinned at commit `c80e60d23b0d80d41c8a19c48e303ccb5cc3e5da` in [google_kg_movie_scraper](https://github.com/NoahFinberg/google_kg_movie_scraper/tree/c80e60d23b0d80d41c8a19c48e303ccb5cc3e5da). Use `git submodule update --init` to populate the local copy. It contains the Wikipedia list builder, Google Knowledge Panel scraper, dependencies and original run instructions. The original Apify requests require credentials and may incur charges. The replication build reads the archived collection.
+
+The historical analysis at [commit 51e4ff7](https://github.com/soodoku/mixed_signals/tree/51e4ff756a66c3dd7c5ae93cd79043107a97fee6) is preserved under [archive/original](../archive/original). Its R code expects its original working directory and the Dataverse source CSV.
+
+## Rebuild the extracts
+
+Run from the repository root. Install the Python dependencies in `requirements.txt`. The Google download is about 985 MB. The archive extractor checks its Dataverse MD5. Ten short CSV fragments have a query fragment and no remaining fields. The extractor omits them and the preparation stage verifies title alignment with every published row.
+
+```sh
+curl -fL https://dataverse.harvard.edu/api/access/datafile/4435622 -o raw.csv
+python collection/extract_google.py raw.csv
+```
+
+The reference extractor takes IMDb’s compressed `title.basics.tsv.gz`, the 2020 Kaggle zip file, a retrieval date and historical-example HTML pages. It verifies the hash of the decompressed 2020 movie file. To repeat the historical analysis exactly, use the committed extracts. A fresh IMDb download or live RT page may differ. Supply the actual retrieval date for a new capture.
+
+```sh
+curl -fL https://datasets.imdbws.com/title.basics.tsv.gz -o title.basics.tsv.gz
+curl -fL https://www.kaggle.com/api/v1/datasets/download/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset -o rt.zip
+curl -fL https://www.rottentomatoes.com/m/after_last_season -o after.html
+curl -fL https://www.rottentomatoes.com/m/the_catered_affair_1956 -o catered.html
+python collection/reference_extracts.py title.basics.tsv.gz rt.zip "$(date -u +%F)" after.html catered.html
+```
+
+Review changes against the frozen hashes and source rows before designating a new snapshot.

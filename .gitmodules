@@ -1,0 +1,3 @@
+[submodule "collection/google_kg_movie_scraper"]
+	path = collection/google_kg_movie_scraper
+	url = https://github.com/NoahFinberg/google_kg_movie_scraper.git

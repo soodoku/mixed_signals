@@ -1,0 +1,191 @@
+source_a,source_b,films,possible_orders,reversals,ties,untied_orders,reversal_pct,pearson,spearman,status
+IMDb users,Rotten Tomatoes audience,7376,27199000,3443563,1201512,25997488,13.24575282,0.83326159,0.87266233,reported
+IMDb users,Rotten Tomatoes critics,7378,27213753,5226897,1142343,26071410,20.04838634,0.74941866,0.77268580,reported
+IMDb users,Metacritic critics,3689,6802516,1387759,304657,6497859,21.35717319,0.74074413,0.74184545,reported
+IMDb users,Google users,11340,64292130,21415546,4989780,59302350,36.11247446,0.46376420,0.37408348,reported
+IMDb users,Vudu,946,446985,156136,48453,398532,39.17778246,0.29699572,0.28436598,reported
+IMDb users,Letterboxd,2950,4349775,601953,455759,3894016,15.45841106,0.82720471,0.81178394,reported
+IMDb users,FilmAffinity,488,118828,18998,8395,110433,17.20319108,0.82545975,0.79505077,reported
+IMDb users,Trakt,184,16836,5918,1380,15456,38.28933747,0.24574979,0.30872153,reported
+IMDb users,iTunes,138,9453,3290,817,8636,38.09634090,0.33097303,0.32330477,reported
+IMDb users,Blu-ray.com,229,26106,8260,3564,22542,36.64271138,0.38089314,0.33679076,reported
+IMDb users,Movie Insider,190,17955,6268,1378,16577,37.81142547,0.23587535,0.32690222,reported
+IMDb users,ReelViews,425,90100,14743,21020,69080,21.34192241,0.61637171,0.63316305,reported
+IMDb users,IndieWire,79,3081,,,,,,,fewer than 100 shared films
+IMDb users,Fandor,62,1891,,,,,,,fewer than 100 shared films
+IMDb users,AllMovie,16,120,,,,,,,fewer than 100 shared films
+IMDb users,Classic Movie Hub,12,66,,,,,,,fewer than 100 shared films
+IMDb users,RingosTrack,3,3,,,,,,,fewer than 100 shared films
+IMDb users,French Films,7,21,,,,,,,fewer than 100 shared films
+IMDb users,Original Film Art,5,10,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,Rotten Tomatoes critics,7377,27206376,6490760,677376,26529000,24.46665913,0.68258617,0.69011806,reported
+Rotten Tomatoes audience,Metacritic critics,3148,4953378,1233851,143146,4810232,25.65055074,0.65271081,0.65885753,reported
+Rotten Tomatoes audience,Google users,7266,26393745,8118636,1680267,24713478,32.85104589,0.47763975,0.46635353,reported
+Rotten Tomatoes audience,Vudu,707,249571,74458,24327,225244,33.05659640,0.43123440,0.44395900,reported
+Rotten Tomatoes audience,Letterboxd,1003,502503,76112,34573,467930,16.26568076,0.80390488,0.82388770,reported
+Rotten Tomatoes audience,FilmAffinity,108,5778,1203,223,5555,21.65616562,0.73981284,0.74401585,reported
+Rotten Tomatoes audience,Trakt,8,28,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,iTunes,105,5460,1509,414,5046,29.90487515,0.51727730,0.53170515,reported
+Rotten Tomatoes audience,Blu-ray.com,19,171,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,Movie Insider,153,11628,4189,665,10963,38.21034388,0.27767248,0.32404870,reported
+Rotten Tomatoes audience,ReelViews,387,74691,14621,16508,58183,25.12933331,0.54950745,0.56796608,reported
+Rotten Tomatoes audience,IndieWire,54,1431,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,Fandor,7,21,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,French Films,1,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes audience,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,Metacritic critics,3148,4953378,566796,128230,4825148,11.74670704,0.89643591,0.91538793,reported
+Rotten Tomatoes critics,Google users,7268,26408278,10786730,1611718,24796560,43.50091303,0.20655487,0.18273179,reported
+Rotten Tomatoes critics,Vudu,707,249571,105410,23503,226068,46.62756339,0.09393376,0.09103030,reported
+Rotten Tomatoes critics,Letterboxd,1003,502503,84537,33871,468632,18.03910104,0.78470065,0.79658112,reported
+Rotten Tomatoes critics,FilmAffinity,108,5778,1344,203,5575,24.10762332,0.68160120,0.69547980,reported
+Rotten Tomatoes critics,Trakt,8,28,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,iTunes,105,5460,2241,377,5083,44.08813693,0.18688564,0.16341989,reported
+Rotten Tomatoes critics,Blu-ray.com,19,171,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,Movie Insider,153,11628,5426,623,11005,49.30486143,-0.06016083,0.00975010,reported
+Rotten Tomatoes critics,ReelViews,387,74691,10378,16302,58389,17.77389577,0.70639677,0.71531510,reported
+Rotten Tomatoes critics,IndieWire,54,1431,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,Fandor,7,21,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,French Films,1,0,,,,,,,fewer than 100 shared films
+Rotten Tomatoes critics,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,Google users,3628,6579378,2810789,412640,6166738,45.57983491,0.17335440,0.12386539,reported
+Metacritic critics,Vudu,15,105,,,,,,,fewer than 100 shared films
+Metacritic critics,Letterboxd,20,190,,,,,,,fewer than 100 shared films
+Metacritic critics,FilmAffinity,2,1,,,,,,,fewer than 100 shared films
+Metacritic critics,Trakt,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,iTunes,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,Blu-ray.com,1,0,,,,,,,fewer than 100 shared films
+Metacritic critics,Movie Insider,5,10,,,,,,,fewer than 100 shared films
+Metacritic critics,ReelViews,3,3,,,,,,,fewer than 100 shared films
+Metacritic critics,IndieWire,2,1,,,,,,,fewer than 100 shared films
+Metacritic critics,Fandor,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,French Films,0,0,,,,,,,fewer than 100 shared films
+Metacritic critics,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Google users,Vudu,906,409965,105489,53638,356327,29.60454863,0.50116590,0.51062860,reported
+Google users,Letterboxd,2301,2646150,892741,300848,2345302,38.06507648,0.41998631,0.31255586,reported
+Google users,FilmAffinity,366,66795,25633,4966,61829,41.45789193,0.34387389,0.23680078,reported
+Google users,Trakt,54,1431,,,,,,,fewer than 100 shared films
+Google users,iTunes,131,8515,2629,852,7663,34.30771238,0.40165959,0.42771243,reported
+Google users,Blu-ray.com,98,4753,,,,,,,fewer than 100 shared films
+Google users,Movie Insider,183,16653,5040,1206,15447,32.62769470,0.37466769,0.46560587,reported
+Google users,ReelViews,425,90100,31061,22445,67655,45.91087133,0.12674092,0.09559955,reported
+Google users,IndieWire,79,3081,,,,,,,fewer than 100 shared films
+Google users,Fandor,20,190,,,,,,,fewer than 100 shared films
+Google users,AllMovie,1,0,,,,,,,fewer than 100 shared films
+Google users,Classic Movie Hub,1,0,,,,,,,fewer than 100 shared films
+Google users,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Google users,French Films,7,21,,,,,,,fewer than 100 shared films
+Google users,Original Film Art,1,0,,,,,,,fewer than 100 shared films
+Vudu,Letterboxd,19,171,,,,,,,fewer than 100 shared films
+Vudu,FilmAffinity,3,3,,,,,,,fewer than 100 shared films
+Vudu,Trakt,0,0,,,,,,,fewer than 100 shared films
+Vudu,iTunes,1,0,,,,,,,fewer than 100 shared films
+Vudu,Blu-ray.com,3,3,,,,,,,fewer than 100 shared films
+Vudu,Movie Insider,0,0,,,,,,,fewer than 100 shared films
+Vudu,ReelViews,1,0,,,,,,,fewer than 100 shared films
+Vudu,IndieWire,0,0,,,,,,,fewer than 100 shared films
+Vudu,Fandor,0,0,,,,,,,fewer than 100 shared films
+Vudu,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Vudu,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Vudu,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Vudu,French Films,0,0,,,,,,,fewer than 100 shared films
+Vudu,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,FilmAffinity,54,1431,,,,,,,fewer than 100 shared films
+Letterboxd,Trakt,25,300,,,,,,,fewer than 100 shared films
+Letterboxd,iTunes,2,1,,,,,,,fewer than 100 shared films
+Letterboxd,Blu-ray.com,41,820,,,,,,,fewer than 100 shared films
+Letterboxd,Movie Insider,1,0,,,,,,,fewer than 100 shared films
+Letterboxd,ReelViews,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,IndieWire,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,Fandor,4,6,,,,,,,fewer than 100 shared films
+Letterboxd,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,French Films,0,0,,,,,,,fewer than 100 shared films
+Letterboxd,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,Trakt,11,55,,,,,,,fewer than 100 shared films
+FilmAffinity,iTunes,1,0,,,,,,,fewer than 100 shared films
+FilmAffinity,Blu-ray.com,6,15,,,,,,,fewer than 100 shared films
+FilmAffinity,Movie Insider,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,ReelViews,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,IndieWire,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,Fandor,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,AllMovie,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+FilmAffinity,French Films,1,0,,,,,,,fewer than 100 shared films
+FilmAffinity,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Trakt,iTunes,0,0,,,,,,,fewer than 100 shared films
+Trakt,Blu-ray.com,4,6,,,,,,,fewer than 100 shared films
+Trakt,Movie Insider,0,0,,,,,,,fewer than 100 shared films
+Trakt,ReelViews,0,0,,,,,,,fewer than 100 shared films
+Trakt,IndieWire,0,0,,,,,,,fewer than 100 shared films
+Trakt,Fandor,3,3,,,,,,,fewer than 100 shared films
+Trakt,AllMovie,2,1,,,,,,,fewer than 100 shared films
+Trakt,Classic Movie Hub,1,0,,,,,,,fewer than 100 shared films
+Trakt,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Trakt,French Films,0,0,,,,,,,fewer than 100 shared films
+Trakt,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+iTunes,Blu-ray.com,1,0,,,,,,,fewer than 100 shared films
+iTunes,Movie Insider,0,0,,,,,,,fewer than 100 shared films
+iTunes,ReelViews,0,0,,,,,,,fewer than 100 shared films
+iTunes,IndieWire,0,0,,,,,,,fewer than 100 shared films
+iTunes,Fandor,0,0,,,,,,,fewer than 100 shared films
+iTunes,AllMovie,0,0,,,,,,,fewer than 100 shared films
+iTunes,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+iTunes,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+iTunes,French Films,0,0,,,,,,,fewer than 100 shared films
+iTunes,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,Movie Insider,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,ReelViews,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,IndieWire,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,Fandor,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,AllMovie,2,1,,,,,,,fewer than 100 shared films
+Blu-ray.com,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,French Films,0,0,,,,,,,fewer than 100 shared films
+Blu-ray.com,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,ReelViews,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,IndieWire,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,Fandor,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,French Films,0,0,,,,,,,fewer than 100 shared films
+Movie Insider,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+ReelViews,IndieWire,0,0,,,,,,,fewer than 100 shared films
+ReelViews,Fandor,0,0,,,,,,,fewer than 100 shared films
+ReelViews,AllMovie,0,0,,,,,,,fewer than 100 shared films
+ReelViews,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+ReelViews,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+ReelViews,French Films,0,0,,,,,,,fewer than 100 shared films
+ReelViews,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+IndieWire,Fandor,0,0,,,,,,,fewer than 100 shared films
+IndieWire,AllMovie,0,0,,,,,,,fewer than 100 shared films
+IndieWire,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+IndieWire,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+IndieWire,French Films,0,0,,,,,,,fewer than 100 shared films
+IndieWire,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Fandor,AllMovie,0,0,,,,,,,fewer than 100 shared films
+Fandor,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+Fandor,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Fandor,French Films,0,0,,,,,,,fewer than 100 shared films
+Fandor,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+AllMovie,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
+AllMovie,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+AllMovie,French Films,0,0,,,,,,,fewer than 100 shared films
+AllMovie,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+Classic Movie Hub,RingosTrack,0,0,,,,,,,fewer than 100 shared films
+Classic Movie Hub,French Films,0,0,,,,,,,fewer than 100 shared films
+Classic Movie Hub,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+RingosTrack,French Films,0,0,,,,,,,fewer than 100 shared films
+RingosTrack,Original Film Art,0,0,,,,,,,fewer than 100 shared films
+French Films,Original Film Art,0,0,,,,,,,fewer than 100 shared films
