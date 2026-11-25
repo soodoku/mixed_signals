@@ -1,52 +1,51 @@
 # Mixed Signals
 
-*I Am Sam* (2001) and *The Souvenir* (2019) both look middling if you average their standing across four published movie scores. Audiences put *I Am Sam* near the top of the list and critics put it near the bottom. For *The Souvenir*, the verdicts run the other way. How often does a single score hide a split like this? And if you want to know what another audience will think, does averaging help?
+Which 2019 movie got the better audience rating, *Cats* or *Uncut Gems*? On Rotten Tomatoes, *Cats* won by a point. On IMDb, *Uncut Gems* won by 4.6 points out of ten. Rotten Tomatoes audiences gave *Justin Bieber: Never Say Never* and *Tinker Tailor Soldier Spy* identical approval scores. On IMDb, the two films were 5.5 points apart.
 
-[Read the paper](ms/main.pdf) · [Explore the films](tabs/film_disagreements.csv) · [See the predictions for each film](tabs/movielens_film_predictions.csv)
+| Film | IMDb users (out of 10) | Rotten Tomatoes audience approval | Rotten Tomatoes critic approval | Metacritic critics (out of 100) |
+|---|---:|---:|---:|---:|
+{{filmRows}}
 
-## What four scores agree on
+We compared all four scores on {{common}} films. Averaging them hides some sharp disagreements. For {{mlfilms}} films, an equal blend missed the later MovieLens average by {{equal}} stars. IMDb alone missed by {{imdb}}.
 
-Across {{common}} films, one weighted average explains {{shared}}% of the variation in the four scores. Give each score the same spread first, and the weights that capture the most variation are nearly equal. The next {{divide}}% follows a recognizable pattern. It distinguishes films that audiences rated unusually highly relative to critics and films that critics favored. [Principal component results](tabs/components.csv)
+[Read the two-page paper](ms/main.pdf) · [Look up a film](tabs/film_disagreements.csv)
 
-To see how large the split can get, rank the films within each source. Average the two audience ranks and the two critic ranks separately. For {{gapcount}} films ({{gappct}}%), the two groups place the same film at least 20 percentile points apart. The figure shows the largest gap in each direction, first between audiences and critics, then between the two audiences.
+## Where does the average hide a split?
 
-![I Am Sam and The Souvenir divide critics and audiences. Uncut Gems and Valley Girl divide IMDb and Rotten Tomatoes audiences.](figs/divided_films.png)
+Audiences put *I Am Sam* near the 90th percentile. Critics put it near the 15th. Average those ranks and the film looks ordinary. *The Souvenir* lands near the middle by the opposite route.
 
-Even the word *audience* hides differences. IMDb users gave *Uncut Gems* 7.4/10, high enough for the 82nd percentile. Only 52% of Rotten Tomatoes audience ratings were positive, putting it at the 32nd percentile there. On MovieLens, 1,206 of the 1,573 later raters (77%) gave it at least 3.5 stars. For the 2020 remake of *Valley Girl*, IMDb users gave 5.4/10 while 87% of the Rotten Tomatoes audience approved. The sites draw their own voters and count votes differently. These data cannot tell us how the same people would vote on each site. [Scores, ranks and rating counts](tabs/film_disagreements.csv)
+![The largest splits in both directions. Audiences favored I Am Sam and critics favored The Souvenir. IMDb users favored Uncut Gems and Rotten Tomatoes audiences favored Valley Girl.](figs/divided_films.png)
+
+We rank films within each source, then average the two audience ranks and the two critic ranks separately. For {{gapcount}} films ({{gappct}}%), the groups place the same film at least 20 percentile points apart. The lower panel compares the audiences directly. Its *Valley Girl* is the 2020 remake. And while just 52% of Rotten Tomatoes audience ratings for *Uncut Gems* were positive, 1,206 of the 1,573 later MovieLens raters gave it at least 3.5 stars. [Scores, ranks and rating counts](tabs/film_disagreements.csv)
 
 ## How many films account for half the disagreement?
 
-Give each film one vote. Within each source, rank it against the other films. Take the distance between the ranks, so a 20-point gap counts the same whichever group likes the film more. Sort films from the largest gap to the smallest and add up those distances.
+A 20-point rank gap counts the same whichever group liked the film more. Sort the films from the widest gap to the narrowest and add up those distances.
 
-| Comparison | Share of total distance in the most divided 10% | Films needed to reach half the total |
+| Whose rankings differ? | Share of total distance in the most divided 10% | Films needed to account for half |
 |---|---:|---:|
-| Audiences and critics (two scores each) | {{criticTopShare}}% | {{criticHalfCount}} of {{common}} |
-| IMDb users and the Rotten Tomatoes audience | {{audienceTopShare}}% | {{audienceHalfCount}} of {{common}} |
+| Audiences and critics | {{criticTopShare}}% | {{criticHalfCount}} of {{common}} |
+| IMDb users and Rotten Tomatoes audiences | {{audienceTopShare}}% | {{audienceHalfCount}} of {{common}} |
 
-The extremes matter more if a 20-point gap counts four times as much as a 10-point gap. Under that squared measure, the largest 10% account for {{criticSquaredShare}}% of critic–audience disagreement and {{audienceSquaredShare}}% of disagreement between audiences. The principal components tell a similar story. Selecting the films with the largest scores in either direction on each component, the top tenth contributes {{criticComponentTop}}% of the critic–audience component’s variance and {{audComponentTop}}% of the third component’s variance. [Shares for the top 1%, 5% and 10%, including principal component variance](tabs/gap_concentration.csv)
+The answer changes if a 20-point gap counts four times as much as a 10-point gap. With gaps squared, the most divided tenth accounts for {{criticSquaredShare}}% of the disagreement between critics and audiences and {{audienceSquaredShare}}% between the two audiences. [Top 1%, 5% and 10%](tabs/gap_concentration.csv)
 
-Do other scores flag the same films? Take the {{selectedCount}} largest gaps between IMDb users and Metacritic critics. On Rotten Tomatoes, audiences and critics split in the same direction for {{sameDirection}} of them. Only {{alsoExtreme}} also land in Rotten Tomatoes’ most divided tenth. [Cross-source comparison](tabs/disagreement_across_sources.csv)
+Do the same titles divide people elsewhere? Of the {{selectedCount}} films with the largest gaps between IMDb users and Metacritic critics, {{sameDirection}} split Rotten Tomatoes audiences and critics in the same direction. Only {{alsoExtreme}} made Rotten Tomatoes’ own most-divided tenth. [Cross-source comparison](tabs/disagreement_across_sources.csv)
 
 ## Who likes a musical?
 
-The third principal component captures another {{thirdshare}}% of the variation. Its largest weights pull IMDb and the Rotten Tomatoes audience in opposite directions. The film at one extreme is *Justin Bieber: Never Say Never* (2011). The archived IMDb score was 1.6/10. On Rotten Tomatoes, 65% of audiences and 65% of critics approved.
+IMDb users ranked mysteries {{mysterygap}} percentile points higher, on average, than Rotten Tomatoes audiences did. Musicals went the other way by {{musicalgap}} points. Each dot below is one film. The dots form stacks four percentile points wide. Zero marks agreement on where a film ranks.
 
-That split between audiences runs through whole genres. The table gives the average difference between the two audiences’ percentile ranks. The examples are the largest gaps in the indicated direction within each genre.
+![Audience rank differences for musicals and mysteries. Stomp the Yard lies far toward Rotten Tomatoes. Shutter Island lies toward IMDb.](figs/audience_gaps_by_genre.png)
 
-| Archived genre | Films | Audience that ranks the genre higher, on average | Largest example |
-|---|---:|---|---|
-| Musical | {{musicalfilms}} | Rotten Tomatoes by {{musicalgap}} points | *Stomp the Yard* (2007), 82% approval on Rotten Tomatoes and 5.5/10 on IMDb |
-| Mystery | {{mysteryfilms}} | IMDb by {{mysterygap}} points | *Shutter Island* (2010), 8.2/10 on IMDb and 76% approval on Rotten Tomatoes |
+Remove the tenth of all films with the largest audience splits. The musical gap shrinks from {{musicalgap}} to {{musicalTrim}} points. The mystery gap moves from {{mysterygap}} to {{mysteryTrim}}. Critics rank the {{horrorfilms}} horror films {{horrorgap}} points higher than audiences do. Audiences rank the {{sportfilms}} sports films {{sportgap}} points higher than critics do. All four genre differences point the same way in each half of the sample and among pre-2019 films with at least 10 critic reviews and 100 audience ratings on Rotten Tomatoes. A film can carry several genre tags. [Genre results and sample restrictions](tabs/metadata_groups.csv) · [Results after dropping extremes](tabs/trimmed_disagreement.csv)
 
-The largest audience splits contribute much more to the musical result. Remove the tenth of all films with the widest IMDb–Rotten Tomatoes audience gaps, keeping each film’s original percentile rank. The musical difference falls from {{musicalgap}} to {{musicalTrim}} points. The mystery difference falls from {{mysterygap}} to {{mysteryTrim}}. [Genre means after removing the most divided films](tabs/trimmed_disagreement.csv)
+Principal component analysis puts these differences in perspective. Once we give each published score the same spread, a nearly equal average captures {{shared}}% of their total variation. A second component separates critics from audiences ({{divide}}%). The third gives its largest opposing weights to the two audiences ({{thirdshare}}%). Its most extreme film is the Justin Bieber concert documentary in the opening table. The top tenth of films by distance from the center of each component accounts for {{criticComponentTop}}% of the second component’s variance and {{audComponentTop}}% of the third’s. [Component weights](tabs/components.csv) · [Scores for each film](tabs/film_components.csv)
 
-Horror and sports films divide a different pair of judges. Critics ranked the {{horrorfilms}} horror films {{horrorgap}} points higher than audiences did, on average. Audiences ranked the {{sportfilms}} sports films {{sportgap}} points higher than critics did. All four genre patterns point the same way in two disjoint halves of the films and among pre-2019 releases with at least 10 Rotten Tomatoes critic reviews and 100 audience ratings. Films can carry more than one genre tag. [All genre, runtime, age-rating and decade comparisons](tabs/metadata_groups.csv) · [Film-level scores and metadata](tabs/film_components.csv)
+## Does averaging help predict another audience’s verdict?
 
-## Does averaging predict what another audience will think?
+MovieLens users cast {{votes}} later ratings across {{mlfilms}} films with at least 100 ratings apiece. We predicted each film’s mean star rating using conversions learned on other films. For an equal blend, we first put each score on a common scale. Every method predicted the same films, and each film counted once.
 
-MovieLens users cast {{votes}} later ratings for {{mlfilms}} films with at least 100 ratings apiece. We used each film’s average star rating as the target. We put films into ten groups and predicted each group using scale conversions and weights learned from the other nine. All methods saw the same films. Each film counts once in the results.
-
-| Published scores used | Average miss in MovieLens stars |
+| Published scores used | Average miss (MovieLens stars) |
 |---|---:|
 | One score chosen at random | {{randomsite}} |
 | All four, weighted equally | {{equal}} |
@@ -54,17 +53,15 @@ MovieLens users cast {{votes}} later ratings for {{mlfilms}} films with at least
 | IMDb alone | {{imdb}} |
 | All four, weights learned on other films | {{fitted}} |
 
-An equal blend beats picking a score at random. But if the choice is between that blend and IMDb, IMDb comes closer. The cost of averaging is especially visible for the {{splitfilms}} films where critics and audiences rank the film at least 20 points apart. There, the four-score blend misses by {{splitequal}} stars on average and IMDb misses by {{splitimdb}}. Changing the target to the share of MovieLens users giving at least 3.5 stars produces the same ordering. IMDb misses by {{approvimdb}} percentage points and the equal blend by {{approvequal}}. [Prediction results and rating-count thresholds](tabs/movielens_predictions.csv)
+Averaging beats picking a score at random. IMDb alone does better still, especially for the {{splitfilms}} films where audiences and critics rank the film at least 20 points apart. There the equal blend misses by {{splitequal}} stars and IMDb by {{splitimdb}}. IMDb also comes closer when predicting the share of MovieLens users giving at least 3.5 stars. Its average miss is {{approvimdb}} percentage points, against {{approvequal}} for the equal blend. [Film predictions](tabs/movielens_film_predictions.csv) · [Results for other rating-count thresholds](tabs/movielens_predictions.csv)
 
-The answer depends on whose judgment you want. As a separate check, we covered up each of the four published scores in turn. In all four cases, the other source from the same group of raters came closer on average than an equal blend of the three available scores. Fitting the weights on other films improved on the same-group source in all four cases. [Held-out source results](tabs/held_out_sources.csv)
+The weights matter when the target changes. We covered up each published score in turn. In all four cases the other score from the same group of raters came closer than an equal blend of the three remaining scores. Learning the three weights on other films improved on both. [Results for each target](tabs/held_out_sources.csv)
 
-## Films and sources
+## Data and reproduction
 
-We matched {{films}} films from Wikipedia’s annual lists of American films (1950–2020) to IMDb identifiers. The comparison uses the {{common}} with all four scores. A Google film archive deposited in March 2021 supplies the IMDb weighted audience rating and the Metacritic weighted critic score. An October 2020 Rotten Tomatoes collection supplies the percentages of critics and audience members who rated the film positively. The independent audience ratings come from MovieLens 32M, April 2021 through October 2023. Each prediction describes the average among MovieLens members who rated that film. [Data sources, matching and licenses](data/README.md) · [GroupLens MovieLens 32M](https://grouplens.org/datasets/movielens/32m/)
+The sample starts with Wikipedia’s annual lists of American films from 1950 through 2020. We matched {{films}} distinct films to IMDb identifiers. The {{common}} with all four scores enter the comparison. A Google archive deposited in March 2021 supplies the IMDb and Metacritic scores. An October 2020 Rotten Tomatoes collection identifies which approval percentage belongs to critics and which to audiences. The later votes come from MovieLens 32M, April 2021 through October 2023. [Data sources and matching rules](data/README.md) · [GroupLens MovieLens 32M](https://grouplens.org/datasets/movielens/32m/)
 
-One other way to read the scores is to take two films that received different scores on both sites. IMDb users and the Rotten Tomatoes audience put them in opposite order {{audrev}}% of the time. For IMDb users and Rotten Tomatoes critics, the rate is {{crossrev}}%. [Film-pair reversals and ties](tabs/common_films.csv) · [Comparisons across all platforms with at least 100 shared films](tabs/platform_pairs.csv)
-
-## Reproduce the analysis
+For readers choosing between two movies, IMDb and Rotten Tomatoes audiences rank the pair in opposite order {{audrev}}% of the time when neither score is tied. Compare IMDb users with Rotten Tomatoes critics and that rises to {{crossrev}}%. [Rank reversals](tabs/common_films.csv) · [Other platforms with at least 100 shared films](tabs/platform_pairs.csv)
 
 With Python 3.13 or 3.14, XeLaTeX and latexmk installed, run
 
@@ -73,4 +70,4 @@ make restore
 make check
 ```
 
-The [scripts](scripts) rebuild the film data, estimates, figures, README and paper from the committed inputs. [Collection scripts and source downloads](collection/README.md) · [CC BY 2.0 for project text](https://creativecommons.org/licenses/by/2.0/) · [MovieLens data terms](data/raw/movielens_terms.txt)
+The [analysis scripts](scripts) rebuild the data, exhibits, README and paper from the committed inputs. [Collection scripts and source downloads](collection/README.md) · [Project text license](https://creativecommons.org/licenses/by/2.0/) · [MovieLens terms](data/raw/movielens_terms.txt)

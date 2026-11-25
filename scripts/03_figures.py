@@ -1,6 +1,7 @@
 """Render the same-film comparison for the paper and the repository landing page."""
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from matplotlib.ticker import PercentFormatter
 from settings import ROOT
@@ -145,7 +146,74 @@ def draw_divided_films():
     plt.close(fig)
 
 
+def draw_genre_gaps():
+    films = pd.read_csv(ROOT / "tabs/film_components.csv")
+    gap = "imdb_minus_rt_audience_percentile"
+    tags = films.genre.str.get_dummies("/")
+    fig, axes = plt.subplots(2, 1, figsize=(8, 4.85), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.95, bottom=0.20, top=0.91, hspace=0.32)
+    for ax, genre, example_id in zip(
+        axes, ["Musical", "Mystery"], ["tt0775539", "tt1130884"]
+    ):
+        sample = films.loc[tags[genre].eq(1)].sort_values([gap, "imdb_id"]).copy()
+        # Stack one dot per film at the nearest four-point bin center.
+        sample["bin"] = 4 * np.floor(sample[gap] / 4 + 0.5)
+        sample["level"] = sample.groupby("bin").cumcount() + 1
+        ax.scatter(sample.bin, sample.level, s=7.5, color="#63948d", linewidths=0)
+        example = sample.set_index("imdb_id").loc[example_id]
+        ax.scatter(example.bin, example.level, s=18, color="#934b2d", zorder=3)
+        ax.annotate(
+            example.film,
+            xy=(example.bin, example.level),
+            xytext=(7, 17),
+            textcoords="offset points",
+            ha="left",
+            fontsize=10,
+            color="#783b23",
+            arrowprops={"arrowstyle": "-", "color": "#934b2d", "lw": 0.8},
+        )
+        heading = "Musicals" if genre == "Musical" else "Mysteries"
+        ax.set_title(
+            f"{heading}  ·  {len(sample)} films",
+            loc="left",
+            weight="bold",
+            fontsize=12,
+            pad=2,
+        )
+        ax.axvline(0, color="#7c8585", lw=0.8, zorder=0)
+        ax.axhline(0, color="#c1c9c9", lw=0.8, zorder=0)
+        ax.set_yticks([])
+        ax.spines[:].set_visible(False)
+        ax.tick_params(length=0)
+    axes[-1].set(xlim=(-72, 72), xticks=[-60, -40, -20, 0, 20, 40, 60])
+    axes[-1].set_xlabel(
+        "IMDb percentile minus Rotten Tomatoes audience percentile", labelpad=8
+    )
+    axes[-1].text(
+        0,
+        -0.50,
+        "← Higher on Rotten Tomatoes",
+        transform=axes[-1].transAxes,
+        color="#344c4b",
+        ha="left",
+        fontsize=10,
+    )
+    axes[-1].text(
+        1,
+        -0.50,
+        "Higher on IMDb →",
+        transform=axes[-1].transAxes,
+        color="#344c4b",
+        ha="right",
+        fontsize=10,
+    )
+    for fmt in ["png", "pdf"]:
+        fig.savefig(ROOT / "figs" / f"audience_gaps_by_genre.{fmt}", dpi=180)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     draw("pearson")
     draw("reversal_pct")
     draw_divided_films()
+    draw_genre_gaps()

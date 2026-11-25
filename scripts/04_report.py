@@ -198,6 +198,16 @@ def report():
         tabs / "score_examples.csv", index=False, float_format="%.0f"
     )
     template = (ROOT / "docs/readme_template.md").read_text()
+    examples = films.set_index("imdb_id").loc[
+        ["tt5697572", "tt5727208", "tt1702443", "tt1340800"]
+    ]
+    film_rows = [
+        f"| *{f.film}* ({f.release_year}) | {f.imdb_user_score_10:.1f} |"
+        f" {f.rt_audience_pct:.0f}% | {f.rt_critics_pct:.0f}% |"
+        f" {f.metacritic_score_100:.0f} |"
+        for f in examples.itertuples()
+    ]
+    template = template.replace("{{filmRows}}", "\n".join(film_rows))
     for name, value in nums.items():
         template = template.replace("{{" + name + "}}", value)
     if "{{" in template:
