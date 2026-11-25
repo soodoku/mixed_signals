@@ -89,6 +89,21 @@ def report():
         .abs()
         .mean()
     )
+    groups = pd.read_csv(tabs / "metadata_groups.csv")
+    genres = groups.query("feature == 'genre' and sample == 'All films'").set_index(
+        "group"
+    )
+    for genre in ["Musical", "Mystery", "Horror", "Sport"]:
+        row = genres.loc[genre]
+        audience = genre in ["Musical", "Mystery"]
+        gap = (
+            row.mean_imdb_minus_rt_audience
+            if audience
+            else row.mean_audience_minus_critics
+        )
+        nums[genre.lower() + "films"] = int(row.films)
+        nums[genre.lower() + "gap"] = f"{abs(gap):.1f}"
+    nums["thirdshare"] = f"{shares[3]:.1f}"
     nums.update(
         {
             "shared": f"{shares[1]:.0f}",

@@ -1,0 +1,144 @@
+feature,group,sample,films,mean_audience_minus_critics,mean_imdb_minus_rt_audience,median_imdb_minus_rt_audience,mean_pc1,mean_pc2,mean_pc3,mean_pc4
+genre,Action,All films,527,4.2361,0.1935,1.6995,-0.2981,0.2089,0.1215,-0.0368
+genre,Adventure,All films,211,1.8592,0.6842,1.8583,0.1899,0.1,0.069,-0.0458
+genre,Comedy,All films,738,-0.3399,-2.3604,-1.1277,-0.255,0.0397,-0.1223,-0.0453
+genre,Comedy-drama,All films,65,-4.133,1.0432,1.8583,0.3045,-0.2437,0.1022,0.2925
+genre,Crime,All films,186,-2.5726,2.5875,3.2878,0.34,-0.1111,0.1585,0.0306
+genre,Documentary,All films,38,-1.7298,-1.9896,0.6512,0.9081,-0.0634,-0.4971,0.1268
+genre,Drama,All films,1006,1.5486,0.4418,1.3342,0.3348,0.0661,0.028,0.1061
+genre,Family,All films,233,-0.8028,-3.3158,-1.6201,-0.0071,-0.017,-0.2651,0.126
+genre,Fantasy,All films,127,0.1776,-1.1006,-0.6194,-0.0989,0.0241,-0.1234,0.0062
+genre,Horror,All films,314,-7.0271,2.1587,1.8901,-0.5824,-0.4092,0.0127,-0.2358
+genre,Indie film,All films,76,-3.3,-1.8077,-1.3659,0.4417,-0.1474,-0.2844,-0.0353
+genre,Musical,All films,108,2.5389,-7.9795,-3.8358,0.3085,0.1341,-0.6466,0.4039
+genre,Mystery,All films,157,-4.6818,6.5142,4.3679,-0.0768,-0.3147,0.3377,-0.1309
+genre,Rom-com,All films,49,-1.2643,-3.8807,-1.2706,-0.5267,-0.0536,-0.101,0.2797
+genre,Romance,All films,406,3.5048,-2.3442,-0.6036,0.0173,0.193,-0.0596,0.2184
+genre,Sci-fi,All films,261,0.0961,3.753,4.3043,-0.1588,-0.0244,0.3067,-0.1855
+genre,Sport,All films,79,8.0177,-3.6171,-1.493,0.0356,0.3859,-0.0742,0.2204
+genre,Thriller,All films,506,-2.2858,4.7621,4.7014,-0.2444,-0.1598,0.295,-0.1067
+genre,War,All films,93,4.1562,2.108,1.1118,0.4011,0.1771,0.2004,0.1438
+genre,Western,All films,64,-1.4572,0.4487,1.1356,0.4142,-0.0539,-0.0918,-0.2202
+maturity_rating,G,All films,97,-0.058,-0.6068,1.5089,0.5732,-0.0361,-0.1944,0.227
+maturity_rating,PG,All films,603,1.6325,-2.8409,-1.1912,0.0647,0.1068,-0.2088,-0.0034
+maturity_rating,PG-13,All films,830,4.0174,-1.3232,0.5797,-0.2433,0.2056,0.0323,0.156
+maturity_rating,R,All films,1387,-2.3448,2.1586,2.446,0.022,-0.1283,0.1121,-0.0915
+release_decade,1950,All films,60,-1.129,2.6361,1.3024,1.2624,-0.1281,0.1708,0.5041
+release_decade,1960,All films,102,1.7269,0.9331,0.4606,0.9919,0.0761,-0.0032,0.1213
+release_decade,1970,All films,220,-1.923,1.3303,1.4771,0.4862,-0.1234,-0.0272,-0.0894
+release_decade,1980,All films,469,-0.4006,-0.2012,0.6512,0.0058,0.0303,-0.0906,-0.3322
+release_decade,1990,All films,517,2.417,-0.2689,0.4606,0.0179,0.1187,0.0564,0.0715
+release_decade,2000,All films,749,3.1648,0.3595,1.3342,-0.2327,0.1341,0.0981,0.1334
+release_decade,2010,All films,1001,-3.0763,0.1186,1.9377,-0.1094,-0.1517,-0.0237,-0.0131
+release_decade,2020,All films,30,-1.268,-23.3519,-18.6547,-0.4023,0.0989,-1.346,0.3012
+runtime_band,Under 90 min,All films,216,-2.9999,-1.1511,0.2938,-0.5454,-0.1635,-0.1738,0.0225
+runtime_band,90–109 min,All films,1398,-1.7384,-0.9578,0.6512,-0.2393,-0.0647,-0.0502,-0.0417
+runtime_band,110–129 min,All films,936,1.8894,0.3081,1.7471,0.1562,0.0883,0.0147,-0.0094
+runtime_band,130 min or more,All films,384,5.6705,3.4979,2.446,0.6308,0.23,0.3205,0.2344
+genre,Action,Half A,274,4.4527,0.4249,2.0963,-0.29,0.236,0.0929,-0.0349
+genre,Adventure,Half A,96,1.7597,-0.2226,1.6925,0.1778,0.141,0.0732,0.0989
+genre,Comedy,Half A,389,-0.3246,-1.957,-0.559,-0.227,0.0633,-0.1336,-0.0855
+genre,Comedy-drama,Half A,41,-1.7857,0.8779,1.8012,0.2654,-0.1179,0.1923,0.4307
+genre,Crime,Half A,99,-3.9229,2.7931,1.2733,0.459,-0.1657,0.1534,0.0945
+genre,Documentary,Half A,26,0.5901,-0.3368,0.5901,1.0794,0.095,-0.1107,0.1856
+genre,Drama,Half A,496,0.9676,0.5561,1.087,0.3188,0.0626,0.0516,0.1536
+genre,Family,Half A,118,-1.5552,-3.1961,-1.9565,0.043,-0.0209,-0.316,0.1594
+genre,Fantasy,Half A,68,0.3101,-2.6726,-0.6366,-0.136,0.0187,-0.2191,0.2785
+genre,Horror,Half A,146,-6.6923,2.5323,1.941,-0.6609,-0.3908,0.0118,-0.2199
+genre,Indie film,Half A,36,-1.9237,-3.2867,-3.8043,0.519,-0.0732,-0.3513,0.0779
+genre,Musical,Half A,60,0.4907,-9.543,-6.5683,0.2655,0.0728,-0.7785,0.4853
+genre,Mystery,Half A,75,-7.0393,6.8133,4.5342,-0.105,-0.4096,0.3651,-0.1496
+genre,Rom-com,Half A,24,0.24,-3.6128,-0.8075,-0.5567,-0.0217,-0.2234,0.4487
+genre,Romance,Half A,199,2.4925,-3.8008,-2.6087,-0.0691,0.168,-0.1865,0.309
+genre,Sci-fi,Half A,142,0.2183,3.5587,4.1149,-0.1474,-0.0117,0.2616,-0.191
+genre,Sport,Half A,43,6.7417,-2.9662,-1.4907,0.0858,0.3404,-0.0824,0.2988
+genre,Thriller,Half A,252,-3.6165,5.2441,4.705,-0.1764,-0.2127,0.26,-0.0745
+genre,War,Half A,48,4.2572,3.4317,2.4224,0.5322,0.1823,0.2353,0.2153
+genre,Western,Half A,35,0.3922,-0.0586,1.3665,0.4388,0.08,-0.083,-0.2669
+maturity_rating,G,Half A,51,-0.4695,-0.2941,1.2733,0.6354,-0.0202,-0.1074,0.2151
+maturity_rating,PG,Half A,292,1.0859,-2.7175,-1.5994,0.0654,0.1002,-0.2366,0.0586
+maturity_rating,PG-13,Half A,429,3.7493,-1.179,0.6522,-0.225,0.2175,0.0434,0.1765
+maturity_rating,R,Half A,716,-2.458,1.9879,2.5621,0.0379,-0.1132,0.0681,-0.0634
+release_decade,1950,Half A,31,-0.1878,1.7572,-0.0311,1.2993,-0.0723,0.1632,0.5578
+release_decade,1960,Half A,55,3.2747,1.6234,1.2733,1.0531,0.1374,0.0136,0.1031
+release_decade,1970,Half A,117,-1.4324,0.6612,1.4286,0.4614,-0.0756,-0.0833,-0.0889
+release_decade,1980,Half A,220,-0.166,-0.331,1.118,0.0507,0.0789,-0.0812,-0.2854
+release_decade,1990,Half A,267,3.1047,-1.3426,-0.4969,0.0328,0.1867,-0.0175,0.123
+release_decade,2000,Half A,383,2.5641,0.5802,0.9317,-0.2433,0.1261,0.0655,0.0871
+release_decade,2010,Half A,529,-3.2994,0.4543,2.1739,-0.1056,-0.1506,-0.0232,0.0547
+release_decade,2020,Half A,8,-4.4701,-31.545,-33.9596,-0.2023,0.1346,-2.008,0.0731
+runtime_band,Under 90 min,Half A,103,-2.3927,-1.5166,-0.4969,-0.5673,-0.1398,-0.2679,0.0706
+runtime_band,90–109 min,Half A,714,-2.2474,-0.6123,0.7453,-0.2088,-0.0683,-0.0552,-0.0112
+runtime_band,110–129 min,Half A,469,1.5888,-0.076,1.9876,0.1283,0.1026,-0.0367,0.01
+runtime_band,130 min or more,Half A,211,5.5478,3.4223,2.0497,0.6658,0.2448,0.3577,0.2877
+genre,Action,Half B,253,4.0311,-0.0657,1.3654,-0.3069,0.1794,0.1524,-0.039
+genre,Adventure,Half B,115,2.1321,1.4878,1.9181,0.2,0.0657,0.0656,-0.1666
+genre,Comedy,Half B,349,-0.4597,-2.7794,-1.4954,-0.2861,0.0134,-0.1098,-0.0005
+genre,Comedy-drama,Half B,24,-8.5568,1.551,0.9753,0.3714,-0.4584,-0.0518,0.0564
+genre,Crime,Half B,87,-1.0758,2.1849,3.5111,0.2047,-0.049,0.1644,-0.0422
+genre,Documentary,Half B,12,-6.9828,-5.933,0.0,0.5371,-0.4068,-1.3343,-0.0006
+genre,Drama,Half B,510,2.1889,0.3501,1.1053,0.3504,0.0695,0.0051,0.06
+genre,Family,Half B,115,-0.136,-3.4839,-0.9103,-0.0585,-0.0131,-0.2128,0.0917
+genre,Fantasy,Half B,59,0.038,0.853,1.3654,-0.0562,0.0303,-0.0131,-0.3076
+genre,Horror,Half B,168,-7.2853,1.8022,2.2757,-0.5141,-0.4251,0.0134,-0.2497
+genre,Indie film,Half B,40,-4.6461,-0.7282,-0.2113,0.3721,-0.2142,-0.2241,-0.1372
+genre,Musical,Half B,48,5.0004,-5.7122,-2.552,0.3623,0.2109,-0.4818,0.3022
+genre,Mystery,Half B,82,-2.3498,6.3342,4.6326,-0.051,-0.2278,0.3127,-0.1139
+genre,Rom-com,Half B,25,-2.619,-4.3745,-1.4954,-0.4979,-0.0842,0.0165,0.1175
+genre,Romance,Half B,207,4.5496,-0.8187,0.3576,0.1005,0.217,0.0624,0.1314
+genre,Sci-fi,Half B,119,-0.0449,4.0902,4.7139,-0.1723,-0.0395,0.3606,-0.1788
+genre,Sport,Half B,36,9.3646,-4.21,-2.5033,-0.0243,0.4402,-0.0643,0.1267
+genre,Thriller,Half B,254,-0.9456,4.1757,4.6651,-0.3118,-0.1073,0.3297,-0.1387
+genre,War,Half B,45,3.9409,0.4645,0.0975,0.2612,0.1716,0.1632,0.0675
+genre,Western,Half B,29,-3.6865,0.9618,0.13,0.3845,-0.2156,-0.1024,-0.1637
+maturity_rating,G,Half B,46,0.2484,-1.0523,1.788,0.5042,-0.0537,-0.2909,0.2402
+maturity_rating,PG,Half B,311,2.2327,-2.9584,-0.8127,0.0639,0.1129,-0.1827,-0.0616
+maturity_rating,PG-13,Half B,401,4.3294,-1.4603,0.3251,-0.2628,0.1929,0.0204,0.1341
+maturity_rating,R,Half B,671,-2.274,2.3457,2.6008,0.005,-0.1445,0.1591,-0.1214
+release_decade,1950,Half B,29,-2.056,3.5066,1.9181,1.223,-0.1878,0.1788,0.4467
+release_decade,1960,Half B,47,-0.2781,0.0457,0.3251,0.9203,0.0042,-0.0228,0.1427
+release_decade,1970,Half B,103,-2.6164,2.1103,1.4629,0.5144,-0.1776,0.0365,-0.09
+release_decade,1980,Half B,249,-0.5205,-0.082,0.13,-0.0338,-0.0127,-0.099,-0.3736
+release_decade,1990,Half B,250,1.6182,0.8471,0.9753,0.0021,0.0462,0.1354,0.0166
+release_decade,2000,Half B,366,3.8043,0.1632,1.528,-0.2217,0.1424,0.1322,0.1819
+release_decade,2010,Half B,472,-2.817,-0.2398,2.2432,-0.1136,-0.1531,-0.0242,-0.0891
+release_decade,2020,Half B,22,0.2039,-20.8683,-14.1743,-0.475,0.0859,-1.1053,0.3841
+runtime_band,Under 90 min,Half B,113,-3.5892,-0.864,0.7152,-0.5254,-0.1851,-0.0879,-0.0213
+runtime_band,90–109 min,Half B,684,-1.2572,-1.3212,0.5527,-0.2712,-0.0609,-0.0449,-0.0735
+runtime_band,110–129 min,Half B,467,2.2574,0.7166,1.7555,0.1842,0.074,0.0663,-0.0289
+runtime_band,130 min or more,Half B,173,5.8358,3.5748,2.2757,0.588,0.212,0.2751,0.1695
+genre,Action,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",491,3.7549,0.743,1.3913,-0.2774,0.1802,0.1873,-0.0679
+genre,Adventure,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",199,1.5682,0.9897,1.5459,0.2274,0.0828,0.1533,-0.0534
+genre,Comedy,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",685,-0.4199,-2.4859,-1.4943,-0.2405,0.0359,-0.0725,-0.063
+genre,Comedy-drama,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",60,-3.6897,-0.908,1.1852,0.3058,-0.209,0.0098,0.2005
+genre,Crime,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",169,-3.2134,2.3299,2.8341,0.3961,-0.1404,0.1672,-0.0251
+genre,Documentary,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",38,-1.6225,-2.7514,0.0258,0.9081,-0.0634,-0.4971,0.1268
+genre,Drama,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",941,1.52,0.2305,0.7386,0.3503,0.0574,0.0693,0.1065
+genre,Family,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",213,-1.3093,-2.6261,-1.9924,-0.0026,-0.0571,-0.1911,0.1152
+genre,Fantasy,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",120,0.8325,-1.38,-1.1766,-0.0609,0.0623,-0.0485,0.0046
+genre,Horror,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",293,-6.8176,1.8756,1.5802,-0.593,-0.3966,0.044,-0.2362
+genre,Indie film,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",73,-3.429,-2.4418,-1.8894,0.449,-0.1606,-0.2577,-0.0068
+genre,Musical,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",101,2.2112,-7.6225,-3.7444,0.3521,0.1187,-0.5669,0.3332
+genre,Mystery,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",147,-3.6123,5.9265,4.0192,-0.0419,-0.2505,0.37,-0.12
+genre,Rom-com,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",48,-1.0869,-4.9074,-2.2157,-0.5175,-0.0371,-0.1244,0.2419
+genre,Romance,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",388,3.48,-3.0479,-1.271,0.0156,0.1957,-0.0442,0.2225
+genre,Sci-fi,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",249,0.2544,3.8812,3.5211,-0.1444,-0.0201,0.3737,-0.1836
+genre,Sport,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",74,9.0798,-4.5069,-2.3446,0.0502,0.4254,-0.0671,0.2443
+genre,Thriller,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",470,-2.1077,4.6978,4.1652,-0.2246,-0.1528,0.3515,-0.1048
+genre,War,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",87,4.1781,1.6369,1.4772,0.4413,0.1695,0.2438,0.2408
+genre,Western,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",58,-0.2356,0.194,0.1374,0.4555,-0.0138,-0.0465,-0.2017
+maturity_rating,G,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",94,0.4913,-1.3218,0.8416,0.5806,-0.0184,-0.1928,0.2238
+maturity_rating,PG,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",552,1.0634,-2.6451,-1.5115,0.1023,0.0704,-0.1563,-0.023
+maturity_rating,PG-13,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",786,4.0023,-1.2597,0.292,-0.2374,0.2033,0.0929,0.1421
+maturity_rating,R,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",1287,-2.2248,1.8815,1.7692,0.0472,-0.1234,0.1516,-0.0941
+release_decade,1950,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",56,-1.1023,1.6646,0.7987,1.3557,-0.144,0.1316,0.4808
+release_decade,1960,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",94,1.7162,0.2728,-0.146,1.0626,0.0628,-0.0324,0.0753
+release_decade,1970,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",204,-1.3118,0.2307,0.5754,0.5579,-0.1028,-0.0537,-0.0792
+release_decade,1980,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",427,-0.4237,-0.8136,-0.0172,0.0941,0.0307,-0.0861,-0.3651
+release_decade,1990,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",510,2.2458,-0.987,-0.0429,0.0256,0.1086,0.0674,0.0705
+release_decade,2000,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",746,3.1452,-0.4807,0.6098,-0.2306,0.1352,0.0976,0.1354
+release_decade,2010,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",874,-3.5958,1.1939,1.9495,-0.1117,-0.1803,0.1046,-0.0278
+runtime_band,Under 90 min,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",201,-2.9057,-1.3077,0.0859,-0.5065,-0.1559,-0.1038,0.0287
+runtime_band,90–109 min,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",1285,-1.7106,-0.9252,0.2233,-0.2169,-0.0672,-0.0022,-0.0526
+runtime_band,110–129 min,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",875,1.4072,0.3504,1.3913,0.17,0.0629,0.071,-0.0221
+runtime_band,130 min or more,"Before 2019, 10+ RT critic reviews and 100+ RT audience ratings",374,6.004,2.5512,1.563,0.6178,0.2422,0.3222,0.2258

@@ -36,6 +36,8 @@ def components(values):
     _, singular, weights = np.linalg.svd(standardized, full_matrices=False)
     weights[0] *= np.sign(weights[0].sum())
     weights[1] *= np.sign(weights[1, :2].sum())
+    weights[2] *= np.sign(weights[2, 0])
+    weights[3] *= np.sign(weights[3, 3])
     return singular**2 / (singular**2).sum(), weights
 
 

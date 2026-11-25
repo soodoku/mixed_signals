@@ -14,6 +14,19 @@ To see how large the split can get, rank the films within each source. Average t
 
 Even the word *audience* hides differences. IMDb users gave *Uncut Gems* 7.4/10, high enough for the 82nd percentile. Only 52% of Rotten Tomatoes audience ratings were positive, putting it at the 32nd percentile there. On MovieLens, 1,206 of the 1,573 later raters (77%) gave it at least 3.5 stars. For the 2020 remake of *Valley Girl*, IMDb users gave 5.4/10 while 87% of the Rotten Tomatoes audience approved. The sites draw their own voters and count votes differently. These data cannot tell us how the same people would vote on each site. [Scores, ranks and rating counts](tabs/film_disagreements.csv)
 
+## Who likes a musical?
+
+The third principal component captures another {{thirdshare}}% of the variation. Its largest weights pull IMDb and the Rotten Tomatoes audience in opposite directions. The film at one extreme is *Justin Bieber: Never Say Never* (2011). The archived IMDb score was 1.6/10. On Rotten Tomatoes, 65% of audiences and 65% of critics approved.
+
+That split between audiences runs through whole genres. The table gives the average difference between the two audiences’ percentile ranks. The examples are the largest gaps in the indicated direction within each genre.
+
+| Archived genre | Films | Audience that ranks the genre higher, on average | Largest example |
+|---|---:|---|---|
+| Musical | {{musicalfilms}} | Rotten Tomatoes by {{musicalgap}} points | *Stomp the Yard* (2007), 82% approval on Rotten Tomatoes and 5.5/10 on IMDb |
+| Mystery | {{mysteryfilms}} | IMDb by {{mysterygap}} points | *Shutter Island* (2010), 8.2/10 on IMDb and 76% approval on Rotten Tomatoes |
+
+Horror and sports films divide a different pair of judges. Critics ranked the {{horrorfilms}} horror films {{horrorgap}} points higher than audiences did, on average. Audiences ranked the {{sportfilms}} sports films {{sportgap}} points higher than critics did. All four genre patterns point the same way in two disjoint halves of the films and among pre-2019 releases with at least 10 Rotten Tomatoes critic reviews and 100 audience ratings. Films can carry more than one genre tag. [All genre, runtime, age-rating and decade comparisons](tabs/metadata_groups.csv) · [Film-level scores and metadata](tabs/film_components.csv)
+
 ## Does averaging predict what another audience will think?
 
 MovieLens users cast {{votes}} later ratings for {{mlfilms}} films with at least 100 ratings apiece. We used each film’s average star rating as the target. We put films into ten groups and predicted each group using scale conversions and weights learned from the other nine. All methods saw the same films. Each film counts once in the results.

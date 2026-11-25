@@ -33,6 +33,33 @@ class ScorePatternTests(unittest.TestCase):
         self.assertTrue((weights[0] > 0).all())
         np.testing.assert_array_equal(np.sign(weights[1]), [1, 1, -1, -1])
 
+    def test_component_scores_and_genre_counts(self):
+        films = pd.read_csv(ROOT / "tabs/film_components.csv").set_index("imdb_id")
+        source = pd.read_csv(ROOT / "tabs/film_disagreements.csv").set_index("imdb_id")
+        self.assertTrue(source.index.is_unique and films.index.is_unique)
+        pd.testing.assert_index_equal(
+            source.index.sort_values(), films.index.sort_values()
+        )
+        gap = "imdb_minus_rt_audience_percentile"
+        np.testing.assert_allclose(
+            films[gap], source.loc[films.index, gap], atol=0.0001
+        )
+        scores = films[["pc1", "pc2", "pc3", "pc4"]]
+        np.testing.assert_allclose(scores.cov(), np.eye(4), atol=0.00001)
+        groups = pd.read_csv(ROOT / "tabs/metadata_groups.csv")
+        musicals = (
+            films.genre.str.split("/").dropna().map(lambda tags: "Musical" in tags)
+        )
+        row = groups.query("sample == 'All films' and group == 'Musical'").iloc[0]
+        self.assertEqual(musicals.sum(), row.films)
+        self.assertAlmostEqual(
+            films.loc[musicals[musicals].index, gap].mean(),
+            row.mean_imdb_minus_rt_audience,
+            places=4,
+        )
+        self.assertEqual(films.loc["tt0775539", "genre"], "Dance/Musical")
+        self.assertEqual(films.loc["tt1130884", "runtime_minutes"], 139)
+
     def test_movielens_prediction_denominators(self):
         films = pd.read_csv(ROOT / "tabs/movielens_film_predictions.csv")
         votes = pd.read_csv(ROOT / "data/raw/movielens_2021_2023.csv")
