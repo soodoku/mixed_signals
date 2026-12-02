@@ -13,6 +13,59 @@ def percent(x):
     return f"{x:.1f}"
 
 
+def compare_audiences(films, tabs):
+    # A dated Letterboxd score keeps the audience comparison on one source vintage.
+    columns = {
+        "Metacritic": "metacritic_score_100",
+        "RT critics": "rt_critics_pct",
+        "Letterboxd": "letterboxd_snapshot_stars_5",
+        "IMDb": "imdb_user_score_10",
+        "RT audience": "rt_audience_pct",
+        "Google": "google_approval_pct",
+    }
+    matched = films.set_index("imdb_id")[list(columns.values())].dropna()
+    matched.columns = list(columns)
+    scores = matched.corr()
+    audiences = list(columns)[2:]
+    rows = []
+    for i, first in enumerate(columns):
+        for second in list(columns)[i + 1 :]:
+            rows.append((first, second, len(matched), scores.at[first, second]))
+    pairs = pd.DataFrame(rows, columns=["first", "second", "films", "pearson"])
+    pairs.to_csv(tabs / "six_score_agreement.csv", index=False, float_format="%.8f")
+    mixed = [
+        (
+            site,
+            f"{scores.at[site, 'Metacritic']:.2f}",
+            f"{scores.at[site, 'RT critics']:.2f}",
+        )
+        for site in audiences
+    ]
+    lay = pairs[pairs["first"].isin(audiences)].sort_values("pearson", ascending=False)
+    public = [
+        (f"{row.first} and {row.second}", f"{row.pearson:.2f}")
+        for row in lay.itertuples()
+    ]
+    markdown = {}
+    for name, table in [
+        ("critic_audience_rows", mixed),
+        ("audience_pair_rows", public),
+    ]:
+        markdown[name] = "\n".join("| " + " | ".join(row) + " |" for row in table)
+        (tabs / f"{name}.tex").write_text(
+            "".join(" & ".join(row) + r" \\" + "\n" for row in table)
+        )
+    numbers = {
+        "matchedSix": len(matched),
+        "criticsTogether": f"{scores.at['RT critics', 'Metacritic']:.2f}",
+        "letterMeta": f"{scores.at['Letterboxd', 'Metacritic']:.2f}",
+        "googleMetaSix": f"{scores.at['Google', 'Metacritic']:.2f}",
+        "letterIMDb": f"{scores.at['Letterboxd', 'IMDb']:.2f}",
+        "letterGoogle": f"{scores.at['Letterboxd', 'Google']:.2f}",
+    }
+    return numbers, markdown
+
+
 def report():
     tabs = ROOT / "tabs"
     common = pd.read_csv(tabs / "common_films.csv")
@@ -281,6 +334,22 @@ def report():
     nums["activityFilms"] = int(activity.films.iloc[0])
     nums["fewRatingsR"] = f"{activity.at['1 to 20', 'median_r']:.2f}"
     nums["manyRatingsR"] = f"{activity.at['200 or more', 'median_r']:.2f}"
+    core_and_google = films[
+        [SCORE_NAMES[k] for k in [*CORE, "p_google_likes"]]
+    ].dropna()
+    google_meta_r = core_and_google.google_approval_pct.corr(
+        core_and_google.metacritic_score_100
+    )
+    nums["fiveFilms"] = int(len(core_and_google))
+    nums["fiveGoogleMeta"] = f"{google_meta_r:.2f}"
+    for key, left, right in [
+        ("fiveCritics", "metacritic_score_100", "rt_critics_pct"),
+        ("fiveAudiences", "imdb_user_score_10", "rt_audience_pct"),
+        ("fiveMetaIMDb", "metacritic_score_100", "imdb_user_score_10"),
+    ]:
+        nums[key] = f"{core_and_google[left].corr(core_and_google[right]):.2f}"
+    matched_numbers, matched_tables = compare_audiences(films, tabs)
+    nums.update(matched_numbers)
     nums = {k: f"{v:,}" if isinstance(v, int) else v for k, v in nums.items()}
     (tabs / "numbers.tex").write_text(
         "".join("\\newcommand{\\ms" + k + "}{" + v + "}\n" for k, v in nums.items())
@@ -323,12 +392,6 @@ def report():
         tabs / "score_examples.csv", index=False, float_format="%.0f"
     )
     coverage.rename_axis("source").to_csv(tabs / "source_coverage.csv")
-    core_and_google = films[
-        [SCORE_NAMES[k] for k in [*CORE, "p_google_likes"]]
-    ].dropna()
-    google_meta_r = core_and_google.google_approval_pct.corr(
-        core_and_google.metacritic_score_100
-    )
     six = films.dropna(
         subset=[SCORE_NAMES[k] for k in [*CORE, "p_google_likes", "letterboxd_rating"]]
     )
@@ -357,8 +420,6 @@ def report():
             "fiveGoogleRT": f"{google_rt:.2f}",
             "sixFilms": f"{len(six):,}",
             "medianPair": f"{all_pairs.pearson.median():.2f}",
-            "fiveFilms": f"{len(core_and_google):,}",
-            "fiveGoogleMeta": f"{google_meta_r:.2f}",
         }
     )
     approval = google[google.target.str.startswith("At least")].pivot(
@@ -373,6 +434,7 @@ def report():
             (4, "At least 4 stars"),
         ]
     )
+    nums.update(matched_tables)
     template = (ROOT / "docs/readme_template.md").read_text()
     examples = films.set_index("imdb_id").loc[
         ["tt5697572", "tt5727208", "tt1702443", "tt1340800"]

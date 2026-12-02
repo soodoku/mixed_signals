@@ -1,3 +1,4 @@
+import statistics
 import unittest
 from itertools import combinations
 from pathlib import Path
@@ -10,6 +11,29 @@ TABS = ROOT / "tabs"
 
 
 class RatingAgreementTests(unittest.TestCase):
+    def test_six_site_correlations_use_identical_films(self):
+        fields = {
+            "RT critics": "rt_critics_pct",
+            "Metacritic": "metacritic_score_100",
+            "IMDb": "imdb_user_score_10",
+            "RT audience": "rt_audience_pct",
+            "Google": "google_approval_pct",
+            "Letterboxd": "letterboxd_snapshot_stars_5",
+        }
+        films = pd.read_csv(ROOT / "data/derived/films.csv")
+        sample = films.dropna(subset=list(fields.values()))
+        pairs = pd.read_csv(TABS / "six_score_agreement.csv")
+        expected = {frozenset(pair) for pair in combinations(fields, 2)}
+        observed = {frozenset(pair) for pair in zip(pairs["first"], pairs["second"])}
+        self.assertEqual(expected, observed)
+        self.assertEqual(len(pairs), len(expected))
+        for row in pairs.itertuples():
+            self.assertEqual(row.films, len(sample))
+            correlation = statistics.correlation(
+                sample[fields[row.first]], sample[fields[row.second]]
+            )
+            self.assertAlmostEqual(row.pearson, correlation, places=7)
+
     def test_random_panels_against_finite_population_moments(self):
         audit = pd.read_csv(TABS / "within_film_disagreement.csv").set_index("imdb_id")
         votes = (

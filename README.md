@@ -1,18 +1,46 @@
 # Mixed Signals
 
-A single movie can draw thousands of audience ratings on each of several sites. By the end of 2020, *Groundhog Day* had 160,866 ratings on Letterboxd and 416,690 audience ratings on Rotten Tomatoes. With that many opinions, you might expect sites to agree on which films are good. Across 3,628 films, **Google users’ approval and Metacritic’s critic score correlate at just 0.17**. How much agreement should we expect when different people rate the same films? And when scores disagree, which ones help predict what another audience will think?
+A single movie can draw thousands of audience ratings on each of several sites. By the end of 2020, *Groundhog Day* had 160,866 ratings on Letterboxd and 416,690 audience ratings on Rotten Tomatoes. With that many opinions, you might expect sites to agree on which films are good. We have **54,752 published scores for 13,934 films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Research paper](ms/main.pdf)
 
-We have **54,752 published scores for 13,934 films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Research paper](ms/main.pdf)
+On the same **1,005 films** with two critic scores and four audience scores:
 
-- **Ratings agree much more closely within MovieLens.** For each of 1,269 films, we draw two groups of 50 from the MovieLens viewers who rated it. Across films, the two groups’ approval percentages correlate at **0.87**. The same first panel and Google approval correlate at **0.34**.
+- **Do critics and audiences agree?** Metacritic critics correlate at **0.83 with Letterboxd** and **0.23 with Google users**.
+- **Do audiences agree with one another?** Letterboxd correlates at **0.92 with IMDb** and **0.43 with Google**. Letterboxd agrees more closely with Metacritic critics than with Google users.
 - **Taste persists.** MovieLens viewers with a stronger earlier preference for action rated the same action films about half a star higher in later voting. The two groups gave other films almost identical average ratings.
 - **Averaging helps when the sources complement each other.** On 619 films, an equal blend of IMDb and Letterboxd misses the later MovieLens average by **0.093 stars**, compared with 0.105 for Letterboxd and 0.119 for IMDb. On the broader 1,276-film test, blending two critic scores with two audience scores misses by 0.159 stars. IMDb alone misses by 0.117.
+- **Ratings agree much more closely within MovieLens.** For each of 1,269 films, we draw two groups of 50 from the MovieLens viewers who rated it. Across films, the two groups’ approval percentages correlate at **0.87**. The same first panel and Google approval correlate at **0.34**.
 
 ## Why expect sites to agree?
 
 On Rotten Tomatoes, audiences put *Cats* a point ahead of *Uncut Gems*. On IMDb, *Uncut Gems* won by more than four points out of ten. Looking up a movie and finding verdicts like these prompted the study. If sites ask the same question and draw voters from the same audience for each film, their averages should converge as the votes accumulate. If the sites attract people with different tastes, each average can become more precise while the two audiences still disagree. And a site that asks whether you liked a film can get a different ordering from one that asks how much you liked it.
 
 Two earlier studies give a sense of what to expect. For 500 films that averaged more than 100,000 ratings apiece on both Netflix and IMDb, the sites’ audience scores correlated at 0.60. Another study held the critics and the films fixed. Rotten Tomatoes critics correlated at 0.79 with IMDb users and 0.37 with Amazon users. We can go a step further with MovieLens because it records how each viewer rated each film. [Baugher and Ramos (2017)](https://digitalcommons.kennesaw.edu/amj/vol5/iss3/9/) · [Schoenmueller, Netzer and Stahl (2020)](https://doi.org/10.1177/0022243720941832)
+
+## How much do critics and audiences agree?
+
+These 1,005 films have December 2020 Letterboxd ratings, historical scores from IMDb, Google and Metacritic, and both Rotten Tomatoes scores. Each entry is a correlation across films. Read down a column to see what changes when the critic source stays fixed and the audience changes. The two critic sources themselves correlate at 0.90.
+
+| Audience | Metacritic critics | Rotten Tomatoes critics |
+|---|---:|---:|
+| Letterboxd | 0.83 | 0.85 |
+| IMDb | 0.76 | 0.79 |
+| RT audience | 0.70 | 0.76 |
+| Google | 0.23 | 0.27 |
+
+## How much do audiences agree with each other?
+
+All six pairings of the four audiences use those same films. RT means Rotten Tomatoes.
+
+| Audience pair | Correlation |
+|---|---:|
+| Letterboxd and IMDb | 0.92 |
+| IMDb and RT audience | 0.88 |
+| Letterboxd and RT audience | 0.84 |
+| IMDb and Google | 0.56 |
+| RT audience and Google | 0.54 |
+| Letterboxd and Google | 0.43 |
+
+Dropping the requirement for a dated Letterboxd score leaves 3,110 films. IMDb and Rotten Tomatoes audiences still correlate at 0.86 and the two critic sources at 0.90. On all 3,628 films that Google and Metacritic share, their correlation is just 0.17. [All comparisons on the six-score sample](tabs/six_score_agreement.csv) · [Comparisons using each pair’s full overlap](tabs/platform_pairs.csv)
 
 ## How much agreement would two random audiences produce?
 

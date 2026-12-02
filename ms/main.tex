@@ -34,6 +34,9 @@
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 
 \usepackage[font=small,labelfont=bf]{caption}
+\makeatletter
+\let\inputtablerows\@@input
+\makeatother
 \input{../tabs/numbers.tex}
 \begin{document}
 \begin{center}
@@ -42,7 +45,7 @@
 Gaurav Sood
 \end{center}
 \begin{abstract}
-A movie can draw thousands of audience ratings on each of several sites. How closely do the sites agree about which films are good? Across \mswideFilms{} films, Google users’ approval and Metacritic’s critic score correlate at just \mswideGoogleMeta{}. On \msgoogleFilms{} films with individual MovieLens ratings, we draw two groups of 50 voters per film. Their approval rates correlate at \msrandomR{} across films. Replacing one group with Google lowers the correlation to \msgooglePanelR{}. Using all available votes and correcting for MovieLens sampling error moves the Google--MovieLens correlation from \msrawApprovalR{} to \mscorrectedApprovalR{}. Taste differences persist even within a site. Viewers who previously favored action movies later gave action films about half a star more than viewers who liked action less. The groups gave other films nearly identical marks.
+A movie can draw thousands of ratings on each of several sites. Do critics and audiences agree about which films are good? Do audiences agree with one another? We compare \msscoreCount{} published scores for \msfilms{} films. On the \msmatchedSix{} films with scores from two critic sources and four audience sources, Metacritic critics correlate at \msletterMeta{} with Letterboxd users and just \msgoogleMetaSix{} with Google users. Among audiences, Letterboxd correlates at \msletterIMDb{} with IMDb and \msletterGoogle{} with Google. Individual ratings offer one explanation for how such differences can persist. MovieLens viewers who previously favored action later gave action films about half a star more than viewers who liked action less. The two groups gave other films almost identical marks. Whose tastes a site captures also matters for prediction. Averaging IMDb and Letterboxd came closer to later MovieLens ratings than either site alone, while an equal average of two critic and two audience scores fell short of IMDb alone on a broader set of films.
 \end{abstract}
 
 \section*{One movie, several verdicts}
@@ -55,24 +58,32 @@ Now suppose one site attracts viewers with a particular fondness for action. Wit
 \section*{How much do the sites agree?}
 The starting list is Wikipedia’s annual lists of American films from 1950 through 2020. We have \msscoreCount{} published scores on \msfilms{} distinct films. A Google search-panel \href{https://doi.org/10.7910/DVN/9HDZFU}{archive} deposited in March 2021 preserves Google’s “liked this movie” percentage, IMDb users’ score on a ten-point scale and Metacritic’s weighted score from critics. We match films by IMDb identifier and check titles and years. An \href{https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset}{October 2020 snapshot} distinguishes Rotten Tomatoes’ audience approval from critics’ approval. A December 2020 Letterboxd file adds audience stars. Snapshot and deposit dates bound when a score was observed. Individual MovieLens ratings carry timestamps.
 
-Each comparison needs films that both sources cover. Here the unit is a film, so a blockbuster counts just as much as a little-seen release. We require at least 100 shared films and variation in both scores. Google and Metacritic share \mswideFilms{} films. To compare sources on equal terms, Table~\ref{tab:critics} holds both the critic score and the films fixed. All three audience measures count people who approved. Yet switching from MovieLens to Google lowers the correlation with the same critics from \msmlCritic{} to \msgCritic{}. The \mswideGoogleMeta{} in the abstract uses the broader sample.
+We require at least 100 shared films and variation in both scores. Each film counts once. A comparison between experts and the public requires a choice about which public we mean. So does a comparison between two audiences. Table~\ref{tab:sites} reports both on the same \msmatchedSix{} films using the dated Letterboxd file. Read the left panel down a column to hold the critics fixed and change the audience. Read the right panel to see which audiences tend to give high marks to the same films. Letterboxd and IMDb agree even more closely than the two critic sources do (\msletterIMDb{} versus \mscriticsTogether{}). Letterboxd also tracks Metacritic critics much more closely than it tracks Google users (\msletterMeta{} versus \msletterGoogle{}).
 
-\begin{center}
-\captionof{table}{How closely do three audiences agree with Metacritic? Each row uses the same \msgoogleFilms{} films. Each film has equal weight.}\label{tab:critics}
-\begin{tabular}{lr}\toprule
-Audience measure & Correlation with Metacritic \\ \midrule
-MovieLens viewers giving at least 3.5 of 5 stars & \msmlCritic{} \\
-Rotten Tomatoes audience approval & \msrtCritic{} \\
-Google users who liked the film & \msgCritic{} \\ \bottomrule
-\end{tabular}
-\end{center}
+\begin{table}[htbp]\centering
+\caption{Agreement across the same \msmatchedSix{} films. Entries are Pearson correlations. RT stands for Rotten Tomatoes. Its critics and its audience supply separate scores.}\label{tab:sites}
+\small
+\begin{tabular}[t]{@{}lrr@{}}\toprule
+\multicolumn{3}{@{}l}{\textbf{Critics and audiences}}\\ \addlinespace
+Audience & Metacritic & RT critics\\ \midrule
+\inputtablerows ../tabs/critic_audience_rows.tex
+\bottomrule\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}lr@{}}\toprule
+\multicolumn{2}{@{}l}{\textbf{Pairs of audiences}}\\ \addlinespace
+Audience pair & Correlation\\ \midrule
+\inputtablerows ../tabs/audience_pair_rows.tex
+\bottomrule\end{tabular}
+\end{table}
 
-One prosaic explanation is that the wrong Google score was attached to a film. We checked the title, year, IMDb link and approval percentage against the saved Google panel. On the \msverifiedFilms{} confirmed matches, Google correlates at \msverifiedCriticR{} with Metacritic and \msverifiedMovieLensR{} with MovieLens approval. The low correlations survive the identity check.
+Requiring all six scores favors widely covered films. Dropping the Letterboxd requirement gives \msfiveFilms{} films. The two critic scores still correlate at \msfiveCritics{} and IMDb and Rotten Tomatoes audiences at \msfiveAudiences{}. Agreement between critics and audiences still depends on the pairing. Metacritic correlates at \msfiveMetaIMDb{} with IMDb and \msfiveGoogleMeta{} with Google. Including every film that Google and Metacritic share gives \mswideGoogleMeta{} across \mswideFilms{} films.
 
-High correlations are possible. On \mscommon{} films covered by IMDb, Metacritic and both Rotten Tomatoes measures, the two critic scores correlate at \mscriticsr{} and the two audience scores at \msaudr{}. To see whether a few conspicuous disagreements dominate, rank the films within each source and measure the distance in percentile points between the two audiences’ ranks. The tenth of films with the widest gaps account for \msaudienceTopShare{}\% of their total distance. They account for \msaudienceSquaredShare{}\% if we square the gaps, giving an especially large reversal more weight. Cases like \emph{Cats} are memorable. Much of the ordinary disagreement is spread among other films.
+One prosaic explanation is that the wrong Google score was attached to a film. We checked the title, year, IMDb link and approval percentage against the saved Google panel. Of the \msgoogleFilms{} films used for the later MovieLens comparison, \msverifiedFilms{} passed all four checks. On these confirmed matches, Google correlates at \msverifiedCriticR{} with Metacritic and \msverifiedMovieLensR{} with MovieLens approval. The low correlations survive the identity check.
+
+How much do unusual films contribute to disagreement between audiences? On the \mscommon{} films with IMDb, Metacritic and both Rotten Tomatoes scores we can compare audience ranks title by title. To see whether a few conspicuous disagreements dominate, rank the films within each source and measure the distance in percentile points between the two audiences’ ranks. The tenth of films with the widest gaps account for \msaudienceTopShare{}\% of their total distance. They account for \msaudienceSquaredShare{}\% if we square the gaps, giving an especially large reversal more weight. Cases like \emph{Cats} are memorable. Much of the ordinary disagreement is spread among other films.
 
 \section*{What earlier studies lead us to expect}
-A close precedent makes the large-numbers puzzle particularly clear. \citet{baugher} examined 500 films whose average title had nearly 1.5 million Netflix ratings and over 100,000 IMDb ratings. Their two audience scores correlated at 0.60. Holding the critics fixed also leaves substantial room for disagreement. For the same 150 major U.S. releases of 2017, \citet{schoenmueller} found that Rotten Tomatoes critics correlated at 0.79 with IMDb users and 0.37 with Amazon users. Our three-audience comparison finds an even wider range. The films differ across studies, which makes the within-study comparisons especially informative.
+A close precedent makes the large-numbers puzzle particularly clear. \citet{baugher} examined 500 films whose average title had nearly 1.5 million Netflix ratings and over 100,000 IMDb ratings. Their two audience scores correlated at 0.60. Holding the critics fixed also leaves substantial room for disagreement. For the same 150 major U.S. releases of 2017, \citet{schoenmueller} found that Rotten Tomatoes critics correlated at 0.79 with IMDb users and 0.37 with Amazon users. On our matched films, the same Rotten Tomatoes critics also agree much more closely with some audiences than others (Table~\ref{tab:sites}). The films differ across studies, which makes the within-study comparisons especially informative.
 
 Viewers can disagree personally while two large groups agree about which films they like on average. \citet{wallisch} compared pairs of people who had rated at least ten films in common. The average correlation between their individual film rankings was about 0.26. Two people might disagree about nearly every comedy and still belong to two groups that give comedies the same average marks. MovieLens lets us reconstruct both comparisons from the same votes \citep{harper}.
 
@@ -131,13 +142,13 @@ Same four scores, weights learned on other films & \msfitted{}\\ \bottomrule
 
 The IMDb--Letterboxd average predicts later MovieLens ratings more closely than either source alone. The four-score average misses by more than IMDb alone. Even among the \mssplitfilms{} films on which critics’ and audiences’ ranks differ by at least 20 percentile points, averaging all four increases the error from \mssplitimdb{} to \mssplitequal{} stars. A second opinion can help when its errors offset the first one's.
 
-\clearpage
 \section*{What does a movie rating tell us?}
 A reader who sees a large vote count can reasonably expect another sample from the same audience to give a similar verdict. That expectation worked well on MovieLens. It was a poor guide to agreement with Google. The group of viewers who liked action best illustrates how both findings can be true. Their high marks for action were predictable from earlier votes, and adding more people with that preference would make those high marks more precise.
 
 Explaining why two particular sites differ would take a different comparison. Ask the same viewers to rate the same films using both sites’ questions, then ask separate samples of each site's users the same question. The first comparison would show how much the question changes the answer for a given viewer. The second would show how much the audiences differ when they answer the same question. The published scores combine those differences in a single number.
 
 \smallskip\noindent\emph{Data and replication.} The \href{https://github.com/soodoku/mixed_signals}{study repository} contains the dated scores, collection scripts, per-film standard errors, source comparisons, and individual film predictions.
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}

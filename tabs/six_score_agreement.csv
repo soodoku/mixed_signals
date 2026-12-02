@@ -1,0 +1,16 @@
+first,second,films,pearson
+Metacritic,RT critics,1005,0.89784040
+Metacritic,Letterboxd,1005,0.83194048
+Metacritic,IMDb,1005,0.76332878
+Metacritic,RT audience,1005,0.70173085
+Metacritic,Google,1005,0.23482272
+RT critics,Letterboxd,1005,0.85480378
+RT critics,IMDb,1005,0.78695615
+RT critics,RT audience,1005,0.76254015
+RT critics,Google,1005,0.27465487
+Letterboxd,IMDb,1005,0.91958563
+Letterboxd,RT audience,1005,0.83954686
+Letterboxd,Google,1005,0.43085984
+IMDb,RT audience,1005,0.87808343
+IMDb,Google,1005,0.56301022
+RT audience,Google,1005,0.54139140

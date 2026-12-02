@@ -1,18 +1,38 @@
 # Mixed Signals
 
-A single movie can draw thousands of audience ratings on each of several sites. By the end of 2020, *Groundhog Day* had {{groundLetterVotes}} ratings on Letterboxd and {{groundRTVotes}} audience ratings on Rotten Tomatoes. With that many opinions, you might expect sites to agree on which films are good. Across {{wideFilms}} films, **Google users’ approval and Metacritic’s critic score correlate at just {{wideGoogleMeta}}**. How much agreement should we expect when different people rate the same films? And when scores disagree, which ones help predict what another audience will think?
+A single movie can draw thousands of audience ratings on each of several sites. By the end of 2020, *Groundhog Day* had {{groundLetterVotes}} ratings on Letterboxd and {{groundRTVotes}} audience ratings on Rotten Tomatoes. With that many opinions, you might expect sites to agree on which films are good. We have **{{scoreCount}} published scores for {{films}} films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Research paper](ms/main.pdf)
 
-We have **{{scoreCount}} published scores for {{films}} films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Research paper](ms/main.pdf)
+On the same **{{matchedSix}} films** with two critic scores and four audience scores:
 
-- **Ratings agree much more closely within MovieLens.** For each of {{googleFilms}} films, we draw two groups of 50 from the MovieLens viewers who rated it. Across films, the two groups’ approval percentages correlate at **{{randomR}}**. The same first panel and Google approval correlate at **{{googlePanelR}}**.
+- **Do critics and audiences agree?** Metacritic critics correlate at **{{letterMeta}} with Letterboxd** and **{{googleMetaSix}} with Google users**.
+- **Do audiences agree with one another?** Letterboxd correlates at **{{letterIMDb}} with IMDb** and **{{letterGoogle}} with Google**. Letterboxd agrees more closely with Metacritic critics than with Google users.
 - **Taste persists.** MovieLens viewers with a stronger earlier preference for action rated the same action films about half a star higher in later voting. The two groups gave other films almost identical average ratings.
 - **Averaging helps when the sources complement each other.** On {{audienceFilms}} films, an equal blend of IMDb and Letterboxd misses the later MovieLens average by **{{blendStars}} stars**, compared with {{letterStars}} for Letterboxd and {{imdbStars}} for IMDb. On the broader {{mlfilms}}-film test, blending two critic scores with two audience scores misses by {{equal}} stars. IMDb alone misses by {{imdb}}.
+- **Ratings agree much more closely within MovieLens.** For each of {{googleFilms}} films, we draw two groups of 50 from the MovieLens viewers who rated it. Across films, the two groups’ approval percentages correlate at **{{randomR}}**. The same first panel and Google approval correlate at **{{googlePanelR}}**.
 
 ## Why expect sites to agree?
 
 On Rotten Tomatoes, audiences put *Cats* a point ahead of *Uncut Gems*. On IMDb, *Uncut Gems* won by more than four points out of ten. Looking up a movie and finding verdicts like these prompted the study. If sites ask the same question and draw voters from the same audience for each film, their averages should converge as the votes accumulate. If the sites attract people with different tastes, each average can become more precise while the two audiences still disagree. And a site that asks whether you liked a film can get a different ordering from one that asks how much you liked it.
 
 Two earlier studies give a sense of what to expect. For 500 films that averaged more than 100,000 ratings apiece on both Netflix and IMDb, the sites’ audience scores correlated at 0.60. Another study held the critics and the films fixed. Rotten Tomatoes critics correlated at 0.79 with IMDb users and 0.37 with Amazon users. We can go a step further with MovieLens because it records how each viewer rated each film. [Baugher and Ramos (2017)](https://digitalcommons.kennesaw.edu/amj/vol5/iss3/9/) · [Schoenmueller, Netzer and Stahl (2020)](https://doi.org/10.1177/0022243720941832)
+
+## How much do critics and audiences agree?
+
+These {{matchedSix}} films have December 2020 Letterboxd ratings, historical scores from IMDb, Google and Metacritic, and both Rotten Tomatoes scores. Each entry is a correlation across films. Read down a column to see what changes when the critic source stays fixed and the audience changes. The two critic sources themselves correlate at {{criticsTogether}}.
+
+| Audience | Metacritic critics | Rotten Tomatoes critics |
+|---|---:|---:|
+{{critic_audience_rows}}
+
+## How much do audiences agree with each other?
+
+All six pairings of the four audiences use those same films. RT means Rotten Tomatoes.
+
+| Audience pair | Correlation |
+|---|---:|
+{{audience_pair_rows}}
+
+Dropping the requirement for a dated Letterboxd score leaves {{fiveFilms}} films. IMDb and Rotten Tomatoes audiences still correlate at {{fiveAudiences}} and the two critic sources at {{fiveCritics}}. On all {{wideFilms}} films that Google and Metacritic share, their correlation is just {{wideGoogleMeta}}. [All comparisons on the six-score sample](tabs/six_score_agreement.csv) · [Comparisons using each pair’s full overlap](tabs/platform_pairs.csv)
 
 ## How much agreement would two random audiences produce?
 
