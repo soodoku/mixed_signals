@@ -1,6 +1,6 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 export MPLCONFIGDIR := $(CURDIR)/.cache/matplotlib
-OWN_CODE := scripts tests collection/extract_google.py collection/reference_extracts.py collection/movielens.py
+OWN_CODE := scripts tests collection/extract_google.py collection/reference_extracts.py collection/movielens.py collection/reelviews.py
 .PHONY: restore analysis manuscript paper lint test check ci-docker
 restore:
 	python3 -m venv .venv

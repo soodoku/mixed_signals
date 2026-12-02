@@ -1,6 +1,6 @@
 # Mixed Signals
 
-We have **49,454 published film scores for 13,934 distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with 16,319 archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. Each count below is the number of films with a score from that source.
+The main archive contains **49,454 published film scores for 13,934 distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with 16,319 archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. A separate collection adds one critic’s four-star reviews for 3,545 of these films. Each count below is the number of films with a score from that source.
 
 | Most widely covered sources | Films with a score |
 |---|---:|
@@ -13,11 +13,23 @@ We have **49,454 published film scores for 13,934 distinct films** drawn from Wi
 
 The archive contains 20 score types in all, counting the two Rotten Tomatoes scores separately. The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves 3,110 films with all five scores. Requiring Letterboxd too leaves 13. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
 
-**How closely do the scores agree?** On the **3,148 films** with both critic scores and both audience scores, the critics correlate at **0.90**, the audiences at **0.86**, and the four critic–audience correlations range from **0.65 to 0.77**. Google’s own “liked this movie” percentage has a much weaker correlation with Metacritic, **0.17 across 3,628 shared films**, and 0.18 on the 3,110 films with all five scores. Across all 36 pairs with at least 100 shared films and varying scores, the median correlation is 0.47. Each pair has its own film sample. These are Pearson correlations across films. [Same-film comparisons](tabs/common_films.csv) · [All source pairs and their overlap](tabs/platform_pairs.csv)
+**Which scores barely move together?** These are the three lowest Pearson correlations among pairs in the main archive that cover at least 500 of the same films. A correlation near zero means that knowing one score tells you little about the other in a straight-line comparison across films.
+
+| Scores compared | Shared films | Correlation |
+|---|---:|---:|
+| Rotten Tomatoes critics and Vudu | 707 | 0.09 |
+| Metacritic critics and Google users | 3,628 | 0.17 |
+| Rotten Tomatoes critics and Google users | 7,268 | 0.21 |
+
+Google’s approval score also has weak correlations with critics when we hold the films fixed. On the same 3,110 films, its “liked this movie” percentage correlates at 0.18 with Metacritic and 0.23 with Rotten Tomatoes critics. Across the 3,148 films with both critic scores and both audience scores, the two critic scores correlate at 0.90, the two audience scores at 0.86, and critic–audience pairs range from 0.65 to 0.77. Across all 36 pairs with at least 100 shared films and varying scores, the median is 0.47. [Same-film comparisons](tabs/common_films.csv) · [Every pair and its overlap](tabs/platform_pairs.csv)
 
 **Does averaging help?** MovieLens supplies a separate test with 924,814 later user ratings for 1,276 of the four-score films. An equal blend of all four scores missed the MovieLens average by 0.159 stars per film. IMDb alone missed by 0.117. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
 
 The Google panels were archived by March 3, 2021. The Rotten Tomatoes snapshot is dated October 31, 2020. Neither archive gives a capture day for each title. MovieLens records when each vote was cast. [How to read score dates](data/README.md#score-dates)
+
+## How closely does one critic agree with Google users?
+
+Google’s archived panels list both ReelViews and Metacritic for only 3 films. James Berardinelli’s reviews in the October 2020 Rotten Tomatoes snapshot supply four-star ratings for **3,545 matched films**, including **1,558 with Metacritic scores**. On the 1,549 films with all three measures, Berardinelli’s stars correlate at **0.21 with Google approval** and **0.71 with Metacritic**. Metacritic includes ReelViews among its publications, so the critic comparison can include Berardinelli on both sides. [Metacritic’s ReelViews listing](https://www.metacritic.com/publication/reelviews/) · [Film scores and dates](data/derived/reelviews_reviews.csv) · [Matching and date rules](data/README.md#reelviews)
 
 ## When do two audiences disagree?
 

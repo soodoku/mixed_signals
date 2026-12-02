@@ -33,3 +33,7 @@ python collection/movielens.py ml-32m.zip
 ```
 
 The MovieLens extractor retains each film’s first and last qualifying vote dates in UTC. For future captures, record the UTC retrieval time with each raw response, along with any update date supplied by the source. The [score-date guide](../data/README.md#score-dates) documents which dates are recoverable for the existing sources.
+
+## ReelViews reviews
+
+The same Kaggle zip used for the Rotten Tomatoes film scores includes a critic-review file. With Python 3.11 or later, run `python collection/reelviews.py rt.zip` to reproduce the [source rows](../data/raw/reelviews_2020.csv). The extractor verifies the review file’s SHA-256 and keeps the publisher, author, film path, score text and listed review date. Rebuild the [film matches](../data/derived/reelviews_reviews.csv) and dated score download with `make analysis`. The [data guide](../data/README.md#reelviews) describes the scale and dates.

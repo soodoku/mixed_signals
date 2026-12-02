@@ -5,6 +5,7 @@ import json
 import pandas as pd
 from dated_scores import write_dated_scores
 from gap_concentration import AUDIENCES, CRITICS
+from reelviews import match_reviews
 from score_patterns import NAMES
 from settings import CORE, LABELS, OUT, RAW, ROOT, SCORE_NAMES
 
@@ -19,7 +20,9 @@ def report():
     higher = pd.read_csv(tabs / "review_count_sensitivity.csv")
     all_pairs = pd.read_csv(tabs / "platform_pairs.csv")
     films = pd.read_csv(OUT / "films.csv")
-    write_dated_scores(films)
+    reviews = match_reviews(films)
+    reviews.to_csv(OUT / "reelviews_reviews.csv", index=False)
+    write_dated_scores(films, reviews)
     panels = pd.read_csv(OUT / "panel_rows.csv")
     for dataset, key, label in [
         (panels, "decision", "panel"),
@@ -213,10 +216,17 @@ def report():
     six = films.dropna(
         subset=[SCORE_NAMES[k] for k in [*CORE, "p_google_likes", "letterboxd_rating"]]
     )
-    google_pair = all_pairs[
-        all_pairs.source_a.eq("Metacritic critics")
-        & all_pairs.source_b.eq("Google users")
-    ].iloc[0]
+    lowest = all_pairs.query("films >= 500 and status == 'reported'").nsmallest(
+        3, "pearson"
+    )
+    overlap = reviews.merge(
+        films[["imdb_id", "metacritic_score_100", "google_approval_pct"]],
+        on="imdb_id",
+        validate="one_to_one",
+    )
+    three = overlap.dropna(subset=["metacritic_score_100", "google_approval_pct"])
+    stars = three.reelviews_stars_4
+    google_rt = core_and_google.google_approval_pct.corr(core_and_google.rt_critics_pct)
     nums.update(
         {
             "scoreCount": f"{coverage.sum():,}",
@@ -224,8 +234,16 @@ def report():
             "majorSources": "\n".join(
                 f"| {name} | {n:,} |" for name, n in coverage.head(6).items()
             ),
-            "googlePairFilms": f"{google_pair.films:,}",
-            "googlePairR": f"{google_pair.pearson:.2f}",
+            "lowPairs": "\n".join(
+                f"| {r.source_a} and {r.source_b} | {r.films:,} | {r.pearson:.2f} |"
+                for r in lowest.itertuples()
+            ),
+            "reviews": f"{len(reviews):,}",
+            "reviewMeta": f"{overlap.metacritic_score_100.count():,}",
+            "reviewThree": f"{len(three):,}",
+            "reviewGoogleR": f"{stars.corr(three.google_approval_pct):.2f}",
+            "reviewMetaR": f"{stars.corr(three.metacritic_score_100):.2f}",
+            "fiveGoogleRT": f"{google_rt:.2f}",
             "sixFilms": str(len(six)),
             "medianPair": f"{all_pairs.pearson.median():.2f}",
             "fiveFilms": f"{len(core_and_google):,}",

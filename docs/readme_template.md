@@ -1,6 +1,6 @@
 # Mixed Signals
 
-We have **{{scoreCount}} published film scores for {{films}} distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with {{rows}} archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. Each count below is the number of films with a score from that source.
+The main archive contains **{{scoreCount}} published film scores for {{films}} distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with {{rows}} archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. A separate collection adds one critic’s four-star reviews for {{reviews}} of these films. Each count below is the number of films with a score from that source.
 
 | Most widely covered sources | Films with a score |
 |---|---:|
@@ -8,11 +8,21 @@ We have **{{scoreCount}} published film scores for {{films}} distinct films** dr
 
 The archive contains {{scoreTypes}} score types in all, counting the two Rotten Tomatoes scores separately. The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves {{fiveFilms}} films with all five scores. Requiring Letterboxd too leaves {{sixFilms}}. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
 
-**How closely do the scores agree?** On the **{{common}} films** with both critic scores and both audience scores, the critics correlate at **{{criticsr}}**, the audiences at **{{audr}}**, and the four critic–audience correlations range from **{{lowcross}} to {{highcross}}**. Google’s own “liked this movie” percentage has a much weaker correlation with Metacritic, **{{googlePairR}} across {{googlePairFilms}} shared films**, and {{fiveGoogleMeta}} on the {{fiveFilms}} films with all five scores. Across all {{goodpairs}} pairs with at least 100 shared films and varying scores, the median correlation is {{medianPair}}. Each pair has its own film sample. These are Pearson correlations across films. [Same-film comparisons](tabs/common_films.csv) · [All source pairs and their overlap](tabs/platform_pairs.csv)
+**Which scores barely move together?** These are the three lowest Pearson correlations among pairs in the main archive that cover at least 500 of the same films. A correlation near zero means that knowing one score tells you little about the other in a straight-line comparison across films.
+
+| Scores compared | Shared films | Correlation |
+|---|---:|---:|
+{{lowPairs}}
+
+Google’s approval score also has weak correlations with critics when we hold the films fixed. On the same {{fiveFilms}} films, its “liked this movie” percentage correlates at {{fiveGoogleMeta}} with Metacritic and {{fiveGoogleRT}} with Rotten Tomatoes critics. Across the {{common}} films with both critic scores and both audience scores, the two critic scores correlate at {{criticsr}}, the two audience scores at {{audr}}, and critic–audience pairs range from {{lowcross}} to {{highcross}}. Across all {{goodpairs}} pairs with at least 100 shared films and varying scores, the median is {{medianPair}}. [Same-film comparisons](tabs/common_films.csv) · [Every pair and its overlap](tabs/platform_pairs.csv)
 
 **Does averaging help?** MovieLens supplies a separate test with {{votes}} later user ratings for {{mlfilms}} of the four-score films. An equal blend of all four scores missed the MovieLens average by {{equal}} stars per film. IMDb alone missed by {{imdb}}. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
 
 The Google panels were archived by March 3, 2021. The Rotten Tomatoes snapshot is dated October 31, 2020. Neither archive gives a capture day for each title. MovieLens records when each vote was cast. [How to read score dates](data/README.md#score-dates)
+
+## How closely does one critic agree with Google users?
+
+Google’s archived panels list both ReelViews and Metacritic for only {{thin}} films. James Berardinelli’s reviews in the October 2020 Rotten Tomatoes snapshot supply four-star ratings for **{{reviews}} matched films**, including **{{reviewMeta}} with Metacritic scores**. On the {{reviewThree}} films with all three measures, Berardinelli’s stars correlate at **{{reviewGoogleR}} with Google approval** and **{{reviewMetaR}} with Metacritic**. Metacritic includes ReelViews among its publications, so the critic comparison can include Berardinelli on both sides. [Metacritic’s ReelViews listing](https://www.metacritic.com/publication/reelviews/) · [Film scores and dates](data/derived/reelviews_reviews.csv) · [Matching and date rules](data/README.md#reelviews)
 
 ## When do two audiences disagree?
 

@@ -36,3 +36,37 @@ class ScoreDateTests(unittest.TestCase):
             .first_vote_on.eq(votes[votes.ratings.eq(1)].last_vote_on)
             .all()
         )
+
+    def test_reelviews_matches_source_and_preserves_both_scales(self):
+        reviews = pd.read_csv(ROOT / "data/derived/reelviews_reviews.csv")
+        self.assertTrue(reviews.imdb_id.is_unique)
+        self.assertTrue(reviews.rt_path.is_unique)
+        films = pd.read_csv(ROOT / "data/derived/films.csv")
+        joined = reviews.merge(films, on=["imdb_id", "rt_path"], validate="one_to_one")
+        self.assertEqual(len(reviews), len(joined))
+        self.assertTrue(joined.rt_match.eq("matched").all())
+        raw = pd.read_csv(ROOT / "data/raw/reelviews_2020.csv")
+        source = raw[raw.review_score.str.endswith("/4", na=False)].drop_duplicates()
+        check = reviews.merge(
+            source,
+            left_on="rt_path",
+            right_on="rotten_tomatoes_link",
+            validate="one_to_one",
+        )
+        self.assertEqual(len(reviews), len(check))
+        self.assertTrue(check.review_date.eq(check.rt_listed_review_date).all())
+        self.assertTrue(
+            check.review_score.str[:-2].astype(float).eq(check.reelviews_stars_4).all()
+        )
+        self.assertEqual(
+            reviews.set_index("imdb_id").at["tt5697572", "reelviews_stars_4"], 2.5
+        )
+        dated = pd.read_csv(ROOT / "data/derived/dated_scores.csv")
+        stars = dated[dated.series.eq("individual critic review")].set_index("imdb_id")
+        self.assertTrue(stars.reference_date.eq("2020-10-31").all())
+        self.assertTrue(stars.date_basis.eq("source snapshot as of").all())
+        pd.testing.assert_series_equal(
+            stars.score,
+            reviews.set_index("imdb_id").reelviews_stars_4,
+            check_names=False,
+        )

@@ -6,7 +6,7 @@ import pandas as pd
 from settings import LABELS, OUT, RAW, SCORE_NAMES
 
 
-def write_dated_scores(films):
+def write_dated_scores(films, reviews):
     ids = ["imdb_id", "film", "release_year"]
     fields = {SCORE_NAMES[key]: label for key, label in LABELS.items()}
     fields["rt_unlabeled_pct"] = "Rotten Tomatoes (rater unknown)"
@@ -73,7 +73,13 @@ def write_dated_scores(films):
                         "date_basis": "page retrieval",
                     }
                 )
-    out = pd.concat([scores, later, pd.DataFrame(checks)], ignore_index=True)
+    stars = reviews.rename(columns={"reelviews_stars_4": "score"}).assign(
+        measure="reelviews_stars_4",
+        series="individual critic review",
+        source="ReelViews (James Berardinelli)",
+        rating_count=1,
+    )
+    out = pd.concat([scores, later, stars, pd.DataFrame(checks)], ignore_index=True)
     columns = [
         *ids,
         "series",
