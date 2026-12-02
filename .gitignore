@@ -56,3 +56,5 @@ ms/*.xdv
 /after.html
 /catered.html
 /ml-32m.zip
+ms/*.bbl
+ms/*.blg

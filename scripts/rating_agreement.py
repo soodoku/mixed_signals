@@ -73,7 +73,7 @@ def comparisons(films):
     )
 
 
-def disagreement(films):
+def film_statistics(films):
     hist = (
         pd.read_csv(RAW / "movielens_star_counts.csv")
         .pivot(index="imdb_id", columns="rating", values="votes")
@@ -90,7 +90,18 @@ def disagreement(films):
     films["two_star_difference_pct"] = (
         200 * ((counts @ far) * counts).sum(axis=1) / (totals * (totals - 1))
     )
-    return films
+    precision = films[["film", "release_year", "ratings"]].copy()
+    mean = counts @ stars / totals
+    approval = counts[:, stars >= 3.5].sum(axis=1) / totals
+    precision["mean_stars"] = mean
+    precision["mean_stars_se"] = np.sqrt(
+        (counts * (stars - mean[:, None]) ** 2).sum(axis=1) / (totals * (totals - 1))
+    )
+    precision["approval_pct"] = 100 * approval
+    precision["approval_se_pct_points"] = 100 * np.sqrt(
+        approval * (1 - approval) / (totals - 1)
+    )
+    return films, precision
 
 
 def taste_gaps(films):
@@ -202,10 +213,12 @@ def analyze():
         .set_index("imdb_id")
         .sort_index()
     )
+    differences, precision = film_statistics(films)
     for filename, result in [
         ("random_panel_agreement", panel_benchmark(films)),
         ("same_film_agreement", comparisons(films)),
-        ("within_film_disagreement", disagreement(films).reset_index()),
+        ("within_film_disagreement", differences.reset_index()),
+        ("movielens_precision", precision.reset_index()),
         ("later_taste_gaps", taste_gaps(films)),
         ("viewer_activity_agreement", activity_comparison(films)),
     ]:

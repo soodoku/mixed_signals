@@ -225,6 +225,42 @@ def report():
     )
     nums["genreExplained"] = f"{100*r2:.0f}"
     within = pd.read_csv(tabs / "within_film_disagreement.csv")
+    precision = pd.read_csv(tabs / "movielens_precision.csv").set_index("imdb_id")
+    google_scores = films.set_index("imdb_id").loc[
+        precision.index, "google_approval_pct"
+    ]
+    observed = precision.approval_pct.corr(google_scores)
+    reliability = 1 - (
+        precision.approval_se_pct_points.pow(2).mean() / precision.approval_pct.var()
+    )
+    nums["rawApprovalR"] = f"{observed:.3f}"
+    nums["correctedApprovalR"] = f"{observed / reliability**0.5:.3f}"
+    nums["approvalReliability"] = f"{100 * reliability:.1f}"
+    nums["medianStarSE"] = f"{precision.mean_stars_se.median():.3f}"
+    nums["medianApprovalSE"] = f"{precision.approval_se_pct_points.median():.1f}"
+    ground = precision.loc["tt0107048"]
+    nums["groundVotes"] = int(ground.ratings)
+    nums["groundMean"] = f"{ground.mean_stars:.2f}"
+    nums["groundSE"] = f"{ground.mean_stars_se:.3f}"
+    dated = pd.read_csv(OUT / "dated_scores.csv")
+    ground_counts = dated[dated.imdb_id.eq("tt0107048")].set_index("source")
+    nums["groundLetterVotes"] = int(ground_counts.at["Letterboxd", "rating_count"])
+    nums["groundRTVotes"] = int(
+        ground_counts.at["Rotten Tomatoes audience", "rating_count"]
+    )
+    coverage = pd.Series(
+        {label: int(films[SCORE_NAMES[key]].count()) for key, label in LABELS.items()},
+        name="films_with_score",
+    ).sort_values(ascending=False, kind="stable")
+    nums["scoreCount"] = int(coverage.sum())
+    audit = pd.read_csv(tabs / "google_panel_audit.csv").query("verified")
+    confirmed = films.set_index("imdb_id").loc[audit.imdb_id]
+    nums["verifiedCriticR"] = (
+        f"{confirmed.google_approval_pct.corr(confirmed.metacritic_score_100):.2f}"
+    )
+    nums["verifiedMovieLensR"] = (
+        f"{confirmed.google_approval_pct.corr(precision.approval_pct):.2f}"
+    )
     nums["farVotes"] = f"{within.two_star_difference_pct.mean():.0f}"
     groups = pd.read_csv(tabs / "later_taste_gaps.csv").query(
         "lower_votes >= 10 and upper_votes >= 10"
@@ -233,6 +269,10 @@ def report():
         gap = groups.loc[selected, "upper_minus_lower_stars"]
         nums[key + "LaterCount"] = int(len(gap))
         nums[key + "LaterGap"] = f"{gap.mean():+.2f}"
+    titles = groups.set_index("imdb_id")
+    nums["missionUpper"] = f"{titles.at['tt0117060', 'upper_mean_stars']:.2f}"
+    nums["missionLower"] = f"{titles.at['tt0117060', 'lower_mean_stars']:.2f}"
+    nums["groundUpper"] = f"{titles.at['tt0107048', 'upper_mean_stars']:.2f}"
     activity = (
         pd.read_csv(tabs / "viewer_activity_agreement.csv")
         .query("target == 'metacritic_score_100'")
@@ -282,10 +322,6 @@ def report():
     pd.DataFrame(case).to_csv(
         tabs / "score_examples.csv", index=False, float_format="%.0f"
     )
-    coverage = pd.Series(
-        {label: int(films[SCORE_NAMES[key]].count()) for key, label in LABELS.items()},
-        name="films_with_score",
-    ).sort_values(ascending=False, kind="stable")
     coverage.rename_axis("source").to_csv(tabs / "source_coverage.csv")
     core_and_google = films[
         [SCORE_NAMES[k] for k in [*CORE, "p_google_likes"]]
@@ -305,7 +341,6 @@ def report():
     google_rt = core_and_google.google_approval_pct.corr(core_and_google.rt_critics_pct)
     nums.update(
         {
-            "scoreCount": f"{coverage.sum():,}",
             "scoreTypes": str(len(coverage)),
             "majorSources": "\n".join(
                 f"| {name} | {n:,} |" for name, n in coverage.head(7).items()

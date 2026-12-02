@@ -36,6 +36,13 @@ class RatingAgreementTests(unittest.TestCase):
         film = "tt5697572"
         h = hist[hist.imdb_id.eq(film)]
         scores = np.repeat(h.rating.to_numpy(), h.votes.to_numpy())
+        precision = pd.read_csv(TABS / "movielens_precision.csv").set_index("imdb_id")
+        for column, values in [
+            ("mean_stars_se", scores),
+            ("approval_se_pct_points", 100 * (scores >= 3.5)),
+        ]:
+            expected_se = values.std(ddof=1) / np.sqrt(len(values))
+            self.assertAlmostEqual(precision.at[film, column], expected_se, places=7)
         pairs = list(combinations(scores, 2))
         direct = 100 * sum(abs(a - b) >= 2 for a, b in pairs) / len(pairs)
         self.assertAlmostEqual(

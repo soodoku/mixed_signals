@@ -1,12 +1,18 @@
 # Mixed Signals
 
-With so many movie ratings, you might expect a film’s reputation to travel well. Across 3,628 films, **Google users’ approval and Metacritic’s critic score correlate at just 0.17**. How much agreement should we expect when different people rate the same films? And when scores disagree, which ones help predict what another audience will think?
+A single movie can draw thousands of audience ratings on each of several sites. By the end of 2020, *Groundhog Day* had 160,866 ratings on Letterboxd and 416,690 audience ratings on Rotten Tomatoes. With that many opinions, you might expect sites to agree on which films are good. Across 3,628 films, **Google users’ approval and Metacritic’s critic score correlate at just 0.17**. How much agreement should we expect when different people rate the same films? And when scores disagree, which ones help predict what another audience will think?
 
-We have **54,752 published scores for 13,934 films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Two-page paper](ms/main.pdf)
+We have **54,752 published scores for 13,934 films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Research paper](ms/main.pdf)
 
-- **Ratings agree much more closely within MovieLens.** On 1,269 films, two randomly drawn MovieLens panels of 50 voters per film correlate at **0.87**. The same first panel and Google approval correlate at **0.34**.
+- **Ratings agree much more closely within MovieLens.** For each of 1,269 films, we draw two groups of 50 from the MovieLens viewers who rated it. Across films, the two groups’ approval percentages correlate at **0.87**. The same first panel and Google approval correlate at **0.34**.
 - **Taste persists.** MovieLens viewers with a stronger earlier preference for action rated the same action films about half a star higher in later voting. The two groups gave other films almost identical average ratings.
 - **Averaging helps when the sources complement each other.** On 619 films, an equal blend of IMDb and Letterboxd misses the later MovieLens average by **0.093 stars**, compared with 0.105 for Letterboxd and 0.119 for IMDb. On the broader 1,276-film test, blending two critic scores with two audience scores misses by 0.159 stars. IMDb alone misses by 0.117.
+
+## Why expect sites to agree?
+
+On Rotten Tomatoes, audiences put *Cats* a point ahead of *Uncut Gems*. On IMDb, *Uncut Gems* won by more than four points out of ten. Looking up a movie and finding verdicts like these prompted the study. If sites ask the same question and draw voters from the same audience for each film, their averages should converge as the votes accumulate. If the sites attract people with different tastes, each average can become more precise while the two audiences still disagree. And a site that asks whether you liked a film can get a different ordering from one that asks how much you liked it.
+
+Two earlier studies give a sense of what to expect. For 500 films that averaged more than 100,000 ratings apiece on both Netflix and IMDb, the sites’ audience scores correlated at 0.60. Another study held the critics and the films fixed. Rotten Tomatoes critics correlated at 0.79 with IMDb users and 0.37 with Amazon users. We can go a step further with MovieLens because it records how each viewer rated each film. [Baugher and Ramos (2017)](https://digitalcommons.kennesaw.edu/amj/vol5/iss3/9/) · [Schoenmueller, Netzer and Stahl (2020)](https://doi.org/10.1177/0022243720941832)
 
 ## How much agreement would two random audiences produce?
 
@@ -14,7 +20,16 @@ Take one film. Draw 50 people at random from the MovieLens users who rated it af
 
 ![Correlation rises with the number of MovieLens voters per film. At 50 voters the two random panels agree much more closely than Google and one random panel.](figs/random_panel_agreement.png)
 
-Each point is the median of 1,000 draws. The bands contain the middle 95% of those draws with the films held fixed. Using every available MovieLens vote gives a Google–MovieLens correlation of 0.36. Google supplies no voter counts. The experiment shows how repeatable approval is within the observed MovieLens audience. It cannot tell us how many people voted at Google or what either audience would have thought of films they chose to skip. [Simulation results](tabs/random_panel_agreement.csv)
+MovieLens records an anonymous viewer ID, a film ID, a star rating and a timestamp for each vote. The simulation uses each film’s counts of approving votes (3½ stars or higher) and all other votes. Sampling from those counts without replacement gives exactly the same distribution as drawing individual votes. Each point is the median of 1,000 draws. The bands contain the middle 95% of those draws with the films held fixed. Using every available MovieLens vote gives a Google–MovieLens correlation of 0.36. Google supplies no voter counts. The experiment shows how repeatable approval is within the observed MovieLens audience. It cannot tell us how many people voted at Google or what either audience would have thought of films they chose to skip. [Simulation results](tabs/random_panel_agreement.csv)
+
+How much does sampling error weaken the correlation with Google? Using all available MovieLens votes on these films, the median film’s standard error is 0.053 stars for its mean and 2.6 percentage points for its approval rate. Correcting for that sampling error moves the Google–MovieLens approval correlation from **0.359 to 0.364**. This leaves uncertainty in Google’s scores unresolved. [Standard errors by film](tabs/movielens_precision.csv)
+
+<details>
+<summary>How the correction works</summary>
+
+Treat each film’s voters as independent draws from the MovieLens audience that rates that film. Divide the sample standard deviation of their votes by the square root of the vote count to get the standard error. For approval, score each vote as one or zero. Give each film equal weight. Subtract the average squared standard error from the across-film variance in approval. The fraction of variance remaining is the estimated reliability (97.2%). Divide the observed correlation by the square root of that fraction. This estimates agreement between underlying MovieLens approval and the published Google score, assuming MovieLens sampling errors are uncorrelated across films and with underlying approval and Google’s scores. Shared reviewers or coordinated voting could violate these assumptions. [Spearman’s correction for attenuation](https://doi.org/10.2307/1412159)
+
+</details>
 
 ## What accounts for the divergence?
 
@@ -30,7 +45,7 @@ For *Mission: Impossible* (1996), the two groups later gave 4.05 and 2.99 stars.
 
 **Do frequent raters agree more with critics?** On 310 films, we drew ten later MovieLens voters per film from each of two groups. Those who had logged at least 200 earlier ratings correlated at 0.39 with Metacritic. Those with 1–20 earlier ratings correlated at 0.39. Logging many ratings was a poor guide to being more critic-like in this comparison. [Activity and agreement](tabs/viewer_activity_agreement.csv)
 
-**Could the low correlation be a bad match?** For *G-Force* (2009), the archived Google panel really says 83% liked it. That score predicted 3.35 MovieLens stars and later viewers gave it 2.02. The saved HTML confirms the score, title, year and IMDb link for 1,252 of 1,269 films, including the 20 largest misses. Restricting the test to those films leaves Google’s average miss at 0.297 stars. Google also trails IMDb when the target is the share of MovieLens viewers awarding at least 3, 3½ or 4 stars. [Original panel checks](tabs/google_panel_audit.csv) · [Approval-threshold results](tabs/audience_predictions.csv)
+**Could the low correlation be a bad match?** For *G-Force* (2009), the archived Google panel really says 83% liked it. That score predicted 3.35 MovieLens stars and later viewers gave it 2.02. The saved HTML confirms the score, title, year and IMDb link for 1,252 of 1,269 films, including the 20 largest misses. Among those confirmed matches, Google correlates at 0.10 with Metacritic and 0.36 with MovieLens approval. Its average prediction misses by 0.297 stars. Google also trails IMDb when the target is the share of MovieLens viewers awarding at least 3, 3½ or 4 stars. [Original panel checks](tabs/google_panel_audit.csv) · [Approval-threshold results](tabs/audience_predictions.csv)
 
 ## Which scores are worth averaging?
 
