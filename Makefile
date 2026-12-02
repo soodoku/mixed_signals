@@ -1,10 +1,13 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 export MPLCONFIGDIR := $(CURDIR)/.cache/matplotlib
 OWN_CODE := scripts tests collection/extract_google.py collection/reference_extracts.py collection/movielens.py collection/reelviews.py
-.PHONY: restore analysis manuscript paper lint test check ci-docker
+.PHONY: refresh-reelviews restore analysis manuscript paper lint test check ci-docker
 restore:
 	python3 -m venv .venv
 	.venv/bin/python -m pip install -r requirements.txt
+refresh-reelviews:
+	$(PYTHON) collection/reelviews.py $(if $(REELVIEWS_ARCHIVE),"$(REELVIEWS_ARCHIVE)")
+	$(MAKE) paper
 analysis:
 	$(PYTHON) scripts/01_prepare_data.py
 	$(PYTHON) scripts/02_estimate.py

@@ -104,14 +104,14 @@ def predictions(features, target, folds, groups):
     return output
 
 
-def assess(films, target_name, target, groups, film_predictions=None):
+def assess(films, target_name, target, groups, film_predictions=None, fields=FIELDS):
     folds = np.array(
         [
             int.from_bytes(hashlib.sha256(i.encode()).digest()[:4], "big") % 10
             for i in films.imdb_id
         ]
     )
-    values = films[FIELDS].to_numpy()
+    values = films[fields].to_numpy()
     y = np.asarray(target)
     rows = []
     for method, pred in predictions(values, y, folds, groups).items():
@@ -128,6 +128,47 @@ def assess(films, target_name, target, groups, film_predictions=None):
             }
         )
     return rows
+
+
+def assess_reelviews(ml):
+    reviewed = ml.loc[ml.ratings.ge(100)].dropna(subset=["reelviews_stars_4"])
+    groups = {
+        "IMDb users": ([0], False),
+        "ReelViews": ([4], False),
+        "Four-source average": (list(range(4)), False),
+        "Five-source average": (list(range(5)), False),
+        "Four sources, fitted weights": (list(range(4)), True),
+        "Five sources, fitted weights": (list(range(5)), True),
+    }
+    forecasts = {}
+    mean_stars = reviewed.star_sum / reviewed.ratings
+    errors = assess(
+        reviewed,
+        "Mean stars",
+        mean_stars,
+        groups,
+        film_predictions=forecasts,
+        fields=[*FIELDS, "reelviews_stars_4"],
+    )
+    pd.DataFrame(errors).to_csv(
+        TABS / "movielens_reelviews_predictions.csv", index=False, float_format="%.6f"
+    )
+    names = {
+        **PREDICTION_COLUMNS,
+        "ReelViews": "reelviews_prediction",
+        "Five-source average": "five_score_average_prediction",
+        "Five sources, fitted weights": "five_score_fitted_prediction",
+    }
+    detail = reviewed[
+        ["imdb_id", "film", "release_year", "ratings", "reelviews_stars_4"]
+    ]
+    detail.assign(movielens_mean_stars=mean_stars, **forecasts).rename(
+        columns=names
+    ).to_csv(
+        TABS / "movielens_reelviews_film_predictions.csv",
+        index=False,
+        float_format="%.8f",
+    )
 
 
 def analyze():
@@ -148,6 +189,7 @@ def analyze():
         on="imdb_id",
         validate="one_to_one",
     )
+    assess_reelviews(ml)
     groups = {name: ([i], False) for i, name in enumerate(NAMES)}
     groups.update(
         {

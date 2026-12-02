@@ -1,0 +1,7 @@
+target,predictor,films,rmse,mae,spearman
+Mean stars,IMDb users,962,0.157677,0.120628,0.918327
+Mean stars,ReelViews,962,0.335965,0.260680,0.565285
+Mean stars,Four-source average,962,0.211920,0.166963,0.862161
+Mean stars,Five-source average,962,0.222021,0.174082,0.848637
+Mean stars,"Four sources, fitted weights",962,0.156610,0.120329,0.921580
+Mean stars,"Five sources, fitted weights",962,0.156662,0.120674,0.921126

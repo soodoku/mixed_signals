@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 
 import numpy as np
 import pandas as pd
+from dated_scores import write_dated_scores
+from reelviews import match_reviews
 from settings import LABELS, OUT, RAW, ROOT, SCORE_NAMES
 
 
@@ -95,7 +97,9 @@ def prepare():
         ],
         default="eligible",
     )
-    score_cols = [c for c in LABELS if c in d] + ["rt_google_unlabeled"]
+    score_cols = [c for c in SCORE_NAMES if c in d and c != "rt_google_unlabeled"] + [
+        "rt_google_unlabeled"
+    ]
     d["year"] = d.year.astype("Int64")
     d["startYear"] = d.startYear.astype("Int64")
     d[
@@ -220,7 +224,7 @@ def prepare():
         "meta_critic_rating",
     ]:
         films[col] = films[col].astype("Int64")
-    films[
+    output = films[
         [
             "imdb_id",
             "primaryTitle",
@@ -233,14 +237,23 @@ def prepare():
             "rt_google_unlabeled",
             "rt_critic_reviews",
             "rt_audience_ratings",
-            *LABELS,
+            *(c for c in LABELS if c in films),
+            "reelviews_rating",
         ]
     ].rename(
         columns={**SCORE_NAMES, "primaryTitle": "film", "startYear": "release_year"}
-    ).to_csv(
-        OUT / "films.csv", index=False
     )
-    return films
+    reviews = match_reviews(output)
+    output = output.merge(
+        reviews[["imdb_id", "reelviews_stars_4"]],
+        how="left",
+        on="imdb_id",
+        validate="one_to_one",
+    )
+    output.to_csv(OUT / "films.csv", index=False)
+    reviews.to_csv(OUT / "reelviews_reviews.csv", index=False)
+    write_dated_scores(output)
+    return output
 
 
 if __name__ == "__main__":

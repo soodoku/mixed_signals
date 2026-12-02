@@ -1,6 +1,6 @@
 # Mixed Signals
 
-The main archive contains **49,454 published film scores for 13,934 distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with 16,319 archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. A separate collection adds one critic’s four-star reviews for 3,545 of these films. Each count below is the number of films with a score from that source.
+The analysis covers **52,573 published film scores for 13,934 distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with 16,319 archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. The same snapshot supplies James Berardinelli’s four-star ReelViews ratings for 3,545 films. Each count below is the number of films with a score from that source.
 
 | Most widely covered sources | Films with a score |
 |---|---:|
@@ -9,19 +9,20 @@ The main archive contains **49,454 published film scores for 13,934 distinct fil
 | Rotten Tomatoes critics | 7,379 |
 | Rotten Tomatoes audience | 7,377 |
 | Metacritic critics | 3,689 |
+| ReelViews (James Berardinelli) | 3,545 |
 | Letterboxd | 2,950 |
 
-The archive contains 20 score types in all, counting the two Rotten Tomatoes scores separately. The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves 3,110 films with all five scores. Requiring Letterboxd too leaves 13. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
+The analysis uses 20 score types in all, counting the two Rotten Tomatoes scores separately. The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves 3,110 films with all five scores. Requiring Letterboxd too leaves 13. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
 
-**Which scores barely move together?** These are the three lowest Pearson correlations among pairs in the main archive that cover at least 500 of the same films. A correlation near zero means that knowing one score tells you little about the other in a straight-line comparison across films.
+**Which scores barely move together?** These are the three lowest Pearson correlations among source pairs that cover at least 500 of the same films. A correlation near zero means that knowing one score tells you little about the other in a straight-line comparison across films.
 
 | Scores compared | Shared films | Correlation |
 |---|---:|---:|
 | Rotten Tomatoes critics and Vudu | 707 | 0.09 |
+| Google users and ReelViews (James Berardinelli) | 3,522 | 0.17 |
 | Metacritic critics and Google users | 3,628 | 0.17 |
-| Rotten Tomatoes critics and Google users | 7,268 | 0.21 |
 
-Google’s approval score also has weak correlations with critics when we hold the films fixed. On the same 3,110 films, its “liked this movie” percentage correlates at 0.18 with Metacritic and 0.23 with Rotten Tomatoes critics. Across the 3,148 films with both critic scores and both audience scores, the two critic scores correlate at 0.90, the two audience scores at 0.86, and critic–audience pairs range from 0.65 to 0.77. Across all 36 pairs with at least 100 shared films and varying scores, the median is 0.47. [Same-film comparisons](tabs/common_films.csv) · [Every pair and its overlap](tabs/platform_pairs.csv)
+Google’s approval score also has weak correlations with critics when we hold the films fixed. On the same 3,110 films, its “liked this movie” percentage correlates at 0.18 with Metacritic and 0.23 with Rotten Tomatoes critics. Across the 3,148 films with both critic scores and both audience scores, the two critic scores correlate at 0.90, the two audience scores at 0.86, and critic–audience pairs range from 0.65 to 0.77. Across all 39 pairs with at least 100 shared films and varying scores, the median is 0.48. [Same-film comparisons](tabs/common_films.csv) · [Every pair and its overlap](tabs/platform_pairs.csv)
 
 **Does averaging help?** MovieLens supplies a separate test with 924,814 later user ratings for 1,276 of the four-score films. An equal blend of all four scores missed the MovieLens average by 0.159 stars per film. IMDb alone missed by 0.117. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
 
@@ -29,7 +30,7 @@ The Google panels were archived by March 3, 2021. The Rotten Tomatoes snapshot i
 
 ## How closely does one critic agree with Google users?
 
-Google’s archived panels list both ReelViews and Metacritic for only 3 films. James Berardinelli’s reviews in the October 2020 Rotten Tomatoes snapshot supply four-star ratings for **3,545 matched films**, including **1,558 with Metacritic scores**. On the 1,549 films with all three measures, Berardinelli’s stars correlate at **0.21 with Google approval** and **0.71 with Metacritic**. Metacritic includes ReelViews among its publications, so the critic comparison can include Berardinelli on both sides. [Metacritic’s ReelViews listing](https://www.metacritic.com/publication/reelviews/) · [Film scores and dates](data/derived/reelviews_reviews.csv) · [Matching and date rules](data/README.md#reelviews)
+Google’s archived panels list both ReelViews and Metacritic for only 3 films. Using Berardinelli’s four-star reviews from the October 2020 snapshot brings **1,558 films** into the comparison with Metacritic. On the 1,549 films with all three measures, Berardinelli’s stars correlate at **0.21 with Google approval** and **0.71 with Metacritic**. Metacritic includes ReelViews among its publications, so the critic comparison can include Berardinelli on both sides. [Metacritic’s ReelViews listing](https://www.metacritic.com/publication/reelviews/) · [Film scores and dates](data/derived/reelviews_reviews.csv) · [Matching and date rules](data/README.md#reelviews)
 
 ## When do two audiences disagree?
 
@@ -87,6 +88,8 @@ MovieLens users cast 924,814 later ratings across 1,276 films with at least 100 
 
 Averaging beats picking a score at random. IMDb alone does better still, especially for the 342 films where audiences and critics rank the film at least 20 points apart. There the equal blend misses by 0.197 stars and IMDb by 0.128. IMDb also comes closer when predicting the share of MovieLens users giving at least 3.5 stars. Its average miss is 5.4 percentage points, against 6.5 for the equal blend. [Film predictions](tabs/movielens_film_predictions.csv) · [Results for other rating-count thresholds](tabs/movielens_predictions.csv)
 
+Does a fifth opinion help? For the 962 films that also have a ReelViews review, adding Berardinelli’s stars to the equal blend changes its average miss from 0.167 to 0.174 stars. With weights learned on other films, the corresponding errors are 0.120 and 0.121. IMDb alone misses by 0.121 stars on these same films. [Prediction errors](tabs/movielens_reelviews_predictions.csv) · [Predictions for each film](tabs/movielens_reelviews_film_predictions.csv)
+
 The weights matter when the target changes. We covered up each published score in turn. In all four cases the other score from the same group of raters came closer than an equal blend of the three remaining scores. Learning the three weights on other films improved on both. [Results for each target](tabs/held_out_sources.csv)
 
 ## Data and reproduction
@@ -103,3 +106,5 @@ make check
 ```
 
 The [analysis scripts](scripts) rebuild the data, exhibits, README and paper from the committed inputs. [Collection scripts and source downloads](collection/README.md) · [Project text license](https://creativecommons.org/licenses/by/2.0/) · [MovieLens terms](data/raw/movielens_terms.txt)
+
+To download the frozen review source, verify its checksum and rebuild the data, results and paper, run `make refresh-reelviews`. An existing download can be supplied with `make refresh-reelviews REELVIEWS_ARCHIVE=/path/to/rt.zip`.

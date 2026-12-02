@@ -42,7 +42,9 @@ class ScoreDateTests(unittest.TestCase):
         self.assertTrue(reviews.imdb_id.is_unique)
         self.assertTrue(reviews.rt_path.is_unique)
         films = pd.read_csv(ROOT / "data/derived/films.csv")
-        joined = reviews.merge(films, on=["imdb_id", "rt_path"], validate="one_to_one")
+        joined = reviews.merge(
+            films, on=["imdb_id", "rt_path", "reelviews_stars_4"], validate="one_to_one"
+        )
         self.assertEqual(len(reviews), len(joined))
         self.assertTrue(joined.rt_match.eq("matched").all())
         raw = pd.read_csv(ROOT / "data/raw/reelviews_2020.csv")
@@ -62,11 +64,24 @@ class ScoreDateTests(unittest.TestCase):
             reviews.set_index("imdb_id").at["tt5697572", "reelviews_stars_4"], 2.5
         )
         dated = pd.read_csv(ROOT / "data/derived/dated_scores.csv")
-        stars = dated[dated.series.eq("individual critic review")].set_index("imdb_id")
+        stars = dated[dated.measure.eq("reelviews_stars_4")].set_index("imdb_id")
         self.assertTrue(stars.reference_date.eq("2020-10-31").all())
         self.assertTrue(stars.date_basis.eq("source snapshot as of").all())
         pd.testing.assert_series_equal(
             stars.score,
             reviews.set_index("imdb_id").reelviews_stars_4,
             check_names=False,
+        )
+        self.assertTrue(stars.series.eq("historical comparison").all())
+        panel = dated[dated.measure.eq("reelviews_score_5")]
+        self.assertTrue(panel.series.eq("archived panel score").all())
+        meta = joined.dropna(subset=["metacritic_score_100"])
+        pairs = pd.read_csv(ROOT / "tabs/platform_pairs.csv")
+        pair = pairs[
+            (pairs.source_a == "Metacritic critics")
+            & (pairs.source_b == "ReelViews (James Berardinelli)")
+        ].iloc[0]
+        self.assertEqual(pair.films, len(meta))
+        self.assertAlmostEqual(
+            pair.pearson, meta.metacritic_score_100.corr(meta.reelviews_stars_4)
         )

@@ -25,6 +25,25 @@ class ScorePatternTests(unittest.TestCase):
                 initial[method][folds == 0], changed[method][folds == 0]
             )
 
+    def test_added_critic_compares_predictions_for_the_same_films(self):
+        estimates = pd.read_csv(ROOT / "tabs/movielens_reelviews_predictions.csv")
+        detail = pd.read_csv(ROOT / "tabs/movielens_reelviews_film_predictions.csv")
+        original = pd.read_csv(ROOT / "tabs/movielens_film_predictions.csv")
+        reviews = pd.read_csv(ROOT / "data/derived/reelviews_reviews.csv")
+        self.assertTrue(detail.imdb_id.is_unique)
+        self.assertEqual(
+            set(detail.imdb_id), set(original.imdb_id) & set(reviews.imdb_id)
+        )
+        self.assertTrue(estimates.films.eq(len(detail)).all())
+        for label, column in [
+            ("Four-source average", "four_score_average_prediction"),
+            ("Five-source average", "five_score_average_prediction"),
+        ]:
+            mae = (detail[column] - detail.movielens_mean_stars).abs().mean()
+            self.assertAlmostEqual(
+                mae, estimates.set_index("predictor").at[label, "mae"], places=6
+            )
+
     def test_concentration_matches_film_level_distances(self):
         films = pd.read_csv(ROOT / "tabs/film_components.csv")
         results = pd.read_csv(ROOT / "tabs/gap_concentration.csv")

@@ -3,9 +3,7 @@
 import json
 
 import pandas as pd
-from dated_scores import write_dated_scores
 from gap_concentration import AUDIENCES, CRITICS
-from reelviews import match_reviews
 from score_patterns import NAMES
 from settings import CORE, LABELS, OUT, RAW, ROOT, SCORE_NAMES
 
@@ -20,9 +18,6 @@ def report():
     higher = pd.read_csv(tabs / "review_count_sensitivity.csv")
     all_pairs = pd.read_csv(tabs / "platform_pairs.csv")
     films = pd.read_csv(OUT / "films.csv")
-    reviews = match_reviews(films)
-    reviews.to_csv(OUT / "reelviews_reviews.csv", index=False)
-    write_dated_scores(films, reviews)
     panels = pd.read_csv(OUT / "panel_rows.csv")
     for dataset, key, label in [
         (panels, "decision", "panel"),
@@ -43,10 +38,6 @@ def report():
     aud = pair("IMDb users", "Rotten Tomatoes audience")
     cross = pair("IMDb users", "Rotten Tomatoes critics")
     critics = pair("Rotten Tomatoes critics", "Metacritic critics")
-    thin = all_pairs[
-        (all_pairs.source_a == "Metacritic critics")
-        & (all_pairs.source_b == "ReelViews")
-    ].iloc[0]
     cross_group = common.loc[
         common.source_a.str.contains("critics")
         != common.source_b.str.contains("critics"),
@@ -61,7 +52,9 @@ def report():
         "possible": int(aud.possible_orders),
         "goodpairs": int(all_pairs.status.eq("reported").sum()),
         "allpairs": len(all_pairs),
-        "thin": int(thin.films),
+        "thin": int(
+            films.dropna(subset=["metacritic_score_100", "reelviews_score_5"]).shape[0]
+        ),
         "strict": int(higher.films.iloc[0]),
         "recovered": int(pd.read_csv(tabs / "recovery.csv").recovered.sum()),
         "audr": f"{aud.pearson:.2f}",
@@ -130,6 +123,18 @@ def report():
             "splitequal": f"{split_errors['four_score_average_prediction']:.3f}",
         }
     )
+    forecasts = pd.read_csv(tabs / "movielens_reelviews_predictions.csv").set_index(
+        "predictor"
+    )
+    nums["reviewPredictionFilms"] = int(forecasts.films.iloc[0])
+    for key, predictor in [
+        ("reviewFour", "Four-source average"),
+        ("reviewFive", "Five-source average"),
+        ("reviewIMDb", "IMDb users"),
+        ("reviewFourFit", "Four sources, fitted weights"),
+        ("reviewFiveFit", "Five sources, fitted weights"),
+    ]:
+        nums[key] = f"{forecasts.at[predictor, 'mae']:.3f}"
     concentration = pd.read_csv(tabs / "gap_concentration.csv")
     deciles = concentration[concentration.top_pct.eq(10)].set_index(
         ["comparison", "weighting"]
@@ -219,11 +224,7 @@ def report():
     lowest = all_pairs.query("films >= 500 and status == 'reported'").nsmallest(
         3, "pearson"
     )
-    overlap = reviews.merge(
-        films[["imdb_id", "metacritic_score_100", "google_approval_pct"]],
-        on="imdb_id",
-        validate="one_to_one",
-    )
+    overlap = films.dropna(subset=["reelviews_stars_4"])
     three = overlap.dropna(subset=["metacritic_score_100", "google_approval_pct"])
     stars = three.reelviews_stars_4
     google_rt = core_and_google.google_approval_pct.corr(core_and_google.rt_critics_pct)
@@ -232,13 +233,13 @@ def report():
             "scoreCount": f"{coverage.sum():,}",
             "scoreTypes": str(len(coverage)),
             "majorSources": "\n".join(
-                f"| {name} | {n:,} |" for name, n in coverage.head(6).items()
+                f"| {name} | {n:,} |" for name, n in coverage.head(7).items()
             ),
             "lowPairs": "\n".join(
                 f"| {r.source_a} and {r.source_b} | {r.films:,} | {r.pearson:.2f} |"
                 for r in lowest.itertuples()
             ),
-            "reviews": f"{len(reviews):,}",
+            "reviews": f"{len(overlap):,}",
             "reviewMeta": f"{overlap.metacritic_score_100.count():,}",
             "reviewThree": f"{len(three):,}",
             "reviewGoogleR": f"{stars.corr(three.google_approval_pct):.2f}",

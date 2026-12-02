@@ -6,10 +6,11 @@ import pandas as pd
 from settings import LABELS, OUT, RAW, SCORE_NAMES
 
 
-def write_dated_scores(films, reviews):
+def write_dated_scores(films):
     ids = ["imdb_id", "film", "release_year"]
     fields = {SCORE_NAMES[key]: label for key, label in LABELS.items()}
     fields["rt_unlabeled_pct"] = "Rotten Tomatoes (rater unknown)"
+    fields["reelviews_score_5"] = "ReelViews (Google panel)"
     scores = films.melt(
         id_vars=ids, value_vars=fields, var_name="measure", value_name="score"
     ).dropna(subset="score")
@@ -35,6 +36,15 @@ def write_dated_scores(films, reviews):
             .map(films.set_index("imdb_id")[count])
             .astype("Int64")
         )
+    stars = scores.measure.eq("reelviews_stars_4")
+    scores.loc[stars, ["reference_date", "date_basis", "rating_count"]] = [
+        "2020-10-31",
+        "source snapshot as of",
+        1,
+    ]
+    scores.loc[scores.measure.eq("reelviews_score_5"), "series"] = (
+        "archived panel score"
+    )
     votes = pd.read_csv(RAW / "movielens_2021_2023.csv").merge(
         films[ids], on="imdb_id", validate="one_to_one"
     )
@@ -73,13 +83,7 @@ def write_dated_scores(films, reviews):
                         "date_basis": "page retrieval",
                     }
                 )
-    stars = reviews.rename(columns={"reelviews_stars_4": "score"}).assign(
-        measure="reelviews_stars_4",
-        series="individual critic review",
-        source="ReelViews (James Berardinelli)",
-        rating_count=1,
-    )
-    out = pd.concat([scores, later, stars, pd.DataFrame(checks)], ignore_index=True)
+    out = pd.concat([scores, later, pd.DataFrame(checks)], ignore_index=True)
     columns = [
         *ids,
         "series",
