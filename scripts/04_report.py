@@ -3,9 +3,10 @@
 import json
 
 import pandas as pd
+from dated_scores import write_dated_scores
 from gap_concentration import AUDIENCES, CRITICS
 from score_patterns import NAMES
-from settings import OUT, RAW, ROOT
+from settings import CORE, LABELS, OUT, RAW, ROOT, SCORE_NAMES
 
 
 def percent(x):
@@ -18,6 +19,7 @@ def report():
     higher = pd.read_csv(tabs / "review_count_sensitivity.csv")
     all_pairs = pd.read_csv(tabs / "platform_pairs.csv")
     films = pd.read_csv(OUT / "films.csv")
+    write_dated_scores(films)
     panels = pd.read_csv(OUT / "panel_rows.csv")
     for dataset, key, label in [
         (panels, "decision", "panel"),
@@ -196,6 +198,39 @@ def report():
         )
     pd.DataFrame(case).to_csv(
         tabs / "score_examples.csv", index=False, float_format="%.0f"
+    )
+    coverage = pd.Series(
+        {label: int(films[SCORE_NAMES[key]].count()) for key, label in LABELS.items()},
+        name="films_with_score",
+    ).sort_values(ascending=False, kind="stable")
+    coverage.rename_axis("source").to_csv(tabs / "source_coverage.csv")
+    core_and_google = films[
+        [SCORE_NAMES[k] for k in [*CORE, "p_google_likes"]]
+    ].dropna()
+    google_meta_r = core_and_google.google_approval_pct.corr(
+        core_and_google.metacritic_score_100
+    )
+    six = films.dropna(
+        subset=[SCORE_NAMES[k] for k in [*CORE, "p_google_likes", "letterboxd_rating"]]
+    )
+    google_pair = all_pairs[
+        all_pairs.source_a.eq("Metacritic critics")
+        & all_pairs.source_b.eq("Google users")
+    ].iloc[0]
+    nums.update(
+        {
+            "scoreCount": f"{coverage.sum():,}",
+            "scoreTypes": str(len(coverage)),
+            "majorSources": "\n".join(
+                f"| {name} | {n:,} |" for name, n in coverage.head(6).items()
+            ),
+            "googlePairFilms": f"{google_pair.films:,}",
+            "googlePairR": f"{google_pair.pearson:.2f}",
+            "sixFilms": str(len(six)),
+            "medianPair": f"{all_pairs.pearson.median():.2f}",
+            "fiveFilms": f"{len(core_and_google):,}",
+            "fiveGoogleMeta": f"{google_meta_r:.2f}",
+        }
     )
     template = (ROOT / "docs/readme_template.md").read_text()
     examples = films.set_index("imdb_id").loc[

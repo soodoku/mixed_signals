@@ -31,3 +31,5 @@ After building the film identifiers with `python scripts/01_prepare_data.py`, th
 curl -fL https://files.grouplens.org/datasets/movielens/ml-32m.zip -o ml-32m.zip
 python collection/movielens.py ml-32m.zip
 ```
+
+The MovieLens extractor retains each film’s first and last qualifying vote dates in UTC. For future captures, record the UTC retrieval time with each raw response, along with any update date supplied by the source. The [score-date guide](../data/README.md#score-dates) documents which dates are recoverable for the existing sources.

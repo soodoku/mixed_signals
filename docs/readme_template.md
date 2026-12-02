@@ -1,14 +1,26 @@
 # Mixed Signals
 
+We have **{{scoreCount}} published film scores for {{films}} distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with {{rows}} archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. Each count below is the number of films with a score from that source.
+
+| Most widely covered sources | Films with a score |
+|---|---:|
+{{majorSources}}
+
+The archive contains {{scoreTypes}} score types in all, counting the two Rotten Tomatoes scores separately. The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves {{fiveFilms}} films with all five scores. Requiring Letterboxd too leaves {{sixFilms}}. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
+
+**How closely do the scores agree?** On the **{{common}} films** with both critic scores and both audience scores, the critics correlate at **{{criticsr}}**, the audiences at **{{audr}}**, and the four critic–audience correlations range from **{{lowcross}} to {{highcross}}**. Google’s own “liked this movie” percentage has a much weaker correlation with Metacritic, **{{googlePairR}} across {{googlePairFilms}} shared films**, and {{fiveGoogleMeta}} on the {{fiveFilms}} films with all five scores. Across all {{goodpairs}} pairs with at least 100 shared films and varying scores, the median correlation is {{medianPair}}. Each pair has its own film sample. These are Pearson correlations across films. [Same-film comparisons](tabs/common_films.csv) · [All source pairs and their overlap](tabs/platform_pairs.csv)
+
+**Does averaging help?** MovieLens supplies a separate test with {{votes}} later user ratings for {{mlfilms}} of the four-score films. An equal blend of all four scores missed the MovieLens average by {{equal}} stars per film. IMDb alone missed by {{imdb}}. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
+
+The Google panels were archived by March 3, 2021. The Rotten Tomatoes snapshot is dated October 31, 2020. Neither archive gives a capture day for each title. MovieLens records when each vote was cast. [How to read score dates](data/README.md#score-dates)
+
+## When do two audiences disagree?
+
 Which 2019 movie got the better audience rating, *Cats* or *Uncut Gems*? On Rotten Tomatoes, *Cats* won by a point. On IMDb, *Uncut Gems* won by 4.6 points out of ten. Rotten Tomatoes audiences gave *Justin Bieber: Never Say Never* and *Tinker Tailor Soldier Spy* identical approval scores. On IMDb, the two films were 5.5 points apart.
 
 | Film | IMDb users (out of 10) | Rotten Tomatoes audience approval | Rotten Tomatoes critic approval | Metacritic critics (out of 100) |
 |---|---:|---:|---:|---:|
 {{filmRows}}
-
-We compared all four scores on {{common}} films. Averaging them hides some sharp disagreements. For {{mlfilms}} films, an equal blend missed the later MovieLens average by {{equal}} stars. IMDb alone missed by {{imdb}}.
-
-[Read the two-page paper](ms/main.pdf) · [Look up a film](tabs/film_disagreements.csv)
 
 ## Where does the average hide a split?
 

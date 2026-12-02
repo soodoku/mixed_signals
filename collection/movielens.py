@@ -31,21 +31,44 @@ def extract(path):
                 raw, usecols=["movieId", "timestamp", "rating"], chunksize=500_000
             ):
                 keep = chunk.timestamp.ge(cutoff) & chunk.movieId.isin(links.movieId)
-                votes = chunk.loc[keep, ["movieId", "rating"]].copy()
+                votes = chunk.loc[keep, ["movieId", "rating", "timestamp"]].copy()
                 votes["positive"] = votes.rating.ge(3.5)
                 totals.append(
                     votes.groupby("movieId").agg(
                         sum=("rating", "sum"),
                         count=("rating", "count"),
                         positive=("positive", "sum"),
+                        first_vote=("timestamp", "min"),
+                        last_vote=("timestamp", "max"),
                     )
                 )
-        agg = pd.concat(totals).groupby(level=0).sum()
+        agg = (
+            pd.concat(totals)
+            .groupby(level=0)
+            .agg(
+                {
+                    "sum": "sum",
+                    "count": "sum",
+                    "positive": "sum",
+                    "first_vote": "min",
+                    "last_vote": "max",
+                }
+            )
+        )
         out = links.merge(agg, on="movieId", validate="one_to_one").sort_values(
             "imdb_id"
         )
+        for field in ["first_vote", "last_vote"]:
+            out[field + "_on"] = pd.to_datetime(out[field], unit="s", utc=True).dt.date
         out.rename(columns={"count": "ratings", "sum": "star_sum"})[
-            ["imdb_id", "ratings", "star_sum", "positive"]
+            [
+                "imdb_id",
+                "ratings",
+                "star_sum",
+                "positive",
+                "first_vote_on",
+                "last_vote_on",
+            ]
         ].to_csv(ROOT / "data/raw/movielens_2021_2023.csv", index=False)
         (ROOT / "data/raw/movielens_terms.txt").write_bytes(z.read("ml-32m/README.txt"))
 
