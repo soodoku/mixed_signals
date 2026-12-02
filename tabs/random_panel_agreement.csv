@@ -1,0 +1,9 @@
+comparison,voters_per_movielens_panel,films,draws,median_r,lower_r,upper_r
+Two MovieLens panels,5,1269,1000,0.40039783,0.35543064,0.44350958
+Google and a MovieLens panel,5,1269,1000,0.23186539,0.19272790,0.27072994
+Two MovieLens panels,10,1269,1000,0.57096345,0.53829409,0.60397192
+Google and a MovieLens panel,10,1269,1000,0.27625858,0.24476990,0.30825711
+Two MovieLens panels,25,1269,1000,0.76998708,0.75131508,0.78872878
+Google and a MovieLens panel,25,1269,1000,0.31894711,0.29662498,0.34274422
+Two MovieLens panels,50,1269,1000,0.87048045,0.85994405,0.88045527
+Google and a MovieLens panel,50,1269,1000,0.33971101,0.32457404,0.35516420

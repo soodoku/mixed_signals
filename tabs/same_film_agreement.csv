@@ -1,0 +1,7 @@
+first,second,films,pearson,spearman
+Google approval,MovieLens approval,1269,0.35867891,0.33207371
+Google approval,Metacritic critics,1269,0.10179473,0.05911407
+MovieLens approval,Metacritic critics,1269,0.69672234,0.70343427
+RT audience approval,Metacritic critics,1269,0.63788032,0.64305447
+Google approval,RT audience approval,1269,0.44939708,0.41009451
+MovieLens mean stars,MovieLens approval,1269,0.98303526,0.98961482

@@ -1,14 +1,62 @@
 # Mixed Signals
 
-The analysis covers **{{scoreCount}} published film scores for {{films}} distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with {{rows}} archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. A December 2020 Letterboxd file supplies dated audience averages for {{nativeLetterFilms}} films. The Rotten Tomatoes snapshot also supplies James Berardinelli’s four-star ReelViews ratings for {{reviews}} films. Each count below is the number of films with a score from that source.
+With so many movie ratings, you might expect a film’s reputation to travel well. Across {{wideFilms}} films, **Google users’ approval and Metacritic’s critic score correlate at just {{wideGoogleMeta}}**. How much agreement should we expect when different people rate the same films? And when scores disagree, which ones help predict what another audience will think?
+
+We have **{{scoreCount}} published scores for {{films}} films**, plus later, individually dated MovieLens votes. [Data, dates and coverage](#data-dates-and-coverage) · [Two-page paper](ms/main.pdf)
+
+- **Ratings agree much more closely within MovieLens.** On {{googleFilms}} films, two randomly drawn MovieLens panels of 50 voters per film correlate at **{{randomR}}**. The same first panel and Google approval correlate at **{{googlePanelR}}**.
+- **Taste persists.** MovieLens viewers with a stronger earlier preference for action rated the same action films about half a star higher in later voting. The two groups gave other films almost identical average ratings.
+- **Averaging helps when the sources complement each other.** On {{audienceFilms}} films, an equal blend of IMDb and Letterboxd misses the later MovieLens average by **{{blendStars}} stars**, compared with {{letterStars}} for Letterboxd and {{imdbStars}} for IMDb. On the broader {{mlfilms}}-film test, blending two critic scores with two audience scores misses by {{equal}} stars. IMDb alone misses by {{imdb}}.
+
+## How much agreement would two random audiences produce?
+
+Take one film. Draw 50 people at random from the MovieLens users who rated it after March 2021, then draw 50 others from the voters who remain. For each group, count the share giving the film at least 3½ stars. Repeat for all {{googleFilms}} films and correlate the two sets of percentages. Now keep the first group and compare it with Google’s published “liked this movie” percentage for exactly the same films.
+
+![Correlation rises with the number of MovieLens voters per film. At 50 voters the two random panels agree much more closely than Google and one random panel.](figs/random_panel_agreement.png)
+
+Each point is the median of 1,000 draws. The bands contain the middle 95% of those draws with the films held fixed. Using every available MovieLens vote gives a Google–MovieLens correlation of {{allVoteR}}. Google supplies no voter counts. The experiment shows how repeatable approval is within the observed MovieLens audience. It cannot tell us how many people voted at Google or what either audience would have thought of films they chose to skip. [Simulation results](tabs/random_panel_agreement.csv)
+
+## What accounts for the divergence?
+
+**How the question is asked.** Google reports a thumbs-up percentage. Metacritic summarizes critic scores. Holding both the voters and their films fixed on MovieLens, a film’s mean stars and its share of votes of at least 3½ stars correlate at {{sameVoteR}}. Holding the {{googleFilms}} films fixed across sites, Metacritic correlates at {{mlCritic}} with MovieLens approval, {{rtCritic}} with Rotten Tomatoes audience approval, and {{gCritic}} with Google approval. A percentage can track a critic score quite closely. [Same-film comparisons](tabs/same_film_agreement.csv) · [Rotten Tomatoes’ definition of approval](https://www.rottentomatoes.com/about)
+
+**Which films audiences favor.** We ranked the {{googleFilms}} films separately on Google and Metacritic, then subtracted each film’s Metacritic rank from its Google rank. Google put action films {{actionRank}} percentile points higher on average and dramas {{dramaRank}} points lower. We used the available genre tags and release decade to predict that gap for films left out of the fit. This reduced squared prediction error by {{genreExplained}}% relative to predicting the average gap. Films within the same categories still diverge. [Gaps by genre](tabs/google_critic_genres.csv) · [Predicted and observed gaps by film](tabs/google_critic_rank_gaps.csv)
+
+**How much viewers differ.** Pick one of the {{googleFilms}} films at random, then two distinct MovieLens users who rated it. Their ratings differ by at least two full stars {{farVotes}}% of the time. To test for a persistent preference, we used votes cast before April 2021 to identify viewers who especially liked or disliked action films relative to how others scored those same titles. We compared the upper and lower quarters of that preference on later votes, requiring ten ratings per group per film. Subtracting the lower group’s rating from the upper group’s gave an average gap of **{{actionLaterGap}} stars on {{actionLaterCount}} action films** and **{{otherLaterGap}} on {{otherLaterCount}} other films**. This identifies a taste difference within MovieLens. The Google panels contain neither viewing histories nor measures of film expertise, so they cannot establish who produced the cross-site difference. [Within-film rating differences](tabs/within_film_disagreement.csv) · [Earlier tastes and later ratings](tabs/later_taste_gaps.csv) · [Methods](data/README.md#random-panels-and-viewer-tastes)
+
+![Later differences in star ratings between viewers with stronger and weaker earlier preferences for action, shown separately for action films and other films.](figs/later_taste_gaps.png)
+
+For *Mission: Impossible* (1996), the two groups later gave 4.05 and 2.99 stars. For *Groundhog Day* (1993), both gave 3.65 stars. Each bar shows the percentage of films in a quarter-star interval. Both groups rated every film shown.
+
+**Do frequent raters agree more with critics?** On {{activityFilms}} films, we drew ten later MovieLens voters per film from each of two groups. Those who had logged at least 200 earlier ratings correlated at {{manyRatingsR}} with Metacritic. Those with 1–20 earlier ratings correlated at {{fewRatingsR}}. Logging many ratings was a poor guide to being more critic-like in this comparison. [Activity and agreement](tabs/viewer_activity_agreement.csv)
+
+**Could the low correlation be a bad match?** For *G-Force* (2009), the archived Google panel really says 83% liked it. That score predicted 3.35 MovieLens stars and later viewers gave it 2.02. The saved HTML confirms the score, title, year and IMDb link for {{verifiedFilms}} of {{googleFilms}} films, including the 20 largest misses. Restricting the test to those films leaves Google’s average miss at {{verifiedError}} stars. Google also trails IMDb when the target is the share of MovieLens viewers awarding at least 3, 3½ or 4 stars. [Original panel checks](tabs/google_panel_audit.csv) · [Approval-threshold results](tabs/audience_predictions.csv)
+
+## Which scores are worth averaging?
+
+The {{audienceFilms}} films below have Google approval, December 2020 Letterboxd ratings, all four core scores and at least 100 later MovieLens votes. We predict each film’s later average using conversions learned on other films. For the equal blend, we put the two sources on a common scale before averaging.
+
+| Published score | Average miss in MovieLens stars |
+|---|---:|
+| Google | {{googleStars}} |
+| IMDb | {{imdbStars}} |
+| Letterboxd | {{letterStars}} |
+| IMDb and Letterboxd, weighted equally | **{{blendStars}}** |
+| IMDb and Letterboxd, fitted weights | {{fitStars}} |
+
+[Errors on the same films](tabs/audience_predictions.csv) · [Film-level predictions](tabs/audience_film_predictions.csv)
+
+## Data, dates and coverage
+
+The film list starts with Wikipedia’s annual lists of American films from 1950 through 2020. We matched titles and years in {{rows}} archived Google search results to IMDb identifiers. The analysis covers {{scoreTypes}} score types, counting Rotten Tomatoes audience and critic approval separately. March 3, 2021 is the deposit date for the Google panels. October 31, 2020 is the Rotten Tomatoes snapshot date. The Letterboxd file was committed on December 22, 2020. Those are bounds or snapshot dates. MovieLens records the day of each vote. Its {{votes}} votes in the four-source prediction test span April 2021 through October 2023.
 
 | Most widely covered sources | Films with a score |
 |---|---:|
 {{majorSources}}
 
-The analysis uses {{scoreTypes}} score types in all, counting the two Rotten Tomatoes scores separately. The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves {{fiveFilms}} films with all five scores. Requiring Letterboxd too leaves {{sixFilms}}. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
+The main comparison uses IMDb users, Metacritic critics and both Rotten Tomatoes scores. Adding Google approval leaves {{fiveFilms}} films with all five scores. Requiring Letterboxd as well leaves {{sixFilms}}. [Coverage for every source](tabs/source_coverage.csv) · [Download scores with their dates](https://raw.githubusercontent.com/soodoku/mixed_signals/master/data/derived/dated_scores.csv) · [Collection and matching rules](data/README.md)
 
-**Which scores barely move together?** These are the three lowest Pearson correlations among source pairs that cover at least 500 of the same films. A correlation near zero means that knowing one score tells you little about the other in a straight-line comparison across films.
+The platform comparisons give priority to the {{nativeLetterFilms}} matched December Letterboxd scores, using panel scores for additional titles. The Letterboxd prediction test uses the December file alone. ReelViews contributes one critic’s four-star ratings for {{reviews}} films. Each pairwise correlation requires at least 100 shared films with varying scores. The low-correlation examples below use at least 500.
 
 | Scores compared | Shared films | Correlation |
 |---|---:|---:|
@@ -16,21 +64,10 @@ The analysis uses {{scoreTypes}} score types in all, counting the two Rotten Tom
 
 Google’s approval score also has weak correlations with critics when we hold the films fixed. On the same {{fiveFilms}} films, its “liked this movie” percentage correlates at {{fiveGoogleMeta}} with Metacritic and {{fiveGoogleRT}} with Rotten Tomatoes critics. Across the {{common}} films with both critic scores and both audience scores, the two critic scores correlate at {{criticsr}}, the two audience scores at {{audr}}, and critic–audience pairs range from {{lowcross}} to {{highcross}}. Across all {{goodpairs}} pairs with at least 100 shared films and varying scores, the median is {{medianPair}}. [Same-film comparisons](tabs/common_films.csv) · [Every pair and its overlap](tabs/platform_pairs.csv)
 
-**Do four scores beat IMDb alone?** MovieLens supplies a separate test with {{votes}} later user ratings for {{mlfilms}} of the four-score films. An equal blend of all four scores missed the MovieLens average by {{equal}} stars per film. IMDb alone missed by {{imdb}}. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
+## Further results
 
-**Which audiences are worth averaging?** On the {{audienceFilms}} films with December 2020 Letterboxd scores, Google approval, all four original scores and at least 100 later MovieLens votes, Letterboxd alone misses by {{letterStars}} stars, IMDb by {{imdbStars}}, and Google by {{googleStars}}. An equal blend of IMDb and Letterboxd misses by **{{blendStars}} stars**. We give the two sources equal weight after putting them on a common scale using the training films. Learning their weights gives an average miss of {{fitStars}}. [Errors on identical films](tabs/audience_predictions.csv) · [Film-level predictions](tabs/audience_film_predictions.csv)
-
-The Google panels were archived by March 3, 2021. The Rotten Tomatoes snapshot is dated October 31, 2020. Neither archive gives a capture day for each title. MovieLens records when each vote was cast. [How to read score dates](data/README.md#score-dates)
-
-## Does Google do better at predicting how many viewers liked a film?
-
-For *G-Force* (2009), Google’s archived panel says 83% liked the movie. A model using that score predicted 3.35 MovieLens stars. The later audience gave it 2.02. Across {{googleFilms}} films, Google also had larger errors than IMDb when we asked how many MovieLens users gave a film at least three, three and a half, or four stars.
-
-| MovieLens vote counted as approval | Average miss using Google (percentage points) | Average miss using IMDb (percentage points) |
-|---|---:|---:|
-{{thresholdRows}}
-
-We read the title, year, IMDb link, approval label and percentage from the archived HTML. They agree with the analysis for {{verifiedFilms}} films, including the 20 largest prediction misses and 20 randomly selected from the middle half. Restricting the test to those {{verifiedFilms}} films gives Google an average miss of {{verifiedError}} stars. The archive gives no Google voter counts or definition mapping a thumbs-up to stars. [Film and panel audit](tabs/google_panel_audit.csv) · [Errors at each threshold](tabs/audience_predictions.csv)
+<details>
+<summary>Films, genres, critics and audiences that disagree</summary>
 
 ## How closely does one critic agree with Google users?
 
@@ -75,6 +112,11 @@ Remove the tenth of all films with the largest audience splits. The musical gap 
 
 Principal component analysis puts these differences in perspective. Once we give each published score the same spread, a nearly equal average captures {{shared}}% of their total variation. A second component separates critics from audiences ({{divide}}%). The third gives its largest opposing weights to the two audiences ({{thirdshare}}%). Its most extreme film is the Justin Bieber concert documentary in the opening table. The top tenth of films by distance from the center of each component accounts for {{criticComponentTop}}% of the second component’s variance and {{audComponentTop}}% of the third’s. [Component weights](tabs/components.csv) · [Scores for each film](tabs/film_components.csv)
 
+</details>
+
+<details>
+<summary>Other tests of averaging and prediction</summary>
+
 ## Does averaging help predict another audience’s verdict?
 
 MovieLens users cast {{votes}} later ratings across {{mlfilms}} films with at least 100 ratings apiece. We predicted each film’s mean star rating using conversions learned on other films. For an equal blend, we first put each score on a common scale. Every method predicted the same films, and each film counted once.
@@ -93,11 +135,9 @@ Does a fifth opinion help? For the {{reviewPredictionFilms}} films that also hav
 
 The weights matter when the target changes. We covered up each published score in turn. In all four cases the other score from the same group of raters came closer than an equal blend of the three remaining scores. Learning the three weights on other films improved on both. [Results for each target](tabs/held_out_sources.csv)
 
-## Data and reproduction
+</details>
 
-The sample starts with Wikipedia’s annual lists of American films from 1950 through 2020. We matched {{films}} distinct films to IMDb identifiers. The {{common}} with all four scores enter the comparison. A Google archive deposited in March 2021 supplies the IMDb and Metacritic scores. An October 2020 Rotten Tomatoes collection identifies which approval percentage belongs to critics and which to audiences. The later votes come from MovieLens 32M, April 2021 through October 2023. [Data sources and matching rules](data/README.md) · [GroupLens MovieLens 32M](https://grouplens.org/datasets/movielens/32m/)
-
-For readers choosing between two movies, IMDb and Rotten Tomatoes audiences rank the pair in opposite order {{audrev}}% of the time when neither score is tied. Compare IMDb users with Rotten Tomatoes critics and that rises to {{crossrev}}%. [Rank reversals](tabs/common_films.csv) · [Other platforms with at least 100 shared films](tabs/platform_pairs.csv)
+## Reproduce the study
 
 With Python 3.13 or 3.14, XeLaTeX and latexmk installed, run
 
@@ -108,4 +148,4 @@ make check
 
 The [analysis scripts](scripts) rebuild the data, exhibits, README and paper from the committed inputs. [Collection scripts and source downloads](collection/README.md) · [Project text license](https://creativecommons.org/licenses/by/2.0/) · [MovieLens terms](data/raw/movielens_terms.txt)
 
-To download the frozen review source, verify its checksum and rebuild the data, results and paper, run `make refresh-reelviews`. An existing download can be supplied with `make refresh-reelviews REELVIEWS_ARCHIVE=/path/to/rt.zip`.
+To refresh the December Letterboxd extract and rebuild, run `make refresh-letterboxd`. To download the frozen ReelViews source, verify its checksum and rebuild the data, results and paper, run `make refresh-reelviews`. An existing download can be supplied with `make refresh-reelviews REELVIEWS_ARCHIVE=/path/to/rt.zip`.

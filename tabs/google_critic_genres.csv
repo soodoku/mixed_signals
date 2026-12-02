@@ -1,0 +1,15 @@
+genre,films,mean_rank_gap
+Action,294,17.006401
+Adventure,143,11.577036
+Comedy,303,8.226118
+Crime,79,-16.716541
+Drama,341,-15.419697
+Family,128,12.743794
+Fantasy,78,8.927886
+Horror,140,-2.740910
+Musical,40,-2.897951
+Mystery,72,-9.976140
+Romance,141,2.539555
+Sci-fi,176,2.085124
+Thriller,208,-2.413128
+War,40,-6.688337

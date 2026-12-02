@@ -38,28 +38,30 @@
 \begin{document}
 \begin{center}
 {\LARGE Mixed Signals}\par\smallskip
-{\large What do you lose when you average movie ratings?}\par\smallskip
+{\large How much should movie ratings agree?}\par\smallskip
 Gaurav Sood
 \end{center}
-\noindent Audiences put \emph{I Am Sam} near the 90th percentile among \mscommon{} films. Critics put it near the 15th. A reader who averaged those ranks might take it for a film that both groups found ordinary. How much disagreement does that average conceal? And when does averaging help predict how another audience will rate a film?
+\begin{abstract}
+A popular movie can attract thousands of ratings, yet Google users’ approval and Metacritic’s critic score correlate at just \mswideGoogleMeta{} across \mswideFilms{} films. How much should ratings agree? On \msgoogleFilms{} films, approval scores from two random groups of 50 MovieLens voters per film correlate at \msrandomR{}. Replacing one group with Google's published approval score lowers that correlation to \msgooglePanelR{}. Some differences persist across films. MovieLens viewers with a stronger earlier preference for action later rated action films about half a star higher than viewers with a weaker preference. On other films the two groups agreed on average. Combining audiences can also improve prediction. On \msaudienceFilms{} films, an equal blend of IMDb and Letterboxd misses the later MovieLens average by \msblendStars{} stars, compared with \msletterStars{} for Letterboxd and \msimdbStars{} for IMDb.
+\end{abstract}
 
-\section*{What the scores share}
-We compare two audience scores (IMDb and Rotten Tomatoes) and two critic scores (Metacritic and Rotten Tomatoes). We subtract each score’s mean and divide by its standard deviation across films. Principal component analysis finds the weighted average that captures the most variation. The first component gives nearly equal weight to all four scores and captures \msshared{}\% of their variation. The second (\msdivide{}\%) gives opposite signs to the audience and critic scores. Both patterns persist when we rank the films first.
-
-We rank films within each source, average ties, and express ranks as percentiles. We average the two audience ranks and the two critic ranks separately. For \msgapcount{} films (\msgappct{}\%), the groups lie at least 20 percentile points apart. Figure~\ref{fig:films} shows the extremes. How much do they contribute? The most divided tenth accounts for \mscriticTopShare{}\% of the total absolute critic–audience gap. Reaching half takes \mscriticHalfCount{} films. Between the two audiences, the top tenth accounts for \msaudienceTopShare{}\%, and reaching half takes \msaudienceHalfCount{} films.
-
-The third component (\msthirdshare{}\%) gives its largest opposing weights to the two audiences. Rotten Tomatoes audiences rank \msmusicalfilms{} musicals \msmusicalgap{} points higher on average than IMDb users do. IMDb users rank \msmysteryfilms{} mysteries \msmysterygap{} points higher. Dropping the tenth of films with the largest audience gaps reduces the musical difference to \msmusicalTrim{} points and the mystery difference to \msmysteryTrim{}.
+\section*{How closely should two audiences agree?}
+To see what random differences in who votes can do, we take the \msgoogleFilms{} films with Google approval, the four core scores, and at least 100 later MovieLens ratings. For each film, we divide a random sample of its voters into two equally sized groups. Each group reports the share giving the film at least 3.5 stars. We correlate these percentages across films. Google’s score instead counts people who said they liked the film.
 
 \begin{center}
-\centering\includegraphics[width=.82\linewidth]{../figs/divided_films.pdf}
-\captionof{figure}{The largest gaps in each direction. The upper panel averages within-source percentile ranks for each group. The lower panel compares the two audience ranks directly. RT denotes Rotten Tomatoes.}\label{fig:films}
+\includegraphics[width=.87\linewidth]{../figs/random_panel_agreement.pdf}
+\captionof{figure}{Same films, different audiences. Lines give median correlations across 1,000 draws. Shading covers the middle 95\% of draws from these voters. Google voter counts are unavailable.}
 \end{center}
+
+On those same films, Metacritic correlates at \msmlCritic{} with MovieLens approval, \msrtCritic{} with Rotten Tomatoes audience approval and \msgCritic{} with Google approval. Holding the voters fixed, MovieLens approval and mean stars correlate at \mssameVoteR{}. The choice between reporting a percentage and an average leaves much of the divergence unexplained.
+
+Earlier tastes predict later ratings. Group MovieLens viewers by how much they preferred action to other films before April 2021, after subtracting other viewers’ means for each title. The top quarter later gave the same \msactionLaterCount{} action films about half a star more than the bottom quarter. On \msotherLaterCount{} other films, the gap was \msotherLaterGap{} stars. Rating activity told a different story. On \msactivityFilms{} films, panels of ten viewers with 1--20 prior ratings and panels with at least 200 were both about as closely correlated with Metacritic (\msfewRatingsR{} and \msmanyRatingsR{}). Google provides no comparable viewer histories.
 
 \clearpage
 \section*{Does averaging predict what another audience will think?}
-A fifth source gives us a test. MovieLens users cast \msvotes{} ratings between April 2021 and October 2023 for the \msmlfilms{} films with all four published scores and at least 100 later MovieLens ratings. For each film, the target is the average of those later ratings, in stars on a five-star scale. The unit is a film. Predicting an individual viewer’s taste would require a different test.
+IMDb users, Metacritic critics, and Rotten Tomatoes audiences and critics supply four scores for \msmlfilms{} films that later received at least 100 MovieLens votes each (\msvotes{} votes in all). Our target is each film's mean MovieLens rating, in stars out of five.
 
-We assign films to ten groups by hashing their IMDb identifiers. For each group, we learn the scales and weights from the other nine groups, including those films’ later MovieLens outcomes. For an equal blend, we standardize each source on the training films, average those standardized scores and fit a straight line from that average to MovieLens stars. IMDb alone gets the same calibration. The fitted four-source model estimates a separate coefficient for each source. We predict each held-out film once and average the absolute errors, giving each film equal weight.
+We assign films to ten groups by IMDb identifier. To predict each group, we use the other nine to standardize the sources and convert their scores to MovieLens stars. The equal blend averages standardized scores before fitting that conversion. The fitted model learns a separate weight for each source. We report mean absolute error with one observation per held-out film.
 
 \begin{center}
 \begin{tabular}{lr}\toprule

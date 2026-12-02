@@ -1,0 +1,5 @@
+prior_ratings,films,voters_per_film,target,median_r,lower_r,upper_r
+1 to 20,310,10,metacritic_score_100,0.39332072,0.35027153,0.43832855
+1 to 20,310,10,google_approval_pct,0.14109482,0.08624975,0.19316638
+200 or more,310,10,metacritic_score_100,0.38641976,0.31353250,0.45783588
+200 or more,310,10,google_approval_pct,0.14269437,0.06181733,0.22274429

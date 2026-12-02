@@ -4,6 +4,7 @@ import json
 
 import pandas as pd
 from gap_concentration import AUDIENCES, CRITICS
+from rating_agreement import GOOGLE, RANDOM
 from score_patterns import NAMES
 from settings import CORE, LABELS, OUT, RAW, ROOT, SCORE_NAMES
 
@@ -187,6 +188,59 @@ def report():
     nums["verifiedFilms"] = int(verified.films.iloc[0])
     nums["verifiedError"] = f"{verified.at['Google', 'mae']:.3f}"
     nums["nativeLetterFilms"] = int(films.letterboxd_snapshot_stars_5.count())
+    panel = (
+        pd.read_csv(tabs / "random_panel_agreement.csv")
+        .query("voters_per_movielens_panel == 50")
+        .set_index("comparison")
+    )
+    for key, group in [("randomR", RANDOM), ("googlePanelR", GOOGLE)]:
+        nums[key] = f"{panel.at[group, 'median_r']:.2f}"
+    correlations = (
+        pd.read_csv(tabs / "same_film_agreement.csv")
+        .set_index(["first", "second"])
+        .pearson
+    )
+    for name, first, second in [
+        ("allVoteR", "Google approval", "MovieLens approval"),
+        ("gCritic", "Google approval", "Metacritic critics"),
+        ("mlCritic", "MovieLens approval", "Metacritic critics"),
+        ("rtCritic", "RT audience approval", "Metacritic critics"),
+        ("sameVoteR", "MovieLens mean stars", "MovieLens approval"),
+    ]:
+        nums[name] = f"{correlations.loc[(first, second)]:.2f}"
+    google_meta = all_pairs.query(
+        "source_a == 'Metacritic critics' and source_b == 'Google users'"
+    ).iloc[0]
+    nums["wideGoogleMeta"] = f"{google_meta.pearson:.2f}"
+    nums["wideFilms"] = int(google_meta.films)
+    genres = pd.read_csv(tabs / "google_critic_genres.csv").set_index("genre")
+    for key in ["Action", "Drama"]:
+        nums[key.lower() + "Rank"] = f"{abs(genres.at[key, 'mean_rank_gap']):.0f}"
+    ranks = pd.read_csv(tabs / "google_critic_rank_gaps.csv")
+    actual = ranks.google_minus_metacritic_rank
+    r2 = (
+        1
+        - (actual - ranks.genre_decade_prediction).pow(2).sum()
+        / (actual - ranks.training_mean_prediction).pow(2).sum()
+    )
+    nums["genreExplained"] = f"{100*r2:.0f}"
+    within = pd.read_csv(tabs / "within_film_disagreement.csv")
+    nums["farVotes"] = f"{within.two_star_difference_pct.mean():.0f}"
+    groups = pd.read_csv(tabs / "later_taste_gaps.csv").query(
+        "lower_votes >= 10 and upper_votes >= 10"
+    )
+    for key, selected in [("action", groups.action), ("other", ~groups.action)]:
+        gap = groups.loc[selected, "upper_minus_lower_stars"]
+        nums[key + "LaterCount"] = int(len(gap))
+        nums[key + "LaterGap"] = f"{gap.mean():+.2f}"
+    activity = (
+        pd.read_csv(tabs / "viewer_activity_agreement.csv")
+        .query("target == 'metacritic_score_100'")
+        .set_index("prior_ratings")
+    )
+    nums["activityFilms"] = int(activity.films.iloc[0])
+    nums["fewRatingsR"] = f"{activity.at['1 to 20', 'median_r']:.2f}"
+    nums["manyRatingsR"] = f"{activity.at['200 or more', 'median_r']:.2f}"
     nums = {k: f"{v:,}" if isinstance(v, int) else v for k, v in nums.items()}
     (tabs / "numbers.tex").write_text(
         "".join("\\newcommand{\\ms" + k + "}{" + v + "}\n" for k, v in nums.items())

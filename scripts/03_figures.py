@@ -212,7 +212,102 @@ def draw_genre_gaps():
     plt.close(fig)
 
 
+def draw_panel_benchmark():
+    from rating_agreement import GOOGLE, RANDOM
+
+    table = pd.read_csv(ROOT / "tabs/random_panel_agreement.csv")
+    fig, ax = plt.subplots(figsize=(7.5, 3.25))
+    fig.subplots_adjust(left=0.10, right=0.69, bottom=0.21, top=0.91)
+    for name, color, label in [
+        (RANDOM, "#006d70", "Two MovieLens panels"),
+        (GOOGLE, "#a44929", "Google and one\nMovieLens panel"),
+    ]:
+        rows = table[table.comparison.eq(name)].sort_values(
+            "voters_per_movielens_panel"
+        )
+        x = rows.voters_per_movielens_panel
+        ax.fill_between(
+            x, rows.lower_r, rows.upper_r, color=color, alpha=0.15, linewidth=0
+        )
+        ax.plot(x, rows.median_r, "o-", color=color, linewidth=2, markersize=5)
+        last = rows.iloc[-1]
+        ax.annotate(
+            f"{last.median_r:.2f}   {label}",
+            (x.iloc[-1], last.median_r),
+            xytext=(9, 0),
+            textcoords="offset points",
+            va="center",
+            color=color,
+            weight="semibold",
+        )
+    ax.set(
+        xlabel="MovieLens voters drawn per film, per panel",
+        xticks=[5, 10, 25, 50],
+        xlim=(3, 51),
+        ylim=(0, 1),
+        yticks=[0, 0.25, 0.5, 0.75, 1],
+    )
+    ax.set_title("Correlation across films", loc="left", fontsize=11)
+    ax.grid(axis="y", color="#e0e3e0", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    for ext in ["png", "pdf"]:
+        fig.savefig(ROOT / "figs" / f"random_panel_agreement.{ext}", dpi=180)
+    plt.close(fig)
+
+
+def draw_taste_gaps():
+    data = pd.read_csv(ROOT / "tabs/later_taste_gaps.csv").query(
+        "lower_votes >= 10 and upper_votes >= 10"
+    )
+    gap = data.upper_minus_lower_stars
+    bins = np.arange(
+        np.floor(4 * gap.min()) / 4, np.ceil(4 * gap.max()) / 4 + 0.125, 0.25
+    )
+    fig, axes = plt.subplots(2, 1, sharex=True, sharey=True, figsize=(7.2, 3.9))
+    fig.subplots_adjust(left=0.09, right=0.97, bottom=0.16, top=0.87, hspace=0.45)
+    for ax, keep, label, color in zip(
+        axes,
+        [data.action, ~data.action],
+        ["action films", "other films"],
+        ["#006d70", "#657574"],
+    ):
+        values = gap[keep]
+        ax.hist(
+            values,
+            bins=bins,
+            weights=np.full(len(values), 100 / len(values)),
+            color=color,
+            rwidth=0.95,
+        )
+        ax.axvline(0, color="#373c3c", linestyle=":", lw=1)
+        ax.axvline(values.mean(), color=color, linewidth=1.7)
+        ax.set_title(f"{len(values)} {label}", loc="left", fontsize=11, weight="bold")
+        ax.text(
+            0.99,
+            0.85,
+            f"Average gap  {values.mean():+.2f} stars",
+            color=color,
+            ha="right",
+            transform=ax.transAxes,
+        )
+        ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.grid(axis="y", alpha=0.18)
+        ax.set_axisbelow(True)
+    axes[-1].set_xlabel(
+        "Later rating gap in stars (stronger minus weaker action preference)"
+    )
+    for ext in ["png", "pdf"]:
+        fig.savefig(ROOT / "figs" / f"later_taste_gaps.{ext}", dpi=180)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    draw_panel_benchmark()
+    draw_taste_gaps()
     draw("pearson")
     draw("reversal_pct")
     draw_divided_films()
