@@ -22,6 +22,18 @@ def extract(path):
     with zipfile.ZipFile(path) as z:
         links = pd.read_csv(z.open("ml-32m/links.csv"), dtype={"imdbId": str})
         links["imdb_id"] = "tt" + links.imdbId.str.zfill(7)
+        unambiguous = (
+            links.tmdbId.notna()
+            & ~links.tmdbId.duplicated(keep=False)
+            & ~links.imdb_id.duplicated(keep=False)
+        )
+        crosswalk = links.loc[unambiguous, ["imdb_id", "tmdbId"]].rename(
+            columns={"tmdbId": "tmdb_id"}
+        )
+        crosswalk["tmdb_id"] = crosswalk.tmdb_id.astype("int64")
+        crosswalk.merge(films, on="imdb_id", validate="one_to_one").sort_values(
+            "imdb_id"
+        ).to_csv(ROOT / "data/raw/movielens_tmdb_links.csv", index=False)
         links = links[~links.imdb_id.duplicated(keep=False)].merge(
             films, validate="one_to_one"
         )
@@ -33,11 +45,15 @@ def extract(path):
                 keep = chunk.timestamp.ge(cutoff) & chunk.movieId.isin(links.movieId)
                 votes = chunk.loc[keep, ["movieId", "rating", "timestamp"]].copy()
                 votes["positive"] = votes.rating.ge(3.5)
+                votes["at_least_3"] = votes.rating.ge(3)
+                votes["at_least_4"] = votes.rating.ge(4)
                 totals.append(
                     votes.groupby("movieId").agg(
                         sum=("rating", "sum"),
                         count=("rating", "count"),
                         positive=("positive", "sum"),
+                        at_least_3=("at_least_3", "sum"),
+                        at_least_4=("at_least_4", "sum"),
                         first_vote=("timestamp", "min"),
                         last_vote=("timestamp", "max"),
                     )
@@ -50,6 +66,8 @@ def extract(path):
                     "sum": "sum",
                     "count": "sum",
                     "positive": "sum",
+                    "at_least_3": "sum",
+                    "at_least_4": "sum",
                     "first_vote": "min",
                     "last_vote": "max",
                 }
@@ -66,6 +84,8 @@ def extract(path):
                 "ratings",
                 "star_sum",
                 "positive",
+                "at_least_3",
+                "at_least_4",
                 "first_vote_on",
                 "last_vote_on",
             ]

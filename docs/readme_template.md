@@ -1,6 +1,6 @@
 # Mixed Signals
 
-The analysis covers **{{scoreCount}} published film scores for {{films}} distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with {{rows}} archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. The same snapshot supplies James Berardinelli’s four-star ReelViews ratings for {{reviews}} films. Each count below is the number of films with a score from that source.
+The analysis covers **{{scoreCount}} published film scores for {{films}} distinct films** drawn from Wikipedia’s annual lists of American films (1950 to 2020). The collection starts with {{rows}} archived Google search results. We matched titles and years to IMDb film IDs and used an October 2020 Rotten Tomatoes snapshot to distinguish audience approval from critic approval. A December 2020 Letterboxd file supplies dated audience averages for {{nativeLetterFilms}} films. The Rotten Tomatoes snapshot also supplies James Berardinelli’s four-star ReelViews ratings for {{reviews}} films. Each count below is the number of films with a score from that source.
 
 | Most widely covered sources | Films with a score |
 |---|---:|
@@ -16,9 +16,21 @@ The analysis uses {{scoreTypes}} score types in all, counting the two Rotten Tom
 
 Google’s approval score also has weak correlations with critics when we hold the films fixed. On the same {{fiveFilms}} films, its “liked this movie” percentage correlates at {{fiveGoogleMeta}} with Metacritic and {{fiveGoogleRT}} with Rotten Tomatoes critics. Across the {{common}} films with both critic scores and both audience scores, the two critic scores correlate at {{criticsr}}, the two audience scores at {{audr}}, and critic–audience pairs range from {{lowcross}} to {{highcross}}. Across all {{goodpairs}} pairs with at least 100 shared films and varying scores, the median is {{medianPair}}. [Same-film comparisons](tabs/common_films.csv) · [Every pair and its overlap](tabs/platform_pairs.csv)
 
-**Does averaging help?** MovieLens supplies a separate test with {{votes}} later user ratings for {{mlfilms}} of the four-score films. An equal blend of all four scores missed the MovieLens average by {{equal}} stars per film. IMDb alone missed by {{imdb}}. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
+**Do four scores beat IMDb alone?** MovieLens supplies a separate test with {{votes}} later user ratings for {{mlfilms}} of the four-score films. An equal blend of all four scores missed the MovieLens average by {{equal}} stars per film. IMDb alone missed by {{imdb}}. [Two-page paper](ms/main.pdf) · [Film-level predictions](tabs/movielens_film_predictions.csv)
+
+**Which audiences are worth averaging?** On the {{audienceFilms}} films with December 2020 Letterboxd scores, Google approval, all four original scores and at least 100 later MovieLens votes, Letterboxd alone misses by {{letterStars}} stars, IMDb by {{imdbStars}}, and Google by {{googleStars}}. An equal blend of IMDb and Letterboxd misses by **{{blendStars}} stars**. We give the two sources equal weight after putting them on a common scale using the training films. Learning their weights gives an average miss of {{fitStars}}. [Errors on identical films](tabs/audience_predictions.csv) · [Film-level predictions](tabs/audience_film_predictions.csv)
 
 The Google panels were archived by March 3, 2021. The Rotten Tomatoes snapshot is dated October 31, 2020. Neither archive gives a capture day for each title. MovieLens records when each vote was cast. [How to read score dates](data/README.md#score-dates)
+
+## Does Google do better at predicting how many viewers liked a film?
+
+For *G-Force* (2009), Google’s archived panel says 83% liked the movie. A model using that score predicted 3.35 MovieLens stars. The later audience gave it 2.02. Across {{googleFilms}} films, Google also had larger errors than IMDb when we asked how many MovieLens users gave a film at least three, three and a half, or four stars.
+
+| MovieLens vote counted as approval | Average miss using Google (percentage points) | Average miss using IMDb (percentage points) |
+|---|---:|---:|
+{{thresholdRows}}
+
+We read the title, year, IMDb link, approval label and percentage from the archived HTML. They agree with the analysis for {{verifiedFilms}} films, including the 20 largest prediction misses and 20 randomly selected from the middle half. Restricting the test to those {{verifiedFilms}} films gives Google an average miss of {{verifiedError}} stars. The archive gives no Google voter counts or definition mapping a thumbs-up to stars. [Film and panel audit](tabs/google_panel_audit.csv) · [Errors at each threshold](tabs/audience_predictions.csv)
 
 ## How closely does one critic agree with Google users?
 

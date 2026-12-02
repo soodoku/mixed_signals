@@ -76,6 +76,8 @@ The four-score average improves on a score picked at random, where each publishe
 
 Does adding one critic help? On the \msreviewPredictionFilms{} films that also have a four-star ReelViews review by James Berardinelli, the four-score average misses by \msreviewFour{} stars and the five-score average by \msreviewFive{}. Learning the weights gives errors of \msreviewFourFit{} and \msreviewFiveFit{}, respectively. IMDb alone misses by \msreviewIMDb{} stars on those same films.
 
+A second audience does help. Among the \msaudienceFilms{} films with Google approval and a \href{https://github.com/sastaffo/LetterBoxd_Movie_Recommnder/tree/46d146ae5111da2eca65a7a2b8b394a636ad72ca}{December 2020 Letterboxd rating}, Letterboxd alone misses the later MovieLens average by \msletterStars{} stars, IMDb by \msimdbStars{} and Google by \msgoogleStars{}. An equal blend of IMDb and Letterboxd reduces the miss to \msblendStars{} stars.
+
 When predicting one of the four published scores from the other three, the other source from the same rater group beats the equal blend in every case. A fitted blend improves on both in all four cases.
 
 \section*{Where the ratings come from}

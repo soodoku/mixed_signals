@@ -4,7 +4,7 @@ IMDb users,Rotten Tomatoes critics,7378,27213753,5226897,1142343,26071410,20.048
 IMDb users,Metacritic critics,3689,6802516,1387759,304657,6497859,21.35717319,0.74074413,0.74184545,reported
 IMDb users,Google users,11340,64292130,21415546,4989780,59302350,36.11247446,0.46376420,0.37408348,reported
 IMDb users,Vudu,946,446985,156136,48453,398532,39.17778246,0.29699572,0.28436598,reported
-IMDb users,Letterboxd,2950,4349775,601953,455759,3894016,15.45841106,0.82720471,0.81178394,reported
+IMDb users,Letterboxd,5128,13145628,1838322,693291,12452337,14.76286740,0.85207872,0.85357515,reported
 IMDb users,FilmAffinity,488,118828,18998,8395,110433,17.20319108,0.82545975,0.79505077,reported
 IMDb users,Trakt,184,16836,5918,1380,15456,38.28933747,0.24574979,0.30872153,reported
 IMDb users,iTunes,138,9453,3290,817,8636,38.09634090,0.33097303,0.32330477,reported
@@ -22,7 +22,7 @@ Rotten Tomatoes audience,Rotten Tomatoes critics,7377,27206376,6490760,677376,26
 Rotten Tomatoes audience,Metacritic critics,3148,4953378,1233851,143146,4810232,25.65055074,0.65271081,0.65885753,reported
 Rotten Tomatoes audience,Google users,7266,26393745,8118636,1680267,24713478,32.85104589,0.47763975,0.46635353,reported
 Rotten Tomatoes audience,Vudu,707,249571,74458,24327,225244,33.05659640,0.43123440,0.44395900,reported
-Rotten Tomatoes audience,Letterboxd,1003,502503,76112,34573,467930,16.26568076,0.80390488,0.82388770,reported
+Rotten Tomatoes audience,Letterboxd,2807,3938221,644424,89642,3848579,16.74446594,0.82375751,0.84012797,reported
 Rotten Tomatoes audience,FilmAffinity,108,5778,1203,223,5555,21.65616562,0.73981284,0.74401585,reported
 Rotten Tomatoes audience,Trakt,8,28,,,,,,,fewer than 100 shared films
 Rotten Tomatoes audience,iTunes,105,5460,1509,414,5046,29.90487515,0.51727730,0.53170515,reported
@@ -39,7 +39,7 @@ Rotten Tomatoes audience,Original Film Art,0,0,,,,,,,fewer than 100 shared films
 Rotten Tomatoes critics,Metacritic critics,3148,4953378,566796,128230,4825148,11.74670704,0.89643591,0.91538793,reported
 Rotten Tomatoes critics,Google users,7268,26408278,10786730,1611718,24796560,43.50091303,0.20655487,0.18273179,reported
 Rotten Tomatoes critics,Vudu,707,249571,105410,23503,226068,46.62756339,0.09393376,0.09103030,reported
-Rotten Tomatoes critics,Letterboxd,1003,502503,84537,33871,468632,18.03910104,0.78470065,0.79658112,reported
+Rotten Tomatoes critics,Letterboxd,2807,3938221,672789,80980,3857241,17.44223397,0.82005346,0.83595268,reported
 Rotten Tomatoes critics,FilmAffinity,108,5778,1344,203,5575,24.10762332,0.68160120,0.69547980,reported
 Rotten Tomatoes critics,Trakt,8,28,,,,,,,fewer than 100 shared films
 Rotten Tomatoes critics,iTunes,105,5460,2241,377,5083,44.08813693,0.18688564,0.16341989,reported
@@ -55,7 +55,7 @@ Rotten Tomatoes critics,French Films,1,0,,,,,,,fewer than 100 shared films
 Rotten Tomatoes critics,Original Film Art,0,0,,,,,,,fewer than 100 shared films
 Metacritic critics,Google users,3628,6579378,2810789,412640,6166738,45.57983491,0.17335440,0.12386539,reported
 Metacritic critics,Vudu,15,105,,,,,,,fewer than 100 shared films
-Metacritic critics,Letterboxd,20,190,,,,,,,fewer than 100 shared films
+Metacritic critics,Letterboxd,1134,642411,109802,12385,630026,17.42816963,0.83386180,0.83258024,reported
 Metacritic critics,FilmAffinity,2,1,,,,,,,fewer than 100 shared films
 Metacritic critics,Trakt,0,0,,,,,,,fewer than 100 shared films
 Metacritic critics,iTunes,0,0,,,,,,,fewer than 100 shared films
@@ -70,7 +70,7 @@ Metacritic critics,RingosTrack,0,0,,,,,,,fewer than 100 shared films
 Metacritic critics,French Films,0,0,,,,,,,fewer than 100 shared films
 Metacritic critics,Original Film Art,0,0,,,,,,,fewer than 100 shared films
 Google users,Vudu,906,409965,105489,53638,356327,29.60454863,0.50116590,0.51062860,reported
-Google users,Letterboxd,2301,2646150,892741,300848,2345302,38.06507648,0.41998631,0.31255586,reported
+Google users,Letterboxd,4460,9943570,3461906,669068,9274502,37.32713627,0.41521903,0.34627211,reported
 Google users,FilmAffinity,366,66795,25633,4966,61829,41.45789193,0.34387389,0.23680078,reported
 Google users,Trakt,54,1431,,,,,,,fewer than 100 shared films
 Google users,iTunes,131,8515,2629,852,7663,34.30771238,0.40165959,0.42771243,reported
@@ -84,7 +84,7 @@ Google users,Classic Movie Hub,1,0,,,,,,,fewer than 100 shared films
 Google users,RingosTrack,0,0,,,,,,,fewer than 100 shared films
 Google users,French Films,7,21,,,,,,,fewer than 100 shared films
 Google users,Original Film Art,1,0,,,,,,,fewer than 100 shared films
-Vudu,Letterboxd,19,171,,,,,,,fewer than 100 shared films
+Vudu,Letterboxd,199,19701,8350,1734,17967,46.47409139,0.12647890,0.09703773,reported
 Vudu,FilmAffinity,3,3,,,,,,,fewer than 100 shared films
 Vudu,Trakt,0,0,,,,,,,fewer than 100 shared films
 Vudu,iTunes,1,0,,,,,,,fewer than 100 shared films
@@ -98,14 +98,14 @@ Vudu,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
 Vudu,RingosTrack,0,0,,,,,,,fewer than 100 shared films
 Vudu,French Films,0,0,,,,,,,fewer than 100 shared films
 Vudu,Original Film Art,0,0,,,,,,,fewer than 100 shared films
-Letterboxd,FilmAffinity,54,1431,,,,,,,fewer than 100 shared films
-Letterboxd,Trakt,25,300,,,,,,,fewer than 100 shared films
-Letterboxd,iTunes,2,1,,,,,,,fewer than 100 shared films
-Letterboxd,Blu-ray.com,41,820,,,,,,,fewer than 100 shared films
-Letterboxd,Movie Insider,1,0,,,,,,,fewer than 100 shared films
-Letterboxd,ReelViews (James Berardinelli),497,123256,19184,31694,91562,20.95192329,0.63152381,0.62890713,reported
-Letterboxd,IndieWire,0,0,,,,,,,fewer than 100 shared films
-Letterboxd,Fandor,4,6,,,,,,,fewer than 100 shared films
+Letterboxd,FilmAffinity,92,4186,,,,,,,fewer than 100 shared films
+Letterboxd,Trakt,28,378,,,,,,,fewer than 100 shared films
+Letterboxd,iTunes,36,630,,,,,,,fewer than 100 shared films
+Letterboxd,Blu-ray.com,49,1176,,,,,,,fewer than 100 shared films
+Letterboxd,Movie Insider,36,630,,,,,,,fewer than 100 shared films
+Letterboxd,ReelViews (James Berardinelli),1541,1186570,182587,255841,930729,19.61763306,0.67966526,0.68249854,reported
+Letterboxd,IndieWire,20,190,,,,,,,fewer than 100 shared films
+Letterboxd,Fandor,9,36,,,,,,,fewer than 100 shared films
 Letterboxd,AllMovie,0,0,,,,,,,fewer than 100 shared films
 Letterboxd,Classic Movie Hub,0,0,,,,,,,fewer than 100 shared films
 Letterboxd,RingosTrack,0,0,,,,,,,fewer than 100 shared films

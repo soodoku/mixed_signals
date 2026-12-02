@@ -166,6 +166,27 @@ def report():
         nums[genre.lower() + "Trim"] = percent(
             abs(trim.loc[genre, "mean_signed_gap_points"])
         )
+    audience = pd.read_csv(tabs / "audience_predictions.csv")
+    shared = audience.query(
+        "sample == 'Letterboxd and Google' and target == 'Mean stars'"
+    ).set_index("predictor")
+    nums["audienceFilms"] = int(shared.films.iloc[0])
+    for key, model in [
+        ("letterStars", "Letterboxd"),
+        ("imdbStars", "IMDb"),
+        ("googleStars", "Google"),
+        ("blendStars", "Equal IMDb and Letterboxd"),
+        ("fitStars", "IMDb and Letterboxd"),
+    ]:
+        nums[key] = f"{shared.at[model, 'mae']:.3f}"
+    google = audience[audience["sample"].eq("Google")]
+    verified = audience.query(
+        "sample == 'Google with verified panel' and target == 'Mean stars'"
+    ).set_index("predictor")
+    nums["googleFilms"] = int(google.films.iloc[0])
+    nums["verifiedFilms"] = int(verified.films.iloc[0])
+    nums["verifiedError"] = f"{verified.at['Google', 'mae']:.3f}"
+    nums["nativeLetterFilms"] = int(films.letterboxd_snapshot_stars_5.count())
     nums = {k: f"{v:,}" if isinstance(v, int) else v for k, v in nums.items()}
     (tabs / "numbers.tex").write_text(
         "".join("\\newcommand{\\ms" + k + "}{" + v + "}\n" for k, v in nums.items())
@@ -245,11 +266,23 @@ def report():
             "reviewGoogleR": f"{stars.corr(three.google_approval_pct):.2f}",
             "reviewMetaR": f"{stars.corr(three.metacritic_score_100):.2f}",
             "fiveGoogleRT": f"{google_rt:.2f}",
-            "sixFilms": str(len(six)),
+            "sixFilms": f"{len(six):,}",
             "medianPair": f"{all_pairs.pearson.median():.2f}",
             "fiveFilms": f"{len(core_and_google):,}",
             "fiveGoogleMeta": f"{google_meta_r:.2f}",
         }
+    )
+    approval = google[google.target.str.startswith("At least")].pivot(
+        index="target", columns="predictor", values="mae"
+    )
+    nums["thresholdRows"] = "\n".join(
+        f"| {threshold:g} stars | {approval.at[target, 'Google']:.2f} |"
+        f" {approval.at[target, 'IMDb']:.2f} |"
+        for threshold, target in [
+            (3, "At least 3 stars"),
+            (3.5, "At least 3.5 stars"),
+            (4, "At least 4 stars"),
+        ]
     )
     template = (ROOT / "docs/readme_template.md").read_text()
     examples = films.set_index("imdb_id").loc[

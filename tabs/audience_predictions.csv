@@ -1,0 +1,49 @@
+target,predictor,films,rmse,mae,spearman,sample
+Mean stars,IMDb,1269,0.152867,0.117040,0.919066,Google
+Mean stars,Google,1269,0.368786,0.297291,0.343535,Google
+Mean stars,IMDb and Google,1269,0.152767,0.116843,0.921270,Google
+At least 3 stars,IMDb,1269,6.113390,4.811178,0.891563,Google
+At least 3 stars,Google,1269,12.182236,9.593643,0.327688,Google
+At least 3 stars,IMDb and Google,1269,6.118544,4.812376,0.893306,Google
+At least 3.5 stars,IMDb,1269,6.875436,5.379281,0.918599,Google
+At least 3.5 stars,Google,1269,15.835525,13.219562,0.326236,Google
+At least 3.5 stars,IMDb and Google,1269,6.770976,5.305665,0.922514,Google
+At least 4 stars,IMDb,1269,7.038214,5.475965,0.918919,Google
+At least 4 stars,Google,1269,15.466938,13.002596,0.343060,Google
+At least 4 stars,IMDb and Google,1269,6.953683,5.431682,0.921584,Google
+Mean stars,IMDb,1252,0.153422,0.117566,0.918332,Google with verified panel
+Mean stars,Google,1252,0.368955,0.297432,0.347740,Google with verified panel
+Mean stars,IMDb and Google,1252,0.153393,0.117383,0.920644,Google with verified panel
+At least 3 stars,IMDb,1252,6.132884,4.836532,0.891635,Google with verified panel
+At least 3 stars,Google,1252,12.212519,9.620188,0.329708,Google with verified panel
+At least 3 stars,IMDb and Google,1252,6.140316,4.838823,0.893054,Google with verified panel
+At least 3.5 stars,IMDb,1252,6.903773,5.407809,0.918299,Google with verified panel
+At least 3.5 stars,Google,1252,15.855210,13.241945,0.329983,Google with verified panel
+At least 3.5 stars,IMDb and Google,1252,6.803030,5.333281,0.922366,Google with verified panel
+At least 4 stars,IMDb,1252,7.052524,5.479903,0.918084,Google with verified panel
+At least 4 stars,Google,1252,15.434481,12.968046,0.348833,Google with verified panel
+At least 4 stars,IMDb and Google,1252,6.972877,5.441682,0.920738,Google with verified panel
+Mean stars,IMDb,619,0.153600,0.119253,0.914888,Letterboxd and Google
+Mean stars,Google,619,0.360605,0.287308,0.405839,Letterboxd and Google
+Mean stars,IMDb and Google,619,0.152310,0.118482,0.919100,Letterboxd and Google
+Mean stars,Letterboxd,619,0.141246,0.105278,0.929709,Letterboxd and Google
+Mean stars,IMDb and Letterboxd,619,0.120273,0.092559,0.945977,Letterboxd and Google
+Mean stars,Equal IMDb and Letterboxd,619,0.120287,0.093038,0.946080,Letterboxd and Google
+At least 3 stars,IMDb,619,5.944818,4.664228,0.883266,Letterboxd and Google
+At least 3 stars,Google,619,11.325696,8.596594,0.389374,Letterboxd and Google
+At least 3 stars,IMDb and Google,619,5.951944,4.668647,0.885083,Letterboxd and Google
+At least 3 stars,Letterboxd,619,5.461911,4.110080,0.891351,Letterboxd and Google
+At least 3 stars,IMDb and Letterboxd,619,5.082553,3.971016,0.908827,Letterboxd and Google
+At least 3 stars,Equal IMDb and Letterboxd,619,5.100154,4.019494,0.909653,Letterboxd and Google
+At least 3.5 stars,IMDb,619,7.004556,5.497412,0.907806,Letterboxd and Google
+At least 3.5 stars,Google,619,15.118568,12.308602,0.383753,Letterboxd and Google
+At least 3.5 stars,IMDb and Google,619,6.720224,5.362791,0.913646,Letterboxd and Google
+At least 3.5 stars,Letterboxd,619,5.891597,4.558563,0.924463,Letterboxd and Google
+At least 3.5 stars,IMDb and Letterboxd,619,5.407437,4.233981,0.939588,Letterboxd and Google
+At least 3.5 stars,Equal IMDb and Letterboxd,619,5.500672,4.318970,0.939544,Letterboxd and Google
+At least 4 stars,IMDb,619,7.405582,5.624304,0.920037,Letterboxd and Google
+At least 4 stars,Google,619,15.753097,13.216122,0.402843,Letterboxd and Google
+At least 4 stars,IMDb and Google,619,7.055448,5.456294,0.923391,Letterboxd and Google
+At least 4 stars,Letterboxd,619,6.742807,5.367363,0.928130,Letterboxd and Google
+At least 4 stars,IMDb and Letterboxd,619,6.176480,4.759413,0.946825,Letterboxd and Google
+At least 4 stars,Equal IMDb and Letterboxd,619,6.164514,4.734770,0.947314,Letterboxd and Google

@@ -33,6 +33,58 @@ def path_from_url(value):
     return None
 
 
+def attach_letterboxd(films, identities):
+    source = pd.read_csv(RAW / "letterboxd_2020.csv")
+    links = pd.read_csv(RAW / "movielens_tmdb_links.csv")
+    audit = source.merge(links, on="tmdb_id", how="left", validate="one_to_one")
+    titles = films[["imdb_id", "film", "release_year"]].merge(
+        identities[["tconst", "originalTitle"]],
+        left_on="imdb_id",
+        right_on="tconst",
+        validate="one_to_one",
+    )
+    audit = audit.merge(titles, on="imdb_id", how="left", validate="many_to_one")
+    name = audit.source_title.map(norm)
+    correct_title = name.eq(audit.film.map(norm)) | name.eq(
+        audit.originalTitle.map(norm)
+    )
+    audit["decision"] = np.select(
+        [
+            audit.film.isna(),
+            ~correct_title,
+            ~audit.release_year.sub(audit.source_year)
+            .abs()
+            .le(1)
+            .fillna(False)
+            .astype(bool),
+        ],
+        ["no unique crosswalk to study film", "title differs", "year differs"],
+        default="matched",
+    )
+    audit["reference_date"] = "2020-12-22"
+    audit["date_basis"] = "file commit (upper bound)"
+    audit["release_year"] = audit.release_year.astype("Int64")
+    audit.drop(columns=["tconst", "originalTitle"]).to_csv(
+        OUT / "letterboxd_matches.csv", index=False
+    )
+    matched = audit[audit.decision.eq("matched")][
+        ["imdb_id", "stars", "rating_count"]
+    ].rename(
+        columns={
+            "stars": "letterboxd_snapshot_stars_5",
+            "rating_count": "letterboxd_rating_count",
+        }
+    )
+    out = films.rename(
+        columns={"letterboxd_score_5": "letterboxd_panel_stars_5"}
+    ).merge(matched, on="imdb_id", how="left", validate="one_to_one")
+    out["letterboxd_rating_count"] = out.letterboxd_rating_count.astype("Int64")
+    out["letterboxd_score_5"] = out.letterboxd_snapshot_stars_5.combine_first(
+        out.letterboxd_panel_stars_5
+    )
+    return out
+
+
 def prepare():
     OUT.mkdir(exist_ok=True)
     d = pd.read_csv(ROOT / "archive/original/data/movie_all_subset.csv")
@@ -250,6 +302,7 @@ def prepare():
         on="imdb_id",
         validate="one_to_one",
     )
+    output = attach_letterboxd(output, ids)
     output.to_csv(OUT / "films.csv", index=False)
     reviews.to_csv(OUT / "reelviews_reviews.csv", index=False)
     write_dated_scores(output)

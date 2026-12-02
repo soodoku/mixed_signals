@@ -45,6 +45,31 @@ def write_dated_scores(films):
     scores.loc[scores.measure.eq("reelviews_score_5"), "series"] = (
         "archived panel score"
     )
+    native_counts = films.set_index("imdb_id").letterboxd_rating_count
+    native = scores.measure.eq("letterboxd_score_5") & scores.imdb_id.isin(
+        native_counts.dropna().index
+    )
+    scores.loc[native, ["reference_date", "date_basis"]] = [
+        "2020-12-22",
+        "file commit (upper bound)",
+    ]
+    scores.loc[native, "rating_count"] = scores.loc[native, "imdb_id"].map(
+        native_counts
+    )
+    panel = films.dropna(
+        subset=["letterboxd_snapshot_stars_5", "letterboxd_panel_stars_5"]
+    )
+    panel = (
+        panel[[*ids, "letterboxd_panel_stars_5"]]
+        .rename(columns={"letterboxd_panel_stars_5": "score"})
+        .assign(
+            measure="letterboxd_panel_stars_5",
+            source="Letterboxd (Google panel)",
+            series="archived panel score",
+            reference_date="2021-03-03",
+            date_basis="archive publication (upper bound)",
+        )
+    )
     votes = pd.read_csv(RAW / "movielens_2021_2023.csv").merge(
         films[ids], on="imdb_id", validate="one_to_one"
     )
@@ -83,7 +108,7 @@ def write_dated_scores(films):
                         "date_basis": "page retrieval",
                     }
                 )
-    out = pd.concat([scores, later, pd.DataFrame(checks)], ignore_index=True)
+    out = pd.concat([scores, panel, later, pd.DataFrame(checks)], ignore_index=True)
     columns = [
         *ids,
         "series",
